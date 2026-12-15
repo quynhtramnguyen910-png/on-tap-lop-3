@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ôn Tập Công Nghệ Lớp 3 — Bé Mộc Tiên</title>
+<style>
+  :root {
+    --bg: #f3f7ff;
+    --card: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #e0f2fe 0%, #f8fafc 45%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 820px;
+    padding: 18px 16px 40px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 6px 14px rgba(59, 130, 246, 0.25);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.2;
+    color: #0f172a;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 9px 13px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* HOME SCREEN */
+  .hero-banner {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-banner h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+
+  .hero-banner p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.92;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(59, 130, 246, 0.12);
+  }
+
+  .mode-btn:active {
+    transform: scale(0.98);
+  }
+
+  .mode-btn.primary-mode {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #93c5fd;
+  }
+
+  .mode-btn.wrong-mode {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-color: #fdba74;
+  }
+
+  .mode-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .primary-mode .mode-badge {
+    background: #2563eb;
+    color: #fff;
+  }
+
+  .wrong-mode .mode-badge {
+    background: #ea580c;
+    color: #fff;
+  }
+
+  .mode-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .mode-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+
+  .lesson-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .lesson-btn:active {
+    transform: scale(0.98);
+  }
+
+  .lesson-emoji {
+    font-size: 26px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .lesson-info strong {
+    display: block;
+    font-size: 15px;
+    color: #0f172a;
+  }
+
+  .lesson-info span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-pill {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 99px;
+  }
+
+  .quiz-score-pill {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 99px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .lesson-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6366f1;
+    background: #eef2ff;
+    padding: 4px 11px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #0f172a;
+    margin: 0 0 20px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 60px;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.14s;
+    line-height: 1.38;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: #f8fafc;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.ok {
+    background: #ecfdf5;
+    border: 2px solid #86efac;
+    color: #14532d;
+  }
+
+  .feedback-box.no {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  /* RESULT SCREEN */
+  .result-hero {
+    text-align: center;
+    padding: 14px 10px 22px;
+  }
+
+  .result-emoji {
+    font-size: 64px;
+    margin-bottom: 8px;
+  }
+
+  .result-score {
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 4px 0;
+  }
+
+  .result-stars {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin: 6px 0 10px;
+  }
+
+  .result-msg {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+  }
+
+  .result-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .review-item {
+    border: 2px solid #fecaca;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .review-item .rv-q {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  .review-item .rv-wrong {
+    color: var(--danger);
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-right {
+    color: var(--success);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-exp {
+    color: #475569;
+    font-size: 14px;
+  }
+
+  /* STUDY SUMMARY MODAL */
+  .summary-box {
+    margin-top: 14px;
+  }
+
+  .summary-lesson {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .summary-lesson h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #1d4ed8;
+  }
+
+  .summary-lesson ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #334155;
+  }
+
+  .summary-lesson li {
+    margin-bottom: 4px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .question-text { font-size: 18.5px; }
+    .option-btn { font-size: 15.5px; padding: 12px 14px; min-height: 54px; }
+    .hero-banner h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">💡</div>
+      <div>
+        <h1>Công Nghệ Lớp 3 — HK I</h1>
+        <p>Trường Tiểu học Nguyễn Thị Định • Bé Mộc Tiên</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊 Âm</button>
+      <button class="icon-btn" id="btnHome" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <main id="screenHome" class="card">
+    <div class="hero-banner">
+      <div>
+        <h2>Chào Mộc Tiên! Cùng ôn bài nhé 🌟</h2>
+        <p>Mỗi lần bấm làm đề, câu hỏi và đáp án sẽ tự xáo trộn mới hoàn toàn!</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" id="statTests">📝 Đã làm: 0 đề</div>
+        <div class="stat-pill" id="statBest">🏆 Cao nhất: --</div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Chọn chế độ luyện tập</div>
+    <div class="mode-grid">
+      <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
+        <span class="mode-badge">PHỔ BIẾN NHẤT</span>
+        <span class="mode-title">🎯 Đề Thi Thử (15 câu)</span>
+        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 6 bài, chấm điểm thang 10.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('exam25')">
+        <span class="mode-badge">TỔNG ÔN</span>
+        <span class="mode-title">⚡ Đề Nâng Cao (25 câu)</span>
+        <span class="mode-desc">Luyện sâu hơn để nhớ chắc mọi chi tiết trong đề cương.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('all')">
+        <span class="mode-badge" id="badgeTotalCount">TẤT CẢ</span>
+        <span class="mode-title">📚 Chinh Phục Toàn Bộ</span>
+        <span class="mode-desc">Làm hết toàn bộ ngân hàng câu hỏi (xáo trộn thứ tự).</span>
+      </button>
+
+      <button class="mode-btn wrong-mode" id="btnWrongMode" onclick="startQuiz('wrong')">
+        <span class="mode-badge" id="badgeWrongCount">0 câu</span>
+        <span class="mode-title">🔁 Ôn Lại Câu Hay Nhầm</span>
+        <span class="mode-desc">Tự động gom các câu con từng làm sai để luyện lại.</span>
+      </button>
+    </div>
+
+    <div class="section-title">📖 Hoặc ôn riêng từng bài</div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="section-title">📝 Xem nhanh tóm tắt kiến thức</div>
+    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">📘 Mở bảng tóm tắt nhanh cả 6 bài trước khi thi</button>
+  </main>
+
+  <!-- SUMMARY SCREEN -->
+  <section id="screenSummary" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill">📘 Tóm Tắt Nhanh 6 Bài Ôn Tập HK I</span>
+      <button class="btn btn-primary" style="padding:10px 16px; font-size:15px;" onclick="startQuiz('exam15')">🎯 Làm đề thi ngay</button>
+    </div>
+    <div class="summary-box">
+      <div class="summary-lesson">
+        <h3>Bài 1. Tự nhiên và công nghệ</h3>
+        <ul>
+          <li><b>Đối tượng tự nhiên:</b> có sẵn trong tự nhiên, không phải do con người làm ra (cây cối, con vật, đất, nước, núi đá).</li>
+          <li><b>Sản phẩm công nghệ:</b> do con người làm ra để phục vụ cuộc sống (xe đạp, đèn học, quạt điện, tủ lạnh).</li>
+          <li><b>Tác dụng:</b> phục vụ ăn, mặc, nghỉ ngơi, học tập, giải trí. Đèn điện chiếu sáng; quạt điện làm mát; nồi cơm điện nấu cơm; tủ lạnh bảo quản thực phẩm.</li>
+          <li><b>Giữ gìn:</b> sử dụng đúng cách, giữ gìn sạch sẽ, không làm rơi hoặc va đập đồ dùng.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>Bài 2. Sử dụng đèn học</h3>
+        <ul>
+          <li><b>Tác dụng:</b> cung cấp ánh sáng hỗ trợ việc học tập, giúp bảo vệ mắt.</li>
+          <li><b>6 bộ phận chính:</b> Bóng đèn (phát ánh sáng); Chụp đèn (bảo vệ bóng đèn, tập trung ánh sáng, chống mỏi mắt); Thân đèn (điều chỉnh hướng chiếu sáng); Đế đèn (giữ đèn đứng vững); Công tắc (bật, tắt đèn); Dây nguồn (nối đèn với nguồn điện).</li>
+          <li><b>4 bước sử dụng:</b> Đặt đèn ở vị trí phù hợp → Bật đèn → Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Tắt đèn khi không sử dụng.</li>
+          <li><b>Lưu ý:</b> Đặt trên mặt bàn khô ráo, chắc chắn; không chạm vào bóng đèn đang sáng; không kéo dây nguồn để rút phích cắm; không để ánh sáng chiếu trực tiếp vào mắt; tắt đèn sau khi học xong; đèn nhấp nháy thì báo người lớn.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>Bài 3. Sử dụng quạt điện</h3>
+        <ul>
+          <li><b>Tác dụng:</b> tạo ra gió, giúp làm mát.</li>
+          <li><b>4 loại quạt:</b> Quạt trần (lắp trên trần nhà), Quạt bàn (đặt trên bàn), Quạt treo tường (gắn trên tường), Quạt hộp (có dạng hộp).</li>
+          <li><b>8 bộ phận chính:</b> Cánh quạt (tạo ra gió); Lồng quạt (bảo vệ cánh quạt và người sử dụng); Hộp động cơ (chứa động cơ); Thân quạt (đỡ động cơ và cánh quạt); Đế quạt (giữ quạt đứng vững); Các nút điều khiển (bật, tắt và điều chỉnh tốc độ quay); Tuốc năng (thay đổi hướng gió); Dây nguồn (nối quạt với nguồn điện).</li>
+          <li><b>Lưu ý:</b> Không đặt chênh vênh, không ngồi sát quạt, không đưa tay vào lồng quạt đang hoạt động, không giật dây nguồn. Quạt kêu bất thường hoặc rung lắc: báo ngay cho người lớn và tắt quạt nếu an toàn.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>Bài 4. Sử dụng máy thu thanh (ra đi ô)</h3>
+        <ul>
+          <li><b>Tác dụng:</b> nghe các chương trình phát thanh như tin tức, dự báo thời tiết, thông tin giao thông, ca nhạc, kể chuyện, giáo dục, học tiếng Anh.</li>
+          <li><b>4 bước sử dụng:</b> Bật công tắc nguồn → Điều chỉnh âm lượng vừa nghe → Chọn kênh phát thanh → Tắt nguồn khi không sử dụng.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>Bài 5. Sử dụng máy thu hình (ti vi)</h3>
+        <ul>
+          <li><b>Tác dụng:</b> xem các chương trình truyền hình như tin tức, giải trí và giáo dục. Kênh: VTV1, VTV3, VTV7 (xem Thời sự trên VTV1).</li>
+          <li><b>Tư thế ngồi xem:</b> ngồi chính diện với màn hình, giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất, không ngồi quá gần hoặc xem quá lâu.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>Bài 6. An toàn với môi trường công nghệ trong gia đình</h3>
+        <ul>
+          <li><b>Gây bỏng:</b> chạm vào bàn là đang nóng, hơi nước nóng.</li>
+          <li><b>Gây điện giật:</b> chọc đồ vật vào ổ điện, chạm vào dây điện bị hở hoặc thiết bị điện khi tay ướt.</li>
+          <li><b>An toàn & tiết kiệm:</b> không chạm thiết bị điện khi tay ướt; không đưa tay vào lồng quạt đang hoạt động; không cắm nhiều đồ dùng điện cùng lúc vào một ổ cắm; đóng tủ lạnh sau khi lấy đồ; tắt thiết bị khi không sử dụng.</li>
+          <li><b>Khi có sự cố mất an toàn:</b> tránh xa nơi nguy hiểm, không chạm vào dây điện bị hở, báo ngay cho người lớn và nhắc mọi người tránh xa.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill" id="quizCounter">Câu 1 / 15</span>
+      <span class="quiz-score-pill" id="quizStreak">⭐ Đúng: 0</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="lesson-tag" id="questionLesson">Bài 1</div>
+    <h2 class="question-text" id="questionText">...</h2>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackExp"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-secondary" onclick="confirmQuit()">Thoát</button>
+      <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <div class="result-score" id="resScore">10 / 10 điểm</div>
+      <div class="result-stars" id="resStars">⭐⭐⭐⭐⭐</div>
+      <p class="result-msg" id="resMsg">Xuất sắc quá Mộc Tiên ơi!</p>
+      <p class="result-sub" id="resSub">Con trả lời đúng 15 / 15 câu.</p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartSameMode()">🔄 Làm đề mới (xáo trộn lại)</button>
+      <button class="btn btn-success hidden" id="btnRetryWrong" onclick="startQuiz('wrong')">🔁 Ôn ngay câu làm sai</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Về trang chủ</button>
+    </div>
+
+    <div id="reviewWrap" class="hidden">
+      <div class="section-title">📌 Xem lại các câu con làm chưa đúng để nhớ kỹ hơn:</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const LESSONS = [
+  { id: 1, title: "Bài 1: Tự nhiên & công nghệ", emoji: "🌿" },
+  { id: 2, title: "Bài 2: Sử dụng đèn học", emoji: "💡" },
+  { id: 3, title: "Bài 3: Sử dụng quạt điện", emoji: "🌀" },
+  { id: 4, title: "Bài 4: Máy thu thanh", emoji: "📻" },
+  { id: 5, title: "Bài 5: Máy thu hình", emoji: "📺" },
+  { id: 6, title: "Bài 6: An toàn công nghệ", emoji: "⚡" }
+];
+
+// Ngân hàng 50 câu hỏi bám sát 100% tờ ôn tập HK I Công nghệ lớp 3
+const QUESTION_BANK = [
+  // ===== BÀI 1: TỰ NHIÊN VÀ CÔNG NGHỆ (8 câu) =====
+  {
+    id: "b1_1", lesson: 1,
+    q: "Đối tượng tự nhiên là gì?",
+    options: [
+      "Có sẵn trong tự nhiên, không phải do con người làm ra",
+      "Do con người chế tạo trong nhà máy để bán",
+      "Đồ dùng điện dùng hằng ngày trong gia đình",
+      "Chỉ gồm các loài động vật sống trong rừng"
+    ],
+    answer: 0,
+    exp: "Đối tượng tự nhiên có sẵn trong tự nhiên, không phải do con người làm ra (ví dụ: cây cối, con vật, đất, nước, núi đá)."
+  },
+  {
+    id: "b1_2", lesson: 1,
+    q: "Sản phẩm công nghệ là gì?",
+    options: [
+      "Do con người làm ra để phục vụ cuộc sống",
+      "Có sẵn trong tự nhiên như đất, nước, núi đá",
+      "Chỉ có ở trường học, không có ở gia đình",
+      "Tự mọc lên ngoài thiên nhiên không cần con người"
+    ],
+    answer: 0,
+    exp: "Sản phẩm công nghệ do con người làm ra để phục vụ cuộc sống (ví dụ: xe đạp, đèn học, quạt điện, tủ lạnh)."
+  },
+  {
+    id: "b1_3", lesson: 1,
+    q: "Nhóm nào dưới đây CHỈ gồm các đối tượng tự nhiên?",
+    options: [
+      "Cây cối, con vật, đất, nước, núi đá",
+      "Cây cối, xe đạp, đất, nước",
+      "Đèn học, quạt điện, tủ lạnh, núi đá",
+      "Con vật, nồi cơm điện, cây cối, đất"
+    ],
+    answer: 0,
+    exp: "Cây cối, con vật, đất, nước, núi đá đều có sẵn trong tự nhiên, không do con người làm ra."
+  },
+  {
+    id: "b1_4", lesson: 1,
+    q: "Nhóm nào dưới đây CHỈ gồm các sản phẩm công nghệ?",
+    options: [
+      "Xe đạp, đèn học, quạt điện, tủ lạnh",
+      "Xe đạp, cây cối, quạt điện, tủ lạnh",
+      "Đèn học, núi đá, tủ lạnh, nồi cơm điện",
+      "Quạt điện, con vật, đất, nước"
+    ],
+    answer: 0,
+    exp: "Xe đạp, đèn học, quạt điện, tủ lạnh đều do con người làm ra để phục vụ cuộc sống."
+  },
+  {
+    id: "b1_5", lesson: 1,
+    q: "Các sản phẩm công nghệ trong gia đình phục vụ những nhu cầu nào?",
+    options: [
+      "Ăn, mặc, nghỉ ngơi, học tập và giải trí",
+      "Chỉ phục vụ nhu cầu giải trí và xem phim",
+      "Chỉ phục vụ việc nấu ăn trong bếp",
+      "Chỉ dùng để trang trí cho đẹp nhà"
+    ],
+    answer: 0,
+    exp: "Các sản phẩm công nghệ phục vụ nhu cầu ăn, mặc, nghỉ ngơi, học tập và giải trí."
+  },
+  {
+    id: "b1_6", lesson: 1,
+    q: "Tác dụng của tủ lạnh trong gia đình là gì?",
+    options: [
+      "Dùng để bảo quản thực phẩm",
+      "Dùng để nấu cơm hằng ngày",
+      "Dùng để chiếu sáng góc học tập",
+      "Dùng để tạo gió làm mát phòng"
+    ],
+    answer: 0,
+    exp: "Tủ lạnh dùng để bảo quản thực phẩm; nồi cơm điện dùng để nấu cơm; đèn điện chiếu sáng; quạt điện làm mát."
+  },
+  {
+    id: "b1_7", lesson: 1,
+    q: "Cặp đồ dùng và tác dụng nào sau đây ghép ĐÚNG?",
+    options: [
+      "Đèn điện — chiếu sáng; Nồi cơm điện — nấu cơm",
+      "Quạt điện — bảo quản thực phẩm; Tủ lạnh — làm mát",
+      "Nồi cơm điện — chiếu sáng; Đèn điện — nấu cơm",
+      "Tủ lạnh — nghe tin tức; Quạt điện — nấu cơm"
+    ],
+    answer: 0,
+    exp: "Đèn điện dùng để chiếu sáng; quạt điện dùng để làm mát; nồi cơm điện dùng để nấu cơm; tủ lạnh dùng để bảo quản thực phẩm."
+  },
+  {
+    id: "b1_8", lesson: 1,
+    q: "Em cần làm gì để giữ gìn sản phẩm công nghệ?",
+    options: [
+      "Sử dụng đúng cách, giữ gìn sạch sẽ, không làm rơi hoặc va đập đồ dùng",
+      "Cất vào tủ khóa lại, không bao giờ mang ra dùng",
+      "Rửa tất cả đồ dùng điện trực tiếp dưới vòi nước",
+      "Dùng thoải mái, hỏng thì mua cái mới"
+    ],
+    answer: 0,
+    exp: "Để giữ gìn sản phẩm công nghệ, em cần sử dụng đúng cách, giữ gìn sạch sẽ, không làm rơi hoặc va đập đồ dùng."
+  },
+
+  // ===== BÀI 2: SỬ DỤNG ĐÈN HỌC (11 câu) =====
+  {
+    id: "b2_1", lesson: 2,
+    q: "Đèn học có tác dụng gì?",
+    options: [
+      "Cung cấp ánh sáng hỗ trợ việc học tập, giúp bảo vệ mắt",
+      "Tạo ra gió mát khi em ngồi học bài",
+      "Giúp em nghe nhạc và xem thời sự",
+      "Chỉ để trang trí bàn học cho đẹp"
+    ],
+    answer: 0,
+    exp: "Đèn học cung cấp ánh sáng hỗ trợ việc học tập, giúp bảo vệ mắt."
+  },
+  {
+    id: "b2_2", lesson: 2,
+    q: "Đèn học thường có mấy bộ phận chính?",
+    options: [
+      "6 bộ phận: bóng đèn, chụp đèn, thân đèn, đế đèn, công tắc, dây nguồn",
+      "4 bộ phận: cánh đèn, lồng đèn, tuốc năng, dây nguồn",
+      "3 bộ phận: bóng đèn, đế đèn, dây nguồn",
+      "5 bộ phận: bóng đèn, chụp đèn, hộp động cơ, đế đèn, công tắc"
+    ],
+    answer: 0,
+    exp: "Đèn học có 6 bộ phận chính: bóng đèn, chụp đèn, thân đèn, đế đèn, công tắc và dây nguồn."
+  },
+  {
+    id: "b2_3", lesson: 2,
+    q: "Bộ phận nào của đèn học có tác dụng bảo vệ bóng đèn, tập trung ánh sáng và chống mỏi mắt?",
+    options: [
+      "Chụp đèn",
+      "Đế đèn",
+      "Thân đèn",
+      "Dây nguồn"
+    ],
+    answer: 0,
+    exp: "Chụp đèn có tác dụng bảo vệ bóng đèn, tập trung ánh sáng và chống mỏi mắt."
+  },
+  {
+    id: "b2_4", lesson: 2,
+    q: "Bộ phận nào của đèn học giúp điều chỉnh hướng chiếu sáng?",
+    options: [
+      "Thân đèn",
+      "Đế đèn",
+      "Công tắc",
+      "Bóng đèn"
+    ],
+    answer: 0,
+    exp: "Thân đèn giúp điều chỉnh hướng chiếu sáng."
+  },
+  {
+    id: "b2_5", lesson: 2,
+    q: "Tác dụng của đế đèn học là gì?",
+    options: [
+      "Giữ đèn đứng vững",
+      "Phát ra ánh sáng",
+      "Nối đèn với nguồn điện",
+      "Bật, tắt đèn"
+    ],
+    answer: 0,
+    exp: "Đế đèn giữ đèn đứng vững trên mặt bàn."
+  },
+  {
+    id: "b2_6", lesson: 2,
+    q: "Tác dụng của dây nguồn và công tắc trên đèn học lần lượt là gì?",
+    options: [
+      "Dây nguồn nối đèn với nguồn điện; công tắc dùng để bật, tắt đèn",
+      "Dây nguồn để bật, tắt đèn; công tắc nối đèn với nguồn điện",
+      "Dây nguồn giữ đèn đứng vững; công tắc phát ra ánh sáng",
+      "Cả hai bộ phận đều dùng để tập trung ánh sáng"
+    ],
+    answer: 0,
+    exp: "Công tắc dùng để bật, tắt đèn. Dây nguồn nối đèn với nguồn điện."
+  },
+  {
+    id: "b2_7", lesson: 2,
+    q: "Trong hình cấu tạo đèn học, bộ phận phát ra ánh sáng là gì?",
+    options: [
+      "Bóng đèn",
+      "Chụp đèn",
+      "Thân đèn",
+      "Công tắc"
+    ],
+    answer: 0,
+    exp: "Bóng đèn phát ra ánh sáng."
+  },
+  {
+    id: "b2_8", lesson: 2,
+    q: "Thứ tự ĐÚNG các bước sử dụng đèn học là gì?",
+    options: [
+      "Đặt đèn ở vị trí phù hợp → Bật đèn → Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Tắt đèn khi không sử dụng",
+      "Bật đèn → Tắt đèn → Đặt đèn ở vị trí phù hợp → Điều chỉnh hướng chiếu sáng",
+      "Điều chỉnh độ sáng → Tắt đèn → Đặt đèn lên bàn → Bật đèn",
+      "Cắm điện → Chạm thử bóng đèn → Bật đèn → Để đèn sáng cả đêm"
+    ],
+    answer: 0,
+    exp: "4 bước sử dụng đèn học: Đặt đèn ở vị trí phù hợp; bật đèn; điều chỉnh độ cao, độ sáng và hướng chiếu sáng; tắt đèn khi không sử dụng."
+  },
+  {
+    id: "b2_9", lesson: 2,
+    q: "Khi đang học bài mà thấy đèn học bị nhấp nháy, em cần làm gì?",
+    options: [
+      "Báo cho người lớn",
+      "Tự tháo bóng đèn ra sửa ngay",
+      "Cứ cố ngồi học tiếp cho xong bài",
+      "Dùng tay đập nhẹ vào chụp đèn"
+    ],
+    answer: 0,
+    exp: "Nếu đèn học nhấp nháy, em phải báo cho người lớn để kiểm tra an toàn và bảo vệ mắt."
+  },
+  {
+    id: "b2_10", lesson: 2,
+    q: "Việc làm nào sau đây KHÔNG AN TOÀN khi sử dụng đèn học?",
+    options: [
+      "Kéo dây nguồn để rút phích cắm điện và chạm vào bóng đèn đang sáng",
+      "Đặt đèn trên mặt bàn khô ráo, chắc chắn",
+      "Tắt đèn sau khi học xong",
+      "Không để ánh sáng chiếu trực tiếp vào mắt"
+    ],
+    answer: 0,
+    exp: "Khi dùng đèn học: không chạm vào bóng đèn đang sáng (dễ bỏng) và không kéo dây nguồn để rút phích cắm điện."
+  },
+  {
+    id: "b2_11", lesson: 2,
+    q: "Khi sử dụng đèn học, em nên đặt đèn ở đâu?",
+    options: [
+      "Trên mặt bàn khô ráo, chắc chắn",
+      "Trên mặt bàn ướt nước cho mát",
+      "Chênh vênh ở mép bàn cho gần vở",
+      "Chiếu thẳng ánh sáng vào mắt để nhìn rõ hơn"
+    ],
+    answer: 0,
+    exp: "Cần đặt đèn trên mặt bàn khô ráo, chắc chắn và không để ánh sáng chiếu trực tiếp vào mắt."
+  },
+
+  // ===== BÀI 3: SỬ DỤNG QUẠT ĐIỆN (11 câu) =====
+  {
+    id: "b3_1", lesson: 3,
+    q: "Quạt điện có tác dụng gì?",
+    options: [
+      "Tạo ra gió, giúp làm mát",
+      "Chiếu sáng giúp em học bài",
+      "Bảo quản thức ăn tươi lâu",
+      "Phát các chương trình truyền hình"
+    ],
+    answer: 0,
+    exp: "Quạt điện tạo ra gió, giúp làm mát."
+  },
+  {
+    id: "b3_2", lesson: 3,
+    q: "Bốn loại quạt điện thường gặp trong bài ôn tập là những loại nào?",
+    options: [
+      "Quạt trần, quạt bàn, quạt treo tường, quạt hộp",
+      "Quạt trần, quạt giấy, quạt nan, quạt hơi nước",
+      "Quạt bàn, quạt mini, quạt năng lượng, quạt cây",
+      "Quạt hộp, quạt hút mùi, quạt công nghiệp, quạt giấy"
+    ],
+    answer: 0,
+    exp: "4 loại quạt điện trong bài học là: quạt trần, quạt bàn, quạt treo tường và quạt hộp."
+  },
+  {
+    id: "b3_3", lesson: 3,
+    q: "Cách nhận biết quạt trần và quạt treo tường là gì?",
+    options: [
+      "Quạt trần được lắp trên trần nhà; quạt treo tường được gắn trên tường",
+      "Quạt trần có dạng hộp; quạt treo tường đặt trên bàn",
+      "Quạt trần đặt trên bàn; quạt treo tường lắp trên trần nhà",
+      "Cả hai loại đều đặt dưới sàn nhà"
+    ],
+    answer: 0,
+    exp: "Quạt trần được lắp trên trần nhà; quạt bàn thường đặt trên bàn; quạt treo tường được gắn trên tường; quạt hộp có dạng hộp."
+  },
+  {
+    id: "b3_4", lesson: 3,
+    q: "Bộ phận nào của quạt điện có tác dụng tạo ra gió?",
+    options: [
+      "Cánh quạt",
+      "Lồng quạt",
+      "Đế quạt",
+      "Tuốc năng"
+    ],
+    answer: 0,
+    exp: "Cánh quạt tạo ra gió."
+  },
+  {
+    id: "b3_5", lesson: 3,
+    q: "Lồng quạt điện có tác dụng gì?",
+    options: [
+      "Bảo vệ cánh quạt và người sử dụng",
+      "Chứa động cơ của quạt",
+      "Giúp thay đổi hướng gió",
+      "Giữ quạt đứng vững trên bàn"
+    ],
+    answer: 0,
+    exp: "Lồng quạt bảo vệ cánh quạt và người sử dụng."
+  },
+  {
+    id: "b3_6", lesson: 3,
+    q: "Bộ phận nào của quạt điện giúp thay đổi hướng gió?",
+    options: [
+      "Tuốc năng",
+      "Hộp động cơ",
+      "Thân quạt",
+      "Lồng quạt"
+    ],
+    answer: 0,
+    exp: "Tuốc năng giúp thay đổi hướng gió của quạt điện."
+  },
+  {
+    id: "b3_7", lesson: 3,
+    q: "Các nút điều khiển trên quạt điện dùng để làm gì?",
+    options: [
+      "Bật, tắt và điều chỉnh tốc độ quay",
+      "Đỡ động cơ và cánh quạt",
+      "Nối quạt với nguồn điện",
+      "Bảo vệ cánh quạt"
+    ],
+    answer: 0,
+    exp: "Các nút điều khiển dùng để bật, tắt và điều chỉnh tốc độ quay."
+  },
+  {
+    id: "b3_8", lesson: 3,
+    q: "Tác dụng của thân quạt và hộp động cơ là gì?",
+    options: [
+      "Thân quạt đỡ động cơ và cánh quạt; hộp động cơ chứa động cơ",
+      "Thân quạt tạo ra gió; hộp động cơ giữ quạt đứng vững",
+      "Thân quạt thay đổi hướng gió; hộp động cơ bật tắt quạt",
+      "Thân quạt nối nguồn điện; hộp động cơ bảo vệ cánh quạt"
+    ],
+    answer: 0,
+    exp: "Hộp động cơ chứa động cơ. Thân quạt đỡ động cơ và cánh quạt. Đế quạt giữ quạt đứng vững."
+  },
+  {
+    id: "b3_9", lesson: 3,
+    q: "Bộ phận nào giữ quạt điện đứng vững và bộ phận nào nối quạt với nguồn điện?",
+    options: [
+      "Đế quạt giữ quạt đứng vững; dây nguồn nối quạt với nguồn điện",
+      "Lồng quạt giữ quạt đứng vững; tuốc năng nối quạt với nguồn điện",
+      "Thân quạt giữ quạt đứng vững; nút điều khiển nối quạt với nguồn điện",
+      "Cánh quạt giữ quạt đứng vững; hộp động cơ nối quạt với nguồn điện"
+    ],
+    answer: 0,
+    exp: "Đế quạt giữ quạt đứng vững. Dây nguồn nối quạt với nguồn điện."
+  },
+  {
+    id: "b3_10", lesson: 3,
+    q: "Nếu quạt điện đang chạy mà kêu bất thường hoặc rung lắc, em cần làm gì?",
+    options: [
+      "Báo ngay cho người lớn và tắt quạt nếu có thể làm an toàn",
+      "Đưa tay vào giữ cánh quạt lại cho đỡ kêu",
+      "Bấm tăng lên tốc độ mạnh nhất để quạt chạy êm hơn",
+      "Kệ quạt chạy tiếp vì một lúc sau sẽ hết"
+    ],
+    answer: 0,
+    exp: "Nếu quạt kêu bất thường hoặc rung lắc, em báo ngay cho người lớn và tắt quạt nếu có thể làm an toàn."
+  },
+  {
+    id: "b3_11", lesson: 3,
+    q: "Điều nào sau đây em KHÔNG ĐƯỢC LÀM khi sử dụng quạt điện?",
+    options: [
+      "Đặt quạt chênh vênh, ngồi sát quạt, đưa tay vào lồng quạt đang hoạt động, giật dây nguồn",
+      "Đặt quạt trên mặt phẳng chắc chắn",
+      "Tắt quạt khi không sử dụng",
+      "Điều chỉnh tốc độ gió vừa phải"
+    ],
+    answer: 0,
+    exp: "Khi sử dụng quạt điện: không đặt quạt chênh vênh, không ngồi sát quạt, không đưa tay vào lồng quạt đang hoạt động, không giật dây nguồn."
+  },
+
+  // ===== BÀI 4: SỬ DỤNG MÁY THU THANH (5 câu) =====
+  {
+    id: "b4_1", lesson: 4,
+    q: "Máy thu thanh còn có tên gọi quen thuộc khác là gì?",
+    options: [
+      "Ra đi ô",
+      "Ti vi",
+      "Máy chiếu",
+      "Đèn học"
+    ],
+    answer: 0,
+    exp: "Máy thu thanh còn gọi là ra đi ô."
+  },
+  {
+    id: "b4_2", lesson: 4,
+    q: "Máy thu thanh (ra đi ô) dùng để làm gì?",
+    options: [
+      "Nghe các chương trình phát thanh như tin tức, dự báo thời tiết, thông tin giao thông, ca nhạc, kể chuyện, giáo dục, học tiếng Anh",
+      "Xem hình ảnh các bộ phim hoạt hình và đá bóng",
+      "Làm mát căn phòng vào mùa hè",
+      "Bảo quản thức ăn trong gia đình"
+    ],
+    answer: 0,
+    exp: "Máy thu thanh dùng để nghe các chương trình phát thanh: tin tức, dự báo thời tiết, thông tin giao thông, ca nhạc, kể chuyện, giáo dục, học tiếng Anh."
+  },
+  {
+    id: "b4_3", lesson: 4,
+    q: "Thứ tự ĐÚNG các bước sử dụng máy thu thanh là gì?",
+    options: [
+      "Bật công tắc nguồn → Điều chỉnh âm lượng vừa nghe → Chọn kênh phát thanh → Tắt nguồn khi không sử dụng",
+      "Chọn kênh phát thanh → Tắt nguồn → Bật công tắc nguồn → Mở âm lượng to hết cỡ",
+      "Điều chỉnh âm lượng → Tắt nguồn → Bật công tắc nguồn → Chọn kênh",
+      "Bật công tắc nguồn → Không cần tắt nguồn khi nghe xong"
+    ],
+    answer: 0,
+    exp: "Cách sử dụng máy thu thanh: Bật công tắc nguồn; điều chỉnh âm lượng vừa nghe; chọn kênh phát thanh; tắt nguồn khi không sử dụng."
+  },
+  {
+    id: "b4_4", lesson: 4,
+    q: "Khi sử dụng máy thu thanh, em nên điều chỉnh âm lượng như thế nào?",
+    options: [
+      "Điều chỉnh âm lượng vừa nghe",
+      "Vặn âm lượng to hết cỡ để cả xóm cùng nghe",
+      "Tắt hẳn âm lượng đi rồi mới nghe",
+      "Không bao giờ điều chỉnh âm lượng"
+    ],
+    answer: 0,
+    exp: "Em cần điều chỉnh âm lượng vừa nghe để bảo vệ tai và không làm phiền mọi người."
+  },
+  {
+    id: "b4_5", lesson: 4,
+    q: "Sau khi nghe xong máy thu thanh, em cần làm bước nào cuối cùng?",
+    options: [
+      "Tắt nguồn khi không sử dụng",
+      "Để máy chạy cả ngày cho vui nhà",
+      "Vặn âm lượng lên mức lớn nhất",
+      "Đặt máy sát chỗ có nước"
+    ],
+    answer: 0,
+    exp: "Bước cuối cùng khi sử dụng máy thu thanh là tắt nguồn khi không sử dụng."
+  },
+
+  // ===== BÀI 5: SỬ DỤNG MÁY THU HÌNH (6 câu) =====
+  {
+    id: "b5_1", lesson: 5,
+    q: "Máy thu hình còn được gọi là gì?",
+    options: [
+      "Ti vi",
+      "Ra đi ô",
+      "Quạt hộp",
+      "Nồi cơm điện"
+    ],
+    answer: 0,
+    exp: "Máy thu hình còn gọi là ti vi."
+  },
+  {
+    id: "b5_2", lesson: 5,
+    q: "Máy thu hình (ti vi) có tác dụng gì?",
+    options: [
+      "Xem các chương trình truyền hình như tin tức, giải trí và giáo dục",
+      "Chỉ để nghe âm thanh, không có hình ảnh",
+      "Dùng để chiếu sáng bàn học",
+      "Dùng để nấu thức ăn"
+    ],
+    answer: 0,
+    exp: "Máy thu hình (ti vi) dùng để xem các chương trình truyền hình như tin tức, giải trí và giáo dục."
+  },
+  {
+    id: "b5_3", lesson: 5,
+    q: "Những tên gọi nào sau đây là các kênh truyền hình được nêu trong bài học?",
+    options: [
+      "VTV1, VTV3, VTV7",
+      "FM 99.9, AM 610",
+      "Chụp đèn, Thân đèn, Đế đèn",
+      "Quạt trần, Quạt bàn, Quạt hộp"
+    ],
+    answer: 0,
+    exp: "VTV1, VTV3, VTV7 là các kênh truyền hình."
+  },
+  {
+    id: "b5_4", lesson: 5,
+    q: "Theo ví dụ trong bài ôn tập, em có thể xem chương trình Thời sự trên kênh nào?",
+    options: [
+      "VTV1",
+      "Kênh ca nhạc ra đi ô",
+      "Bóng đèn học",
+      "Tuốc năng"
+    ],
+    answer: 0,
+    exp: "Ví dụ trong bài học: Em có thể xem Thời sự trên VTV1."
+  },
+  {
+    id: "b5_5", lesson: 5,
+    q: "Khi xem ti vi, em cần ngồi như thế nào cho đúng?",
+    options: [
+      "Ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất",
+      "Ngồi thật sát màn hình ti vi để nhìn cho thật to",
+      "Nằm nghiêng một bên và xem liên tục nhiều giờ liền",
+      "Ngồi lệch hẳn sang một góc tường"
+    ],
+    answer: 0,
+    exp: "Em cần ngồi chính diện với màn hình ti vi và giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất. Không ngồi quá gần hoặc xem quá lâu."
+  },
+  {
+    id: "b5_6", lesson: 5,
+    q: "Thói quen nào sau đây KHÔNG TỐT cho mắt khi xem ti vi?",
+    options: [
+      "Ngồi quá gần màn hình hoặc xem quá lâu",
+      "Ngồi chính diện với màn hình ti vi",
+      "Giữ khoảng cách an toàn theo khuyến cáo của nhà sản xuất",
+      "Tắt ti vi khi không xem nữa"
+    ],
+    answer: 0,
+    exp: "Khi xem ti vi, không ngồi quá gần hoặc xem quá lâu để bảo vệ mắt."
+  },
+
+  // ===== BÀI 6: AN TOÀN VỚI MÔI TRƯỜNG CÔNG NGHỆ TRONG GIA ĐÌNH (9 câu) =====
+  {
+    id: "b6_1", lesson: 6,
+    q: "Sử dụng sản phẩm công nghệ không đúng cách có thể gây ra hậu quả gì?",
+    options: [
+      "Gây hại cho sản phẩm và ảnh hưởng đến sức khỏe, tính mạng con người",
+      "Chỉ làm bẩn sản phẩm một chút, không có nguy hiểm gì",
+      "Giúp sản phẩm chạy nhanh và bền hơn",
+      "Không gây ảnh hưởng gì cả"
+    ],
+    answer: 0,
+    exp: "Sử dụng sản phẩm công nghệ không đúng cách có thể gây hại cho sản phẩm và ảnh hưởng đến sức khỏe, tính mạng con người."
+  },
+  {
+    id: "b6_2", lesson: 6,
+    q: "Những việc làm nào sau đây có thể gây BỎNG?",
+    options: [
+      "Chạm vào bàn là đang nóng, hơi nước nóng",
+      "Đóng cửa tủ lạnh sau khi lấy đồ",
+      "Tắt đèn học khi học xong",
+      "Ngồi chính diện xem ti vi"
+    ],
+    answer: 0,
+    exp: "Chạm vào bàn là đang nóng, hơi nước nóng có thể gây bỏng."
+  },
+  {
+    id: "b6_3", lesson: 6,
+    q: "Những việc làm nào sau đây có thể gây ĐIỆN GIẬT?",
+    options: [
+      "Chọc đồ vật vào ổ điện, chạm vào dây điện bị hở hoặc thiết bị điện khi tay ướt",
+      "Chạm vào hơi nước nóng từ nồi cơm",
+      "Điều chỉnh âm lượng ra đi ô vừa nghe",
+      "Đặt đèn học trên bàn khô ráo"
+    ],
+    answer: 0,
+    exp: "Chọc đồ vật vào ổ điện, chạm vào dây điện bị hở hoặc thiết bị điện khi tay ướt có thể gây điện giật."
+  },
+  {
+    id: "b6_4", lesson: 6,
+    q: "Khi tay đang ướt, em có được chạm vào thiết bị điện hoặc ổ cắm không?",
+    options: [
+      "Không được chạm, vì rất dễ bị điện giật",
+      "Được chạm nếu chạm thật nhanh",
+      "Chỉ cần không chạm vào bàn là thôi",
+      "Được chạm thoải mái vì tay ướt sẽ mát"
+    ],
+    answer: 0,
+    exp: "Không chạm vào thiết bị điện khi tay ướt vì có thể gây điện giật nguy hiểm."
+  },
+  {
+    id: "b6_5", lesson: 6,
+    q: "Việc làm nào sau đây giúp sử dụng đồ dùng điện TIẾT KIỆM?",
+    options: [
+      "Đóng tủ lạnh sau khi lấy đồ và tắt thiết bị khi không sử dụng",
+      "Mở cửa tủ lạnh thật lâu cho mát nhà",
+      "Bật đèn học và quạt điện suốt ngày kể cả khi ra ngoài",
+      "Cắm thật nhiều đồ dùng điện cùng lúc vào một ổ cắm"
+    ],
+    answer: 0,
+    exp: "Đóng tủ lạnh sau khi lấy đồ và tắt thiết bị khi không sử dụng giúp tiết kiệm điện và bền đồ dùng."
+  },
+  {
+    id: "b6_6", lesson: 6,
+    q: "Vì sao em KHÔNG NÊN cắm nhiều đồ dùng điện cùng lúc vào một ổ cắm?",
+    options: [
+      "Để đảm bảo an toàn điện, tránh sự cố nguy hiểm",
+      "Vì ổ cắm sẽ bị bẩn",
+      "Vì làm thế sẽ tốn ít điện hơn",
+      "Vì đồ dùng điện sẽ chạy chậm lại"
+    ],
+    answer: 0,
+    exp: "Không cắm nhiều đồ dùng điện cùng lúc vào một ổ cắm là quy tắc an toàn khi sử dụng đồ dùng trong gia đình."
+  },
+  {
+    id: "b6_7", lesson: 6,
+    q: "Khi phát hiện dây điện bị hở hoặc sự cố mất an toàn trong nhà, em cần làm gì?",
+    options: [
+      "Tránh xa nơi nguy hiểm, không chạm vào dây điện bị hở, báo ngay cho người lớn và nhắc mọi người tránh xa",
+      "Lấy băng keo tự quấn lại dây điện bị hở",
+      "Lấy que sắt chọc vào kiểm tra xem còn điện không",
+      "Đứng lại thật gần để quan sát rồi mới đi báo"
+    ],
+    answer: 0,
+    exp: "Khi phát hiện sự cố mất an toàn: em tránh xa nơi nguy hiểm, không chạm vào dây điện bị hở, báo ngay cho người lớn và nhắc mọi người tránh xa."
+  },
+  {
+    id: "b6_8", lesson: 6,
+    q: "Hành động nào sau đây ĐÚNG quy tắc an toàn với đồ dùng trong gia đình?",
+    options: [
+      "Không đưa tay vào lồng quạt đang hoạt động và không chạm vào thiết bị điện khi tay ướt",
+      "Chọc bút chì vào lỗ ổ điện khi rảnh rỗi",
+      "Rút phích cắm bằng cách giật mạnh dây nguồn",
+      "Chạm tay vào bàn là đang cắm điện xem đã nóng chưa"
+    ],
+    answer: 0,
+    exp: "Không đưa tay vào lồng quạt đang hoạt động và không chạm vào thiết bị điện khi tay ướt giúp bảo vệ an toàn cho em."
+  },
+  {
+    id: "b6_9", lesson: 6,
+    q: "Tình huống: Sau khi lấy sữa trong tủ lạnh ra uống, em nên làm gì ngay?",
+    options: [
+      "Đóng kín cửa tủ lạnh ngay sau khi lấy đồ",
+      "Để hé cửa tủ lạnh để lát nữa lấy tiếp cho tiện",
+      "Rút dây nguồn tủ lạnh ra ngay",
+      "Đặt quạt điện thổi thẳng vào trong tủ lạnh"
+    ],
+    answer: 0,
+    exp: "Đóng tủ lạnh sau khi lấy đồ giúp bảo quản thực phẩm tốt và tiết kiệm điện."
+  }
+];
+
+// ===== STATE =====
+const STORAGE_KEY = "congnghe3_moctien_v1";
+let state = {
+  soundOn: true,
+  mode: "exam15",
+  lessonFilter: null,
+  questions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  answered: false,
+  wrongInSession: [],
+  history: { testsDone: 0, bestScore: null, wrongIds: [] }
+};
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.history = {
+        testsDone: parsed.testsDone || 0,
+        bestScore: parsed.bestScore ?? null,
+        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+      };
+    }
+  } catch (e) {}
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+  } catch (e) {}
+}
+
+// ===== AUDIO (OFFLINE WEB AUDIO API) =====
+let audioCtx = null;
+function playTone(isCorrect) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isCorrect) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(210, now + 0.22);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("btnSound").textContent = state.soundOn ? "🔊 Âm" : "🔇 Tắt âm";
+}
+
+// ===== SHUFFLE (FISHER-YATES) =====
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestion(rawQ) {
+  const indexed = rawQ.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === rawQ.answer
+  }));
+  const shuffledOpts = shuffle(indexed);
+  return {
+    id: rawQ.id,
+    lesson: rawQ.lesson,
+    q: rawQ.q,
+    options: shuffledOpts,
+    exp: rawQ.exp
+  };
+}
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  ["screenHome", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  renderHome();
+  showScreen("screenHome");
+}
+
+function openSummary() {
+  showScreen("screenSummary");
+}
+
+function confirmQuit() {
+  if (confirm("Con muốn quay lại trang chủ không?")) {
+    goHome();
+  }
+}
+
+// ===== RENDER HOME =====
+function renderHome() {
+  document.getElementById("statTests").textContent = `📝 Đã làm: ${state.history.testsDone} đề`;
+  document.getElementById("statBest").textContent =
+    state.history.bestScore !== null ? `🏆 Cao nhất: ${state.history.bestScore}/10` : "🏆 Cao nhất: --";
+  document.getElementById("badgeTotalCount").textContent = `${QUESTION_BANK.length} CÂU`;
+
+  const wrongCount = state.history.wrongIds.length;
+  document.getElementById("badgeWrongCount").textContent = `${wrongCount} câu`;
+  const btnWrong = document.getElementById("btnWrongMode");
+  btnWrong.style.opacity = wrongCount > 0 ? "1" : "0.6";
+
+  const grid = document.getElementById("lessonGrid");
+  grid.innerHTML = "";
+  LESSONS.forEach(ls => {
+    const count = QUESTION_BANK.filter(q => q.lesson === ls.id).length;
+    const btn = document.createElement("button");
+    btn.className = "lesson-btn";
+    btn.onclick = () => startQuiz("lesson", ls.id);
+    btn.innerHTML = `
+      <div class="lesson-emoji">${ls.emoji}</div>
+      <div class="lesson-info">
+        <strong>${ls.title}</strong>
+        <span>${count} câu hỏi xáo trộn</span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+// ===== START QUIZ =====
+function startQuiz(mode, lessonId = null) {
+  state.mode = mode;
+  state.lessonFilter = lessonId;
+
+  let pool = [];
+  if (mode === "exam15") {
+    // Lấy cân đối tất cả các bài rồi bổ sung ngẫu nhiên cho đủ 15 câu
+    const picked = [];
+    const usedIds = new Set();
+    LESSONS.forEach(ls => {
+      const inLesson = shuffle(QUESTION_BANK.filter(q => q.lesson === ls.id));
+      const take = ls.id === 2 || ls.id === 3 ? 3 : 2;
+      inLesson.slice(0, take).forEach(q => {
+        picked.push(q);
+        usedIds.add(q.id);
+      });
+    });
+    const remaining = shuffle(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+    while (picked.length < 15 && remaining.length > 0) {
+      picked.push(remaining.pop());
+    }
+    pool = shuffle(picked);
+  } else if (mode === "exam25") {
+    pool = shuffle(QUESTION_BANK).slice(0, 25);
+  } else if (mode === "all") {
+    pool = shuffle(QUESTION_BANK);
+  } else if (mode === "lesson") {
+    pool = shuffle(QUESTION_BANK.filter(q => q.lesson === lessonId));
+  } else if (mode === "wrong") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.wrongIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Tuyệt vời! Hiện không có câu nào làm sai. Con hãy chọn Đề Thi Thử để luyện tiếp nhé!");
+      return;
+    }
+  }
+
+  state.questions = pool.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.answered = false;
+
+  showScreen("screenQuiz");
+  renderQuestion();
+}
+
+function restartSameMode() {
+  startQuiz(state.mode, state.lessonFilter);
+}
+
+// ===== RENDER QUESTION =====
+const LETTERS = ["A", "B", "C", "D"];
+const GOOD_PRAISES = [
+  "Giỏi quá Mộc Tiên ơi! 🎉",
+  "Chính xác tuyệt đối! ⭐",
+  "Đúng rồi, nhớ bài siêu kỹ! 👏",
+  "Tuyệt vời luôn! 🌟",
+  "Chuẩn không cần chỉnh! 💯"
+];
+
+function renderQuestion() {
+  const qObj = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  state.answered = false;
+
+  document.getElementById("quizCounter").textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width = `${(state.currentIndex / total) * 100}%`;
+
+  const lsInfo = LESSONS.find(l => l.id === qObj.lesson);
+  document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+  document.getElementById("questionText").textContent = qObj.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.onclick = () => selectOption(idx);
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    list.appendChild(btn);
+  });
+
+  document.getElementById("feedbackBox").className = "feedback-box hidden";
+  const btnNext = document.getElementById("btnNext");
+  btnNext.classList.add("hidden");
+  btnNext.textContent = state.currentIndex === total - 1 ? "Xem kết quả 🏆" : "Câu tiếp theo ➜";
+}
+
+function selectOption(chosenIdx) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const qObj = state.questions[state.currentIndex];
+  const buttons = document.querySelectorAll("#optionsList .option-btn");
+  const chosenOpt = qObj.options[chosenIdx];
+  const correctOpt = qObj.options.find(o => o.isCorrect);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (qObj.options[idx].isCorrect) {
+      btn.classList.add("correct");
+    } else if (idx === chosenIdx) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const fbBox = document.getElementById("feedbackBox");
+  const fbTitle = document.getElementById("feedbackTitle");
+  const fbExp = document.getElementById("feedbackExp");
+
+  if (chosenOpt.isCorrect) {
+    state.correctCount++;
+    playTone(true);
+    fbBox.className = "feedback-box ok";
+    fbTitle.textContent = GOOD_PRAISES[Math.floor(Math.random() * GOOD_PRAISES.length)];
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    // Nếu trước đó từng sai câu này thì gỡ khỏi danh sách sai
+    state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+  } else {
+    playTone(false);
+    fbBox.className = "feedback-box no";
+    fbTitle.textContent = "Chưa đúng rồi, con xem lại đáp án xanh nhé! 💪";
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    state.wrongInSession.push({
+      q: qObj.q,
+      chosen: chosenOpt.text,
+      correct: correctOpt.text,
+      exp: qObj.exp
+    });
+    if (!state.history.wrongIds.includes(qObj.id)) {
+      state.history.wrongIds.push(qObj.id);
+    }
+  }
+
+  saveHistory();
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+  document.getElementById("btnNext").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (state.currentIndex + 1 < state.questions.length) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+// ===== RESULT =====
+function finishQuiz() {
+  const total = state.questions.length;
+  const score10 = Math.round((state.correctCount / total) * 100) / 10;
+
+  state.history.testsDone++;
+  if (state.history.bestScore === null || score10 > state.history.bestScore) {
+    state.history.bestScore = score10;
+  }
+  saveHistory();
+
+  let emoji = "🏆", stars = "⭐⭐⭐⭐⭐", msg = "Xuất sắc 10/10! Mộc Tiên thuộc bài siêu kỹ!";
+  if (score10 < 10 && score10 >= 8.5) {
+    emoji = "🌟"; stars = "⭐⭐⭐⭐"; msg = "Giỏi lắm Mộc Tiên ơi! Gần đạt điểm tuyệt đối rồi!";
+  } else if (score10 >= 6.5 && score10 < 8.5) {
+    emoji = "👍"; stars = "⭐⭐⭐"; msg = "Khá tốt! Con xem lại vài câu sai là đạt 10 ngay!";
+  } else if (score10 < 6.5) {
+    emoji = "💪"; stars = "⭐⭐"; msg = "Cố lên nhé Mộc Tiên! Làm thêm 1 lượt nữa là nhớ liền!";
+  }
+
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+  document.getElementById("resStars").textContent = stars;
+  document.getElementById("resMsg").textContent = msg;
+  document.getElementById("resSub").textContent = `Con trả lời đúng ${state.correctCount} / ${total} câu.`;
+
+  const btnRetryWrong = document.getElementById("btnRetryWrong");
+  btnRetryWrong.classList.toggle("hidden", state.history.wrongIds.length === 0);
+
+  const reviewWrap = document.getElementById("reviewWrap");
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  if (state.wrongInSession.length > 0) {
+    reviewWrap.classList.remove("hidden");
+    state.wrongInSession.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="rv-q">${i + 1}. ${item.q}</div>
+        <div class="rv-wrong">❌ Con chọn: ${item.chosen}</div>
+        <div class="rv-right">✅ Đáp án đúng: ${item.correct}</div>
+        <div class="rv-exp">💡 ${item.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    reviewWrap.classList.add("hidden");
+  }
+
+  showScreen("screenResult");
+}
+
+// INIT
+loadHistory();
+renderHome();
+</script>
+</body>
+</html>
