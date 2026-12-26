@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ôn Tập Tiếng Việt Lớp 3 — Kết Nối Tri Thức • Bé Mộc Tiên</title>
+<style>
+  :root {
+    --bg: #fff5f8;
+    --card: #ffffff;
+    --primary: #ec4899;
+    --primary-dark: #db2777;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #3b1d33;
+    --muted: #6b5566;
+    --border: #fbcfe8;
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe4ef 0%, #fff9fb 48%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 840px;
+    padding: 18px 16px 42px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 6px 14px rgba(236, 72, 153, 0.28);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.2;
+    color: #831843;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(157, 23, 77, 0.08);
+    border: 2px solid #fce7f3;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* HOME SCREEN */
+  .hero-banner {
+    background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-banner h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+
+  .hero-banner p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.94;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #9d174d;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(219, 39, 119, 0.14);
+  }
+
+  .mode-btn:active {
+    transform: scale(0.98);
+  }
+
+  .mode-btn.primary-mode {
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border-color: #f9a8d4;
+  }
+
+  .mode-btn.wrong-mode {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-color: #fdba74;
+  }
+
+  .mode-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #fce7f3;
+    color: #9d174d;
+  }
+
+  .primary-mode .mode-badge {
+    background: #db2777;
+    color: #fff;
+  }
+
+  .wrong-mode .mode-badge {
+    background: #ea580c;
+    color: #fff;
+  }
+
+  .mode-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #831843;
+  }
+
+  .mode-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    border: 2px solid var(--border);
+    background: #fff9fc;
+    border-radius: 15px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+
+  .lesson-btn:hover {
+    border-color: var(--primary-dark);
+    background: #fce7f3;
+  }
+
+  .lesson-btn:active {
+    transform: scale(0.98);
+  }
+
+  .lesson-emoji {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(219, 39, 119, 0.12);
+  }
+
+  .lesson-info strong {
+    display: block;
+    font-size: 15px;
+    color: #831843;
+  }
+
+  .lesson-info span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-pill {
+    background: #fce7f3;
+    color: #9d174d;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .quiz-score-pill {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #fce7f3;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ec4899, #10b981);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .lesson-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #9d174d;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    padding: 5px 12px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+  }
+
+  .passage-box {
+    background: #fffbeb;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: #451a03;
+    white-space: pre-line;
+  }
+
+  .question-text {
+    font-size: 20.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #831843;
+    margin: 0 0 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 58px;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.14s;
+    line-height: 1.38;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary-dark);
+    background: #fdf2f8;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #fce7f3;
+    color: #9d174d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.ok {
+    background: #ecfdf5;
+    border: 2px solid #86efac;
+    color: #14532d;
+  }
+
+  .feedback-box.no {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--primary-dark);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: #be185d;
+  }
+
+  .btn-secondary {
+    background: #fce7f3;
+    color: #9d174d;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  /* RESULT SCREEN */
+  .result-hero {
+    text-align: center;
+    padding: 14px 10px 22px;
+  }
+
+  .result-emoji {
+    font-size: 64px;
+    margin-bottom: 8px;
+  }
+
+  .result-score {
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 4px 0;
+  }
+
+  .result-stars {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin: 6px 0 10px;
+  }
+
+  .result-msg {
+    font-size: 18px;
+    font-weight: 800;
+    color: #831843;
+    margin: 0 0 6px;
+  }
+
+  .result-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .review-item {
+    border: 2px solid #fecaca;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .review-item .rv-q {
+    font-weight: 800;
+    color: #831843;
+    margin-bottom: 6px;
+  }
+
+  .review-item .rv-wrong {
+    color: var(--danger);
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-right {
+    color: var(--success);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-exp {
+    color: #475569;
+    font-size: 14px;
+  }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    margin-top: 14px;
+  }
+
+  .summary-lesson {
+    background: #fff9fc;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .summary-lesson h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #be185d;
+  }
+
+  .summary-lesson ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #4a2540;
+  }
+
+  .summary-lesson li {
+    margin-bottom: 4px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .question-text { font-size: 18.5px; }
+    .option-btn { font-size: 15.5px; padding: 12px 14px; min-height: 54px; }
+    .hero-banner h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🌸</div>
+      <div>
+        <h1>Tiếng Việt Lớp 3 — HK I</h1>
+        <p>Kết Nối Tri Thức • Bé Mộc Tiên (3.5)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="toan.html" title="Chuyển sang môn Toán">☁️ Toán</a>
+      <a class="icon-btn" href="index.html" title="Chuyển sang môn Công nghệ">💡 Công nghệ</a>
+      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊 Âm</button>
+      <button class="icon-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <main id="screenHome" class="card">
+    <div class="hero-banner">
+      <div>
+        <h2>Chào Mộc Tiên! Cùng ôn Tiếng Việt nhé 🌸✨</h2>
+        <p>Bám sát sách Tiếng Việt 3 Tập 1 — Kết nối tri thức với cuộc sống!</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" id="statTests">📝 Đã làm: 0 đề</div>
+        <div class="stat-pill" id="statBest">🏆 Cao nhất: --</div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Chọn chế độ luyện tập</div>
+    <div class="mode-grid">
+      <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
+        <span class="mode-badge">PHỔ BIẾN NHẤT</span>
+        <span class="mode-title">🎯 Đề Thi Thử (15 câu)</span>
+        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 6 chuyên đề, chấm điểm thang 10.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('exam25')">
+        <span class="mode-badge">TỔNG ÔN</span>
+        <span class="mode-title">⚡ Đề Nâng Cao (25 câu)</span>
+        <span class="mode-desc">Luyện sâu ngữ pháp, dấu câu, so sánh và đọc hiểu.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('all')">
+        <span class="mode-badge" id="badgeTotalCount">60 CÂU</span>
+        <span class="mode-title">📚 Chinh Phục Toàn Bộ</span>
+        <span class="mode-desc">Làm hết toàn bộ 60 câu hỏi (xáo trộn thứ tự mỗi lần).</span>
+      </button>
+
+      <button class="mode-btn wrong-mode" id="btnWrongMode" onclick="startQuiz('wrong')">
+        <span class="mode-badge" id="badgeWrongCount">0 câu</span>
+        <span class="mode-title">🔁 Ôn Lại Câu Hay Nhầm</span>
+        <span class="mode-desc">Tự động gom các câu con từng làm sai để luyện lại.</span>
+      </button>
+    </div>
+
+    <div class="section-title">📖 Hoặc ôn riêng từng chuyên đề</div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="section-title">📘 Xem nhanh bảng mẹo nhớ Tiếng Việt 3</div>
+    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">🌸 Mở bảng tóm tắt nhanh 6 chuyên đề trước khi thi</button>
+  </main>
+
+  <!-- SUMMARY SCREEN -->
+  <section id="screenSummary" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill">🌸 Tóm Tắt Nhanh Tiếng Việt 3 (Kết Nối Tri Thức — HK I)</span>
+      <button class="btn btn-primary" style="padding:10px 16px; font-size:15px;" onclick="startQuiz('exam15')">🎯 Làm đề thi ngay</button>
+    </div>
+    <div class="summary-box">
+      <div class="summary-lesson">
+        <h3>1. Từ chỉ sự vật, hoạt động, đặc điểm</h3>
+        <ul>
+          <li><b>Từ chỉ sự vật:</b> gọi tên người, con vật, đồ vật, cây cối, hiện tượng tự nhiên <i>(thầy cô, chú mèo, quyển vở, bông hoa, cơn mưa)</i>.</li>
+          <li><b>Từ chỉ hoạt động:</b> chỉ việc làm, cử động của người, vật <i>(đọc sách, chạy nhảy, ca hát, quét nhà, hót)</i>.</li>
+          <li><b>Từ chỉ đặc điểm:</b> chỉ màu sắc, hình dáng, kích thước, tính nết, mùi vị <i>(xanh biếc, cao lớn, ngoan ngoãn, thơm ngát)</i>.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>2. Từ cùng nghĩa, trái nghĩa & 4 chủ điểm HK I</h3>
+        <ul>
+          <li><b>4 chủ điểm Tập 1:</b> Những trải nghiệm thú vị • Cổng trường rộng mở • Mái nhà yêu thương • Cộng đồng gắn bó.</li>
+          <li><b>Từ cùng nghĩa:</b> nghĩa giống hoặc gần giống nhau <i>(chăm chỉ – cần cù; vui vẻ – phấn khởi; hiền lành – dịu hiền)</i>.</li>
+          <li><b>Từ trái nghĩa:</b> nghĩa trái ngược nhau <i>(chăm chỉ ≠ lười biếng; cao lớn ≠ nhỏ bé; sáng sủa ≠ tối tăm)</i>.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>3. Các kiểu câu lớp 3</h3>
+        <ul>
+          <li><b>Câu giới thiệu (Ai là gì?):</b> dùng từ "là" để giới thiệu <i>(Em là học sinh lớp 3.)</i></li>
+          <li><b>Câu nêu hoạt động (Ai làm gì?):</b> kể việc làm của người, vật <i>(Mộc Tiên đang đọc sách.)</i></li>
+          <li><b>Câu nêu đặc điểm (Ai / Cái gì thế nào?):</b> tả tính chất, dáng vẻ <i>(Sân trường rất rộng rãi.)</i></li>
+          <li><b>Câu hỏi:</b> dùng để hỏi, cuối câu có dấu chấm hỏi <b>(?)</b>.</li>
+          <li><b>Câu cảm:</b> bộc lộ cảm xúc <i>(Ôi, chà, biết bao, quá...)</i>, cuối câu có dấu chấm than <b>(!)</b>.</li>
+          <li><b>Câu khiến:</b> nêu yêu cầu, đề nghị <i>(hãy, đừng, chớ, đi, nào...)</i>, cuối câu có dấu <b>(.)</b> hoặc <b>(!)</b>.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>4. Biện pháp tu từ So sánh</h3>
+        <ul>
+          <li>So sánh 2 sự vật có nét giống nhau qua từ so sánh: <b>như, là, tựa như, hệt như, giống như...</b></li>
+          <li>Ví dụ: <i>"Trẻ em <b>như</b> búp trên cành"</i> (so sánh <b>trẻ em</b> với <b>búp trên cành</b>).</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>5. Dấu câu & Chính tả chuẩn</h3>
+        <ul>
+          <li><b>Dấu chấm (.):</b> kết thúc câu kể. <b>Dấu phẩy (,):</b> ngăn cách các bộ phận cùng loại hoặc các ý trong câu.</li>
+          <li><b>Dấu chấm hỏi (?):</b> kết thúc câu hỏi. <b>Dấu chấm than (!):</b> kết thúc câu cảm, câu khiến.</li>
+          <li><b>Dấu hai chấm (:):</b> báo hiệu lời nói nhân vật (thường đi với dấu ngoặc kép <b>" "</b> hoặc gạch đầu dòng) hoặc phần liệt kê.</li>
+          <li><b>Chính tả:</b> viết hoa tên người, tên địa danh Việt Nam; cẩn thận cặp dễ nhầm <b>s/x, tr/ch, l/n, hỏi/ngã</b>.</li>
+        </ul>
+      </div>
+      <div class="summary-lesson">
+        <h3>6. Mẹo làm bài Đọc hiểu</h3>
+        <ul>
+          <li>Đọc kỹ đoạn văn ít nhất 2 lần trước khi chọn đáp án.</li>
+          <li>Tìm đúng câu chứa chi tiết trong bài, không đoán mò.</li>
+          <li>Chú ý bài học, tình cảm mà câu chuyện muốn gửi gắm.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill" id="quizCounter">Câu 1 / 15</span>
+      <span class="quiz-score-pill" id="quizStreak">⭐ Đúng: 0</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="lesson-tag" id="questionLesson">Chuyên đề 1</div>
+    <div id="passageBox" class="passage-box hidden"></div>
+    <h2 class="question-text" id="questionText">...</h2>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackExp"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-secondary" onclick="confirmQuit()">Thoát</button>
+      <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <div class="result-score" id="resScore">10 / 10 điểm</div>
+      <div class="result-stars" id="resStars">⭐⭐⭐⭐⭐</div>
+      <p class="result-msg" id="resMsg">Xuất sắc quá Mộc Tiên ơi!</p>
+      <p class="result-sub" id="resSub">Con trả lời đúng 15 / 15 câu.</p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartSameMode()">🔄 Làm đề mới (xáo trộn lại)</button>
+      <button class="btn btn-success hidden" id="btnRetryWrong" onclick="startQuiz('wrong')">🔁 Ôn ngay câu làm sai</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Về trang chủ</button>
+    </div>
+
+    <div id="reviewWrap" class="hidden">
+      <div class="section-title">📌 Xem lại các câu con làm chưa đúng để nhớ kỹ hơn:</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const LESSONS = [
+  { id: 1, title: "1. Từ sự vật, hoạt động, đặc điểm", emoji: "🏷️" },
+  { id: 2, title: "2. Từ cùng nghĩa, trái nghĩa", emoji: "🔄" },
+  { id: 3, title: "3. Các kiểu câu lớp 3", emoji: "💬" },
+  { id: 4, title: "4. Biện pháp So sánh", emoji: "✨" },
+  { id: 5, title: "5. Dấu câu & Chính tả", emoji: "✍️" },
+  { id: 6, title: "6. Đọc hiểu đoạn ngắn", emoji: "📖" }
+];
+
+// Ngân hàng 60 câu hỏi Tiếng Việt lớp 3 Tập 1 — Kết nối tri thức với cuộc sống
+const QUESTION_BANK = [
+  // ===== CHUYÊN ĐỀ 1: TỪ CHỈ SỰ VẬT, HOẠT ĐỘNG, ĐẶC ĐIỂM (10 câu) =====
+  {
+    id: "tv1_1", lesson: 1,
+    q: "Nhóm từ nào dưới đây CHỈ gồm các TỪ CHỈ SỰ VẬT?",
+    options: [
+      "Thầy giáo, quyển vở, dòng sông, chú mèo",
+      "Chạy nhảy, quyển vở, xinh đẹp, dòng sông",
+      "Xanh biếc, cao lớn, ngoan ngoãn, thơm ngát",
+      "Đọc sách, viết bài, ca hát, quét nhà"
+    ],
+    answer: 0,
+    exp: "Thầy giáo, quyển vở, dòng sông, chú mèo đều gọi tên người, vật, con vật, cảnh vật nên là từ chỉ sự vật."
+  },
+  {
+    id: "tv1_2", lesson: 1,
+    q: "Nhóm từ nào dưới đây CHỈ gồm các TỪ CHỈ HOẠT ĐỘNG?",
+    options: [
+      "Đọc sách, viết bài, chạy nhảy, tưới cây",
+      "Bàn ghế, phấn trắng, bảng đen, thước kẻ",
+      "Hiền lành, chăm chỉ, gọn gàng, sạch sẽ",
+      "Ông bà, bố mẹ, anh chị, em bé"
+    ],
+    answer: 0,
+    exp: "Đọc sách, viết bài, chạy nhảy, tưới cây đều chỉ việc làm nên là từ chỉ hoạt động."
+  },
+  {
+    id: "tv1_3", lesson: 1,
+    q: "Nhóm từ nào dưới đây CHỈ gồm các TỪ CHỈ ĐẶC ĐIỂM?",
+    options: [
+      "Xanh biếc, cao lớn, thơm ngát, ngoan ngoãn",
+      "Bông hoa, cái bàn, đám mây, ngọn núi",
+      "Học bài, đá bóng, vẽ tranh, bơi lội",
+      "Trường học, lớp học, thư viện, sân chơi"
+    ],
+    answer: 0,
+    exp: "Xanh biếc (màu sắc), cao lớn (hình dáng), thơm ngát (mùi vị), ngoan ngoãn (tính nết) đều là từ chỉ đặc điểm."
+  },
+  {
+    id: "tv1_4", lesson: 1,
+    q: "Trong câu: 'Những chú chim sơn ca đang hót líu lo trên cành cây.', từ nào là TỪ CHỈ HOẠT ĐỘNG?",
+    options: ["hót", "chim sơn ca", "cành cây", "líu lo"],
+    answer: 0,
+    exp: "'Hót' chỉ hoạt động của chú chim. 'Chim sơn ca', 'cành cây' là sự vật; 'líu lo' là đặc điểm âm thanh."
+  },
+  {
+    id: "tv1_5", lesson: 1,
+    q: "Trong câu: 'Mái tóc của bà em đã bạc trắng.', từ 'bạc trắng' thuộc loại từ nào?",
+    options: [
+      "Từ chỉ đặc điểm",
+      "Từ chỉ sự vật",
+      "Từ chỉ hoạt động",
+      "Từ chỉ thời gian"
+    ],
+    answer: 0,
+    exp: "'Bạc trắng' chỉ màu sắc của mái tóc nên là từ chỉ đặc điểm."
+  },
+  {
+    id: "tv1_6", lesson: 1,
+    q: "Từ nào dưới đây KHÔNG PHẢI là từ chỉ sự vật?",
+    options: ["vui vẻ", "cặp sách", "mặt trời", "bác sĩ"],
+    answer: 0,
+    exp: "'Vui vẻ' là từ chỉ đặc điểm (tâm trạng), còn cặp sách, mặt trời, bác sĩ là từ chỉ sự vật."
+  },
+  {
+    id: "tv1_7", lesson: 1,
+    q: "Trong câu: 'Cơn mưa mùa hè rơi rào rào xuống sân trường.', từ nào là TỪ CHỈ HOẠT ĐỘNG?",
+    options: ["rơi", "cơn mưa", "sân trường", "rào rào"],
+    answer: 0,
+    exp: "'Rơi' chỉ hoạt động của cơn mưa."
+  },
+  {
+    id: "tv1_8", lesson: 1,
+    q: "Trong câu: 'Cô giáo em rất dịu dàng và ân cần.', các từ chỉ đặc điểm là:",
+    options: [
+      "dịu dàng, ân cần",
+      "cô giáo, em",
+      "cô giáo, dịu dàng",
+      "rất, và"
+    ],
+    answer: 0,
+    exp: "'Dịu dàng' và 'ân cần' chỉ tính tình của cô giáo nên là từ chỉ đặc điểm."
+  },
+  {
+    id: "tv1_9", lesson: 1,
+    q: "Từ nào dưới đây là từ chỉ hoạt động thường thấy ở trường học?",
+    options: ["giảng bài", "bảng đen", "sân trường", "sạch sẽ"],
+    answer: 0,
+    exp: "'Giảng bài' là hoạt động của thầy cô giáo."
+  },
+  {
+    id: "tv1_10", lesson: 1,
+    q: "Điền từ chỉ đặc điểm thích hợp vào chỗ trống: 'Hương hoa sữa mùa thu ... khắp phố phường.'",
+    options: ["thơm ngát", "chạy bộ", "quyển sách", "cái bàn"],
+    answer: 0,
+    exp: "'Thơm ngát' là từ chỉ đặc điểm mùi hương phù hợp nhất với hương hoa sữa."
+  },
+
+  // ===== CHUYÊN ĐỀ 2: TỪ CÙNG NGHĨA, TRÁI NGHĨA & VỐN TỪ CHỦ ĐIỂM (10 câu) =====
+  {
+    id: "tv2_1", lesson: 2,
+    q: "Từ nào CÙNG NGHĨA với từ 'chăm chỉ'?",
+    options: ["cần cù", "lười biếng", "vội vàng", "nhút nhát"],
+    answer: 0,
+    exp: "'Chăm chỉ' và 'cần cù' đều chỉ sự siêng năng, chịu khó làm việc, học tập."
+  },
+  {
+    id: "tv2_2", lesson: 2,
+    q: "Từ nào TRÁI NGHĨA với từ 'chăm chỉ'?",
+    options: ["lười biếng", "siêng năng", "chịu khó", "cần mẫn"],
+    answer: 0,
+    exp: "'Chăm chỉ' trái nghĩa với 'lười biếng'."
+  },
+  {
+    id: "tv2_3", lesson: 2,
+    q: "Từ nào CÙNG NGHĨA với từ 'vui vẻ'?",
+    options: ["phấn khởi", "buồn bã", "lo lắng", "giận dữ"],
+    answer: 0,
+    exp: "'Vui vẻ' và 'phấn khởi' cùng chỉ tâm trạng vui mừng, hào hứng."
+  },
+  {
+    id: "tv2_4", lesson: 2,
+    q: "Từ nào TRÁI NGHĨA với từ 'gọn gàng'?",
+    options: ["bừa bộn", "ngăn nắp", "sạch sẽ", "tươm tất"],
+    answer: 0,
+    exp: "'Gọn gàng' (ngăn nắp) trái nghĩa với 'bừa bộn'."
+  },
+  {
+    id: "tv2_5", lesson: 2,
+    q: "Cặp từ nào dưới đây là cặp từ TRÁI NGHĨA?",
+    options: [
+      "dũng cảm – nhút nhát",
+      "hiền lành – dịu hiền",
+      "rộng lớn – bao la",
+      "thông minh – sáng dạ"
+    ],
+    answer: 0,
+    exp: "'Dũng cảm' trái nghĩa với 'nhút nhát'. Ba cặp còn lại đều là từ cùng nghĩa."
+  },
+  {
+    id: "tv2_6", lesson: 2,
+    q: "Nhóm từ nào dưới đây thuộc chủ điểm 'Mái nhà yêu thương' (Gia đình)?",
+    options: [
+      "Ông bà, cha mẹ, yêu thương, đầm ấm",
+      "Bảng đen, phấn trắng, trống trường, thầy cô",
+      "Bác nông dân, chú công nhân, cô y tá, hàng xóm",
+      "Biển xanh, cát trắng, rặng dừa, con tàu"
+    ],
+    answer: 0,
+    exp: "Ông bà, cha mẹ, yêu thương, đầm ấm là các từ thuộc chủ điểm gia đình (Mái nhà yêu thương)."
+  },
+  {
+    id: "tv2_7", lesson: 2,
+    q: "Nhóm từ nào dưới đây thuộc chủ điểm 'Cổng trường rộng mở' (Trường học)?",
+    options: [
+      "Thư viện, bạn bè, thầy cô, học tập",
+      "Bếp lửa, mâm cơm, ông nội, bà ngoại",
+      "Chợ quê, con đường, cây đa, giếng nước",
+      "Bãi biển, cánh diều, khu rừng, dòng suối"
+    ],
+    answer: 0,
+    exp: "Thư viện, bạn bè, thầy cô, học tập là các từ ngữ về trường học."
+  },
+  {
+    id: "tv2_8", lesson: 2,
+    q: "Từ nào dưới đây chỉ đức tính tốt khi sống trong 'Cộng đồng gắn bó'?",
+    options: ["đoàn kết", "ích kỉ", "thờ ơ", "ghen tị"],
+    answer: 0,
+    exp: "'Đoàn kết' (biết yêu thương, giúp đỡ mọi người xung quanh) là đức tính tốt đẹp của cộng đồng."
+  },
+  {
+    id: "tv2_9", lesson: 2,
+    q: "Từ nào TRÁI NGHĨA với từ 'ồn ào'?",
+    options: ["yên tĩnh", "náo nhiệt", "rộn ràng", "tấp nập"],
+    answer: 0,
+    exp: "'Ồn ào' trái nghĩa với 'yên tĩnh'."
+  },
+  {
+    id: "tv2_10", lesson: 2,
+    q: "Trong câu: 'Ngôi nhà của em tuy nhỏ bé nhưng luôn tràn ngập tiếng cười.', từ TRÁI NGHĨA với 'nhỏ bé' là:",
+    options: ["rộng lớn", "bé xíu", "nhỏ nhắn", "tí hon"],
+    answer: 0,
+    exp: "'Nhỏ bé' trái nghĩa với 'rộng lớn' (hoặc 'to lớn')."
+  },
+
+  // ===== CHUYÊN ĐỀ 3: CÁC KIỂU CÂU LỚP 3 (10 câu) =====
+  {
+    id: "tv3_1", lesson: 3,
+    q: "Câu: 'Em là học sinh lớp 3 Trường Tiểu học Nguyễn Thị Định.' thuộc kiểu câu nào?",
+    options: [
+      "Câu giới thiệu (Ai là gì?)",
+      "Câu nêu hoạt động (Ai làm gì?)",
+      "Câu nêu đặc điểm (Ai thế nào?)",
+      "Câu hỏi"
+    ],
+    answer: 0,
+    exp: "Câu có từ 'là' dùng để giới thiệu bản thân nên là Câu giới thiệu (Ai là gì?)."
+  },
+  {
+    id: "tv3_2", lesson: 3,
+    q: "Câu: 'Các bạn nhỏ đang chơi nhảy dây ngoài sân trường.' thuộc kiểu câu nào?",
+    options: [
+      "Câu nêu hoạt động (Ai làm gì?)",
+      "Câu giới thiệu (Ai là gì?)",
+      "Câu nêu đặc điểm (Ai thế nào?)",
+      "Câu cảm"
+    ],
+    answer: 0,
+    exp: "Câu kể về việc làm 'đang chơi nhảy dây' nên là Câu nêu hoạt động (Ai làm gì?)."
+  },
+  {
+    id: "tv3_3", lesson: 3,
+    q: "Câu: 'Cánh đồng lúa chín vàng ươm và thơm ngát.' thuộc kiểu câu nào?",
+    options: [
+      "Câu nêu đặc điểm (Cái gì thế nào?)",
+      "Câu giới thiệu (Ai là gì?)",
+      "Câu nêu hoạt động (Ai làm gì?)",
+      "Câu khiến"
+    ],
+    answer: 0,
+    exp: "Câu tả đặc điểm 'vàng ươm và thơm ngát' của cánh đồng lúa nên là Câu nêu đặc điểm."
+  },
+  {
+    id: "tv3_4", lesson: 3,
+    q: "Câu nào dưới đây là CÂU CẢM (cảm thán)?",
+    options: [
+      "Ôi, bông hoa hồng này đẹp biết bao!",
+      "Bạn có thích đọc truyện cổ tích không?",
+      "Em hãy cất gọn sách vở vào cặp đi!",
+      "Bông hoa hồng có màu đỏ thắm."
+    ],
+    answer: 0,
+    exp: "Câu cảm dùng để bộc lộ cảm xúc (có từ 'Ôi', 'biết bao') và kết thúc bằng dấu chấm than (!)."
+  },
+  {
+    id: "tv3_5", lesson: 3,
+    q: "Câu nào dưới đây là CÂU KHIẾN (nêu yêu cầu, đề nghị)?",
+    options: [
+      "Các em hãy giữ gìn lớp học thật sạch sẽ nhé!",
+      "Lớp học của chúng em rất sạch sẽ.",
+      "Lớp học hôm nay sạch sẽ quá!",
+      "Hôm nay tổ nào trực nhật lớp học?"
+    ],
+    answer: 0,
+    exp: "Câu khiến nêu yêu cầu, đề nghị, thường có các từ 'hãy, đừng, chớ, đi, nhé, nào...'."
+  },
+  {
+    id: "tv3_6", lesson: 3,
+    q: "Câu nào dưới đây là CÂU HỎI?",
+    options: [
+      "Cuối tuần này nhà bạn đi đâu chơi?",
+      "Cuối tuần này nhà em đi thăm ông bà.",
+      "Chà, chuyến đi chơi vui quá!",
+      "Bạn hãy kể về chuyến đi chơi của mình đi!"
+    ],
+    answer: 0,
+    exp: "Câu hỏi dùng để hỏi điều chưa biết (có từ để hỏi 'đâu') và kết thúc bằng dấu chấm hỏi (?)."
+  },
+  {
+    id: "tv3_7", lesson: 3,
+    q: "Trong câu: 'Bác nông dân đang gặt lúa trên cánh đồng.', bộ phận trả lời cho câu hỏi 'Làm gì?' là:",
+    options: [
+      "đang gặt lúa trên cánh đồng",
+      "Bác nông dân",
+      "trên cánh đồng",
+      "Bác nông dân đang"
+    ],
+    answer: 0,
+    exp: "Hỏi 'Bác nông dân làm gì?' → Trả lời: 'đang gặt lúa trên cánh đồng'."
+  },
+  {
+    id: "tv3_8", lesson: 3,
+    q: "Trong câu: 'Chiếc cặp sách mới của em rất nhẹ và bền.', bộ phận trả lời cho câu hỏi 'Thế nào?' là:",
+    options: [
+      "rất nhẹ và bền",
+      "Chiếc cặp sách mới",
+      "của em",
+      "Chiếc cặp sách mới của em"
+    ],
+    answer: 0,
+    exp: "Hỏi 'Chiếc cặp sách mới của em thế nào?' → Trả lời: 'rất nhẹ và bền'."
+  },
+  {
+    id: "tv3_9", lesson: 3,
+    q: "Câu: 'Chú chó nhỏ là người bạn thân thiết của em.' thuộc mẫu câu nào?",
+    options: [
+      "Ai (Con gì) là gì?",
+      "Ai (Con gì) làm gì?",
+      "Ai (Con gì) thế nào?",
+      "Câu cầu khiến"
+    ],
+    answer: 0,
+    exp: "Câu có từ 'là' để giới thiệu chú chó nhỏ nên thuộc mẫu câu Ai (Con gì) là gì?"
+  },
+  {
+    id: "tv3_10", lesson: 3,
+    q: "Khi muốn nhờ bạn cho mượn cục tẩy một cách lịch sự, em chọn câu khiến nào?",
+    options: [
+      "Cậu cho tớ mượn cục tẩy một chút nhé!",
+      "Đưa cục tẩy đây ngay!",
+      "Cục tẩy của cậu màu trắng rất đẹp.",
+      "Cục tẩy này của ai thế?"
+    ],
+    answer: 0,
+    exp: "Câu 'Cậu cho tớ mượn cục tẩy một chút nhé!' là câu khiến nhẹ nhàng, lịch sự."
+  },
+
+  // ===== CHUYÊN ĐỀ 4: BIỆN PHÁP TU TỪ SO SÁNH (10 câu) =====
+  {
+    id: "tv4_1", lesson: 4,
+    q: "Câu nào dưới đây có sử dụng biện pháp SO SÁNH?",
+    options: [
+      "Mặt trăng tròn vành vạnh như chiếc đĩa bạc.",
+      "Mặt trăng mọc lên rất sớm vào buổi tối.",
+      "Đêm nay bầu trời có rất nhiều ngôi sao.",
+      "Em rất thích ngắm mặt trăng đêm Trung thu."
+    ],
+    answer: 0,
+    exp: "Câu so sánh 'mặt trăng' với 'chiếc đĩa bạc' qua từ so sánh 'như'."
+  },
+  {
+    id: "tv4_2", lesson: 4,
+    q: "Trong câu thơ: 'Trẻ em như búp trên cành', hai sự vật nào được so sánh với nhau?",
+    options: [
+      "Trẻ em và búp trên cành",
+      "Trẻ em và cành cây",
+      "Búp và cành",
+      "Trẻ em và bông hoa"
+    ],
+    answer: 0,
+    exp: "'Trẻ em' được so sánh với 'búp trên cành' qua từ so sánh 'như'."
+  },
+  {
+    id: "tv4_3", lesson: 4,
+    q: "Từ so sánh trong câu: 'Dòng sông mềm mại tựa như một dải lụa đào.' là từ nào?",
+    options: ["tựa như", "mềm mại", "dòng sông", "dải lụa đào"],
+    answer: 0,
+    exp: "Từ 'tựa như' nối hai sự vật được so sánh là 'dòng sông' và 'một dải lụa đào'."
+  },
+  {
+    id: "tv4_4", lesson: 4,
+    q: "Trong câu: 'Cây đa cổ thụ như chiếc ô khổng lồ che mát cả sân đình.', 'cây đa cổ thụ' được so sánh với sự vật nào?",
+    options: [
+      "chiếc ô khổng lồ",
+      "sân đình",
+      "bóng mát",
+      "ngôi làng"
+    ],
+    answer: 0,
+    exp: "Tán cây đa xòe rộng che mát nên được so sánh với 'chiếc ô khổng lồ'."
+  },
+  {
+    id: "tv4_5", lesson: 4,
+    q: "Những từ nào dưới đây thường dùng làm TỪ SO SÁNH?",
+    options: [
+      "như, là, tựa như, hệt như, giống như",
+      "hãy, đừng, chớ, nhé, nào",
+      "ôi, chà, trời ơi, biết bao",
+      "nhưng, tuy, vì, nên"
+    ],
+    answer: 0,
+    exp: "Các từ so sánh quen thuộc lớp 3 gồm: như, là, tựa như, hệt như, giống như..."
+  },
+  {
+    id: "tv4_6", lesson: 4,
+    q: "Điền hình ảnh so sánh phù hợp vào chỗ trống: 'Những đám mây trắng bồng bềnh như ...'",
+    options: [
+      "những cục bông gòn khổng lồ",
+      "một hòn đá nặng trịch",
+      "một cây bút chì nhọn",
+      "chiếc bảng đen trong lớp"
+    ],
+    answer: 0,
+    exp: "Mây trắng, nhẹ và xốp bồng bềnh rất giống 'những cục bông gòn khổng lồ'."
+  },
+  {
+    id: "tv4_7", lesson: 4,
+    q: "Trong câu: 'Mắt chú mèo con tròn xoe hệt như hai hòn bi ve.', đặc điểm chung giữa mắt mèo và hòn bi ve là gì?",
+    options: ["tròn xoe", "mềm mại", "kêu meo meo", "chạy rất nhanh"],
+    answer: 0,
+    exp: "Mắt chú mèo và hòn bi ve giống nhau ở đặc điểm 'tròn xoe'."
+  },
+  {
+    id: "tv4_8", lesson: 4,
+    q: "Trong câu thơ: 'Quê hương là chùm khế ngọt', từ so sánh là từ nào?",
+    options: ["là", "quê hương", "chùm khế", "ngọt"],
+    answer: 0,
+    exp: "Từ 'là' cũng là từ so sánh: so sánh 'quê hương' với 'chùm khế ngọt'."
+  },
+  {
+    id: "tv4_9", lesson: 4,
+    q: "Câu nào dưới đây KHÔNG có hình ảnh so sánh?",
+    options: [
+      "Bé Mộc Tiên đang vẽ tranh phong cảnh quê hương.",
+      "Tiếng suối chảy rì rào như tiếng đàn cầm.",
+      "Bầu trời đêm lấp lánh tựa một tấm thảm nhung đính kim cương.",
+      "Đôi má em bé ửng hồng như hai trái đào chín."
+    ],
+    answer: 0,
+    exp: "Câu 'Bé Mộc Tiên đang vẽ tranh...' chỉ là câu kể nêu hoạt động, không có phép so sánh."
+  },
+  {
+    id: "tv4_10", lesson: 4,
+    q: "Hình ảnh so sánh trong câu văn, câu thơ có tác dụng gì?",
+    options: [
+      "Giúp câu văn thêm sinh động, gợi hình ảnh đẹp và dễ hình dung hơn",
+      "Làm cho câu văn dài ra mà không có ý nghĩa gì",
+      "Chỉ dùng để hỏi bài bạn bè",
+      "Thay thế cho tất cả các dấu câu"
+    ],
+    answer: 0,
+    exp: "Biện pháp so sánh giúp sự vật hiện lên sinh động, cụ thể và giàu cảm xúc hơn."
+  },
+
+  // ===== CHUYÊN ĐỀ 5: DẤU CÂU & CHÍNH TẢ CHUẨN (10 câu) =====
+  {
+    id: "tv5_1", lesson: 5,
+    q: "Điền dấu câu thích hợp vào cuối câu sau: 'Hôm nay cậu đã ôn xong bài Tiếng Việt chưa [...]'",
+    options: ["Dấu chấm hỏi (?)", "Dấu chấm (.)", "Dấu phẩy (,)", "Dấu hai chấm (:)"],
+    answer: 0,
+    exp: "Đây là câu hỏi (có từ 'chưa') nên cuối câu dùng dấu chấm hỏi (?)."
+  },
+  {
+    id: "tv5_2", lesson: 5,
+    q: "Điền dấu câu thích hợp vào chỗ trống: 'Trong cặp sách của em có bút mực [...] thước kẻ [...] hộp màu và quyển vở.'",
+    options: ["Dấu phẩy (,)", "Dấu chấm hỏi (?)", "Dấu chấm than (!)", "Dấu chấm (.)"],
+    answer: 0,
+    exp: "Dấu phẩy (,) dùng để ngăn cách các từ chỉ sự vật cùng loại được liệt kê trong câu."
+  },
+  {
+    id: "tv5_3", lesson: 5,
+    q: "Trong câu: 'Cô giáo mỉm cười bảo: \"Các em hôm nay học rất giỏi!\"', dấu hai chấm (:) kết hợp dấu ngoặc kép (\" \") dùng để làm gì?",
+    options: [
+      "Báo hiệu và dẫn lại lời nói trực tiếp của nhân vật",
+      "Ngăn cách các từ chỉ màu sắc",
+      "Kết thúc một câu hỏi",
+      "Báo hiệu hết đoạn văn"
+    ],
+    answer: 0,
+    exp: "Dấu hai chấm (:) kết hợp dấu ngoặc kép (\" \") dùng để báo hiệu lời nói trực tiếp của nhân vật."
+  },
+  {
+    id: "tv5_4", lesson: 5,
+    q: "Điền dấu câu thích hợp vào cuối câu cảm: 'Chao ôi, cảnh hoàng hôn trên biển đẹp tuyệt vời [...]'",
+    options: ["Dấu chấm than (!)", "Dấu chấm hỏi (?)", "Dấu phẩy (,)", "Dấu hai chấm (:)"],
+    answer: 0,
+    exp: "Câu cảm bộc lộ cảm xúc ngạc nhiên, khen ngợi nên cuối câu đặt dấu chấm than (!)."
+  },
+  {
+    id: "tv5_5", lesson: 5,
+    q: "Chọn từ viết ĐÚNG chính tả (s/x):",
+    options: [
+      "sạch sẽ, xinh xắn, sân trường",
+      "xạch xẽ, sinh sắn, xân trường",
+      "sạch xẽ, xinh sắn, sân trường",
+      "xạch sẽ, sinh xắn, xân trường"
+    ],
+    answer: 0,
+    exp: "Viết đúng là: sạch sẽ, xinh xắn, sân trường."
+  },
+  {
+    id: "tv5_6", lesson: 5,
+    q: "Chọn từ viết ĐÚNG chính tả (tr/ch):",
+    options: [
+      "chăm chỉ, trung thực, trống trường",
+      "trăm trỉ, chung thực, chống trường",
+      "chăm trỉ, trung thực, chống trường",
+      "trăm chỉ, chung thực, trống trường"
+    ],
+    answer: 0,
+    exp: "Viết đúng là: chăm chỉ, trung thực, trống trường."
+  },
+  {
+    id: "tv5_7", lesson: 5,
+    q: "Chọn từ viết ĐÚNG chính tả (l/n):",
+    options: [
+      "lấp lánh, nắng ấm, lung linh",
+      "nấp nánh, lắng ấm, nung ninh",
+      "lấp nánh, nắng ấm, nung linh",
+      "nấp lánh, lắng ấm, lung ninh"
+    ],
+    answer: 0,
+    exp: "Viết đúng là: lấp lánh, nắng ấm, lung linh."
+  },
+  {
+    id: "tv5_8", lesson: 5,
+    q: "Chọn câu viết HOA tên riêng ĐÚNG quy tắc chính tả:",
+    options: [
+      "Em học tại Trường Tiểu học Nguyễn Thị Định ở Thành phố Hồ Chí Minh.",
+      "Em học tại trường tiểu học nguyễn thị định ở thành phố hồ chí minh.",
+      "Em học tại Trường Tiểu học Nguyễn thị định ở Thành phố Hồ chí minh.",
+      "Em học tại Trường tiểu học nguyễn Thị Định ở Thành phố hồ Chí Minh."
+    ],
+    answer: 0,
+    exp: "Tên riêng người Việt Nam (Nguyễn Thị Định, Hồ Chí Minh) phải viết hoa chữ cái đầu của tất cả các tiếng."
+  },
+  {
+    id: "tv5_9", lesson: 5,
+    q: "Chọn từ viết ĐÚNG dấu hỏi / dấu ngã:",
+    options: [
+      "nghỉ ngơi, dũng cảm, giữ gìn",
+      "nghĩ ngơi, dủng cảm, dữ gìn",
+      "nghỉ ngơi, dủng cảm, giữ gìn",
+      "nghĩ ngơi, dũng cảm, dữ gìn"
+    ],
+    answer: 0,
+    exp: "Viết đúng là: nghỉ ngơi (dấu hỏi), dũng cảm (dấu ngã), giữ gìn (dấu ngã)."
+  },
+  {
+    id: "tv5_10", lesson: 5,
+    q: "Dấu hai chấm (:) trong câu: 'Vườn nhà bà trồng rất nhiều loại cây ăn quả: xoài, ổi, mít, nhãn.' có tác dụng gì?",
+    options: [
+      "Báo hiệu phần liệt kê các loại cây ăn quả",
+      "Báo hiệu lời nói của nhân vật",
+      "Kết thúc câu hỏi",
+      "Bộc lộ cảm xúc ngạc nhiên"
+    ],
+    answer: 0,
+    exp: "Dấu hai chấm ở đây dùng để báo hiệu phần liệt kê (xoài, ổi, mít, nhãn)."
+  },
+
+  // ===== CHUYÊN ĐỀ 6: ĐỌC HIỂU ĐOẠN NGẮN (10 câu) =====
+  {
+    id: "tv6_1", lesson: 6,
+    passage: "Sáng sớm, mặt trời từ từ nhô lên sau rặng tre xanh. Những giọt sương đêm còn đọng trên lá cỏ long lanh như những hạt ngọc nhỏ. Chim chóc ríu rít gọi nhau đón một ngày mới.",
+    q: "Trong đoạn văn trên, những giọt sương đêm được so sánh với sự vật nào?",
+    options: [
+      "những hạt ngọc nhỏ",
+      "rặng tre xanh",
+      "ông mặt trời",
+      "những chú chim"
+    ],
+    answer: 0,
+    exp: "Trong bài có câu: 'Những giọt sương đêm còn đọng trên lá cỏ long lanh như những hạt ngọc nhỏ.'"
+  },
+  {
+    id: "tv6_2", lesson: 6,
+    passage: "Sáng sớm, mặt trời từ từ nhô lên sau rặng tre xanh. Những giọt sương đêm còn đọng trên lá cỏ long lanh như những hạt ngọc nhỏ. Chim chóc ríu rít gọi nhau đón một ngày mới.",
+    q: "Đoạn văn trên miêu tả cảnh vật vào thời điểm nào trong ngày?",
+    options: ["Buổi sáng sớm", "Buổi trưa nắng gắt", "Buổi chiều hoàng hôn", "Đêm khuya thanh vắng"],
+    answer: 0,
+    exp: "Ngay đầu đoạn có chi tiết: 'Sáng sớm, mặt trời từ từ nhô lên... đón một ngày mới'."
+  },
+  {
+    id: "tv6_3", lesson: 6,
+    passage: "Trên đường đi học về, Nam thấy một cụ già đang loay hoay muốn sang đường giữa dòng xe đông đúc. Nam liền chạy lại, lễ phép xin phép dắt tay cụ sang bên kia đường an toàn. Cụ già mỉm cười khen Nam là cậu bé ngoan.",
+    q: "Bạn Nam trong đoạn văn đã làm việc tốt gì?",
+    options: [
+      "Lễ phép dắt tay cụ già sang đường an toàn",
+      "Nhặt được của rơi trả lại người mất",
+      "Giúp bạn trực nhật lớp học",
+      "Tưới cây ngoài sân trường"
+    ],
+    answer: 0,
+    exp: "Nam đã chạy lại, lễ phép dắt tay cụ già sang bên kia đường an toàn."
+  },
+  {
+    id: "tv6_4", lesson: 6,
+    passage: "Trên đường đi học về, Nam thấy một cụ già đang loay hoay muốn sang đường giữa dòng xe đông đúc. Nam liền chạy lại, lễ phép xin phép dắt tay cụ sang bên kia đường an toàn. Cụ già mỉm cười khen Nam là cậu bé ngoan.",
+    q: "Qua hành động của bạn Nam, em học được đức tính gì đáng quý?",
+    options: [
+      "Biết quan tâm, lễ phép và giúp đỡ người lớn tuổi",
+      "Biết chạy thật nhanh qua đường một mình",
+      "Chỉ chơi với các bạn cùng lớp",
+      "Không nói chuyện với ai ngoài đường"
+    ],
+    answer: 0,
+    exp: "Câu chuyện khuyên chúng ta luôn biết lễ phép, quan tâm và giúp đỡ người lớn tuổi, người gặp khó khăn."
+  },
+  {
+    id: "tv6_5", lesson: 6,
+    passage: "Hộp bút của em làm bằng vải mềm, có màu xanh da trời in hình chú cún trắng rất dễ thương. Bên trong hộp chia làm hai ngăn rộng rãi. Em luôn giữ hộp bút sạch sẽ và xếp gọn bút thước sau mỗi buổi học.",
+    q: "Hộp bút của bạn nhỏ trong đoạn văn có màu gì và in hình gì?",
+    options: [
+      "Màu xanh da trời, in hình chú cún trắng",
+      "Màu đỏ thắm, in hình bông hoa hồng",
+      "Màu vàng tươi, in hình chiếc ô tô",
+      "Màu tím nhạt, in hình ngôi sao"
+    ],
+    answer: 0,
+    exp: "Đoạn văn nêu rõ: 'có màu xanh da trời in hình chú cún trắng rất dễ thương'."
+  },
+  {
+    id: "tv6_6", lesson: 6,
+    passage: "Hộp bút của em làm bằng vải mềm, có màu xanh da trời in hình chú cún trắng rất dễ thương. Bên trong hộp chia làm hai ngăn rộng rãi. Em luôn giữ hộp bút sạch sẽ và xếp gọn bút thước sau mỗi buổi học.",
+    q: "Bạn nhỏ đã làm gì để giữ gìn hộp bút của mình?",
+    options: [
+      "Giữ hộp bút sạch sẽ và xếp gọn bút thước sau mỗi buổi học",
+      "Cất hộp bút trong tủ không bao giờ mang đi học",
+      "Vẽ thêm thật nhiều hình lên mặt vải",
+      "Để bút thước rơi vãi khắp bàn"
+    ],
+    answer: 0,
+    exp: "Câu cuối đoạn viết: 'Em luôn giữ hộp bút sạch sẽ và xếp gọn bút thước sau mỗi buổi học.'"
+  },
+  {
+    id: "tv6_7", lesson: 6,
+    passage: "Mỗi tối, cả nhà em lại quây quần bên bàn ăn ấm cúng. Bố kể những chuyện vui ở cơ quan, còn em hào hứng khoe điểm mười môn Toán. Mẹ mỉm cười gắp thức ăn cho từng người. Em thấy ngôi nhà mình thật hạnh phúc.",
+    q: "Không khí bữa cơm tối của gia đình bạn nhỏ như thế nào?",
+    options: [
+      "Ấm cúng, vui vẻ và hạnh phúc",
+      "Vắng lặng và buồn tẻ",
+      "Vội vàng vì ai cũng bận việc",
+      "Căng thẳng và ồn ào"
+    ],
+    answer: 0,
+    exp: "Cả nhà quây quần bên bàn ăn ấm cúng, kể chuyện vui, mỉm cười gắp thức ăn → không khí ấm cúng, hạnh phúc."
+  },
+  {
+    id: "tv6_8", lesson: 6,
+    passage: "Mỗi tối, cả nhà em lại quây quần bên bàn ăn ấm cúng. Bố kể những chuyện vui ở cơ quan, còn em hào hứng khoe điểm mười môn Toán. Mẹ mỉm cười gắp thức ăn cho từng người. Em thấy ngôi nhà mình thật hạnh phúc.",
+    q: "Trong bữa cơm, bạn nhỏ đã khoe với bố mẹ điều gì?",
+    options: [
+      "Khoe điểm mười môn Toán",
+      "Khoe đôi giày mới mua",
+      "Khoe quyển truyện tranh mới",
+      "Khoe bài hát vừa tập xong"
+    ],
+    answer: 0,
+    exp: "Đoạn văn có câu: 'còn em hào hứng khoe điểm mười môn Toán'."
+  },
+  {
+    id: "tv6_9", lesson: 6,
+    passage: "Bác lao công dậy từ rất sớm khi phố phường còn chìm trong giấc ngủ. Tiếng chổi tre xào xạc quét sạch từng chiếc lá rụng trên vỉa hè. Nhờ có bác, con đường đến trường mỗi sáng của chúng em luôn sạch đẹp.",
+    q: "Âm thanh nào gắn liền với công việc của bác lao công trong đoạn văn?",
+    options: [
+      "Tiếng chổi tre xào xạc",
+      "Tiếng trống trường tùng tùng",
+      "Tiếng còi xe inh ỏi",
+      "Tiếng mưa rơi tí tách"
+    ],
+    answer: 0,
+    exp: "Trong bài viết: 'Tiếng chổi tre xào xạc quét sạch từng chiếc lá rụng trên vỉa hè.'"
+  },
+  {
+    id: "tv6_10", lesson: 6,
+    passage: "Bác lao công dậy từ rất sớm khi phố phường còn chìm trong giấc ngủ. Tiếng chổi tre xào xạc quét sạch từng chiếc lá rụng trên vỉa hè. Nhờ có bác, con đường đến trường mỗi sáng của chúng em luôn sạch đẹp.",
+    q: "Để thể hiện lòng biết ơn đối với bác lao công, chúng em nên làm gì?",
+    options: [
+      "Bỏ rác đúng nơi quy định, giữ gìn đường phố sạch đẹp",
+      "Xả giấy rác xuống vỉa hè vì đã có bác quét",
+      "Bẻ cành cây vứt ra đường",
+      "Không quan tâm đến việc giữ vệ sinh chung"
+    ],
+    answer: 0,
+    exp: "Bỏ rác đúng nơi quy định và giữ vệ sinh chung là cách thiết thực nhất để giúp đỡ và biết ơn bác lao công."
+  }
+];
+
+// ===== STATE =====
+const STORAGE_KEY = "tiengviet3_kntt_moctien_v1";
+let state = {
+  soundOn: true,
+  mode: "exam15",
+  lessonFilter: null,
+  questions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  answered: false,
+  wrongInSession: [],
+  history: { testsDone: 0, bestScore: null, wrongIds: [] }
+};
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.history = {
+        testsDone: parsed.testsDone || 0,
+        bestScore: parsed.bestScore ?? null,
+        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+      };
+    }
+  } catch (e) {}
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+  } catch (e) {}
+}
+
+// ===== AUDIO =====
+let audioCtx = null;
+function playTone(isCorrect) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isCorrect) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(210, now + 0.22);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("btnSound").textContent = state.soundOn ? "🔊 Âm" : "🔇 Tắt âm";
+}
+
+// ===== SHUFFLE =====
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestion(rawQ) {
+  const indexed = rawQ.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === rawQ.answer
+  }));
+  return {
+    id: rawQ.id,
+    lesson: rawQ.lesson,
+    passage: rawQ.passage || null,
+    q: rawQ.q,
+    options: shuffle(indexed),
+    exp: rawQ.exp
+  };
+}
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  ["screenHome", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  renderHome();
+  showScreen("screenHome");
+}
+
+function openSummary() {
+  showScreen("screenSummary");
+}
+
+function confirmQuit() {
+  if (confirm("Con muốn quay lại trang chủ không?")) {
+    goHome();
+  }
+}
+
+// ===== RENDER HOME =====
+function renderHome() {
+  document.getElementById("statTests").textContent = `📝 Đã làm: ${state.history.testsDone} đề`;
+  document.getElementById("statBest").textContent =
+    state.history.bestScore !== null ? `🏆 Cao nhất: ${state.history.bestScore}/10` : "🏆 Cao nhất: --";
+  document.getElementById("badgeTotalCount").textContent = `${QUESTION_BANK.length} CÂU`;
+
+  const wrongCount = state.history.wrongIds.length;
+  document.getElementById("badgeWrongCount").textContent = `${wrongCount} câu`;
+  document.getElementById("btnWrongMode").style.opacity = wrongCount > 0 ? "1" : "0.6";
+
+  const grid = document.getElementById("lessonGrid");
+  grid.innerHTML = "";
+  LESSONS.forEach(ls => {
+    const count = QUESTION_BANK.filter(q => q.lesson === ls.id).length;
+    const btn = document.createElement("button");
+    btn.className = "lesson-btn";
+    btn.onclick = () => startQuiz("lesson", ls.id);
+    btn.innerHTML = `
+      <div class="lesson-emoji">${ls.emoji}</div>
+      <div class="lesson-info">
+        <strong>${ls.title}</strong>
+        <span>${count} câu hỏi xáo trộn</span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+// ===== START QUIZ =====
+function startQuiz(mode, lessonId = null) {
+  state.mode = mode;
+  state.lessonFilter = lessonId;
+
+  let pool = [];
+  if (mode === "exam15") {
+    const picked = [];
+    const usedIds = new Set();
+    LESSONS.forEach(ls => {
+      const inLesson = shuffle(QUESTION_BANK.filter(q => q.lesson === ls.id));
+      inLesson.slice(0, 2).forEach(q => {
+        picked.push(q);
+        usedIds.add(q.id);
+      });
+    });
+    const remaining = shuffle(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+    while (picked.length < 15 && remaining.length > 0) {
+      picked.push(remaining.pop());
+    }
+    pool = shuffle(picked);
+  } else if (mode === "exam25") {
+    pool = shuffle(QUESTION_BANK).slice(0, 25);
+  } else if (mode === "all") {
+    pool = shuffle(QUESTION_BANK);
+  } else if (mode === "lesson") {
+    pool = shuffle(QUESTION_BANK.filter(q => q.lesson === lessonId));
+  } else if (mode === "wrong") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.wrongIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Tuyệt vời! Hiện không có câu nào làm sai. Con hãy chọn Đề Thi Thử để luyện tiếp nhé!");
+      return;
+    }
+  }
+
+  state.questions = pool.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.answered = false;
+
+  showScreen("screenQuiz");
+  renderQuestion();
+}
+
+function restartSameMode() {
+  startQuiz(state.mode, state.lessonFilter);
+}
+
+// ===== RENDER QUESTION =====
+const LETTERS = ["A", "B", "C", "D"];
+const GOOD_PRAISES = [
+  "Giỏi quá Mộc Tiên ơi! 🌸🎉",
+  "Chính xác tuyệt đối! ⭐",
+  "Đúng rồi, văn hay chữ tốt lắm nha! 👏",
+  "Tuyệt vời luôn! 🌟",
+  "Chuẩn không cần chỉnh! 💯"
+];
+
+function renderQuestion() {
+  const qObj = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  state.answered = false;
+
+  document.getElementById("quizCounter").textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width = `${(state.currentIndex / total) * 100}%`;
+
+  const lsInfo = LESSONS.find(l => l.id === qObj.lesson);
+  document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+
+  const passageEl = document.getElementById("passageBox");
+  if (qObj.passage) {
+    passageEl.textContent = "📖 Đọc đoạn văn sau:\n" + qObj.passage;
+    passageEl.classList.remove("hidden");
+  } else {
+    passageEl.classList.add("hidden");
+  }
+
+  document.getElementById("questionText").textContent = qObj.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.onclick = () => selectOption(idx);
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    list.appendChild(btn);
+  });
+
+  document.getElementById("feedbackBox").className = "feedback-box hidden";
+  const btnNext = document.getElementById("btnNext");
+  btnNext.classList.add("hidden");
+  btnNext.textContent = state.currentIndex === total - 1 ? "Xem kết quả 🏆" : "Câu tiếp theo ➜";
+}
+
+function selectOption(chosenIdx) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const qObj = state.questions[state.currentIndex];
+  const buttons = document.querySelectorAll("#optionsList .option-btn");
+  const chosenOpt = qObj.options[chosenIdx];
+  const correctOpt = qObj.options.find(o => o.isCorrect);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (qObj.options[idx].isCorrect) {
+      btn.classList.add("correct");
+    } else if (idx === chosenIdx) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const fbBox = document.getElementById("feedbackBox");
+  const fbTitle = document.getElementById("feedbackTitle");
+  const fbExp = document.getElementById("feedbackExp");
+
+  if (chosenOpt.isCorrect) {
+    state.correctCount++;
+    playTone(true);
+    fbBox.className = "feedback-box ok";
+    fbTitle.textContent = GOOD_PRAISES[Math.floor(Math.random() * GOOD_PRAISES.length)];
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+  } else {
+    playTone(false);
+    fbBox.className = "feedback-box no";
+    fbTitle.textContent = "Chưa đúng rồi, con xem lại đáp án xanh nhé! 💪";
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    state.wrongInSession.push({
+      q: qObj.q,
+      chosen: chosenOpt.text,
+      correct: correctOpt.text,
+      exp: qObj.exp
+    });
+    if (!state.history.wrongIds.includes(qObj.id)) {
+      state.history.wrongIds.push(qObj.id);
+    }
+  }
+
+  saveHistory();
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+  document.getElementById("btnNext").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (state.currentIndex + 1 < state.questions.length) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+// ===== RESULT =====
+function finishQuiz() {
+  const total = state.questions.length;
+  const score10 = Math.round((state.correctCount / total) * 100) / 10;
+
+  state.history.testsDone++;
+  if (state.history.bestScore === null || score10 > state.history.bestScore) {
+    state.history.bestScore = score10;
+  }
+  saveHistory();
+
+  let emoji = "🏆", stars = "⭐⭐⭐⭐⭐", msg = "Xuất sắc 10/10! Mộc Tiên siêu giỏi Tiếng Việt!";
+  if (score10 < 10 && score10 >= 8.5) {
+    emoji = "🌟"; stars = "⭐⭐⭐⭐"; msg = "Giỏi lắm Mộc Tiên ơi! Gần đạt 10 điểm rồi!";
+  } else if (score10 >= 6.5 && score10 < 8.5) {
+    emoji = "👍"; stars = "⭐⭐⭐"; msg = "Khá tốt! Con xem lại vài câu nhầm là đạt 10 ngay!";
+  } else if (score10 < 6.5) {
+    emoji = "💪"; stars = "⭐⭐"; msg = "Cố lên nhé Mộc Tiên! Xem bảng mẹo nhớ rồi làm thêm 1 đề nhé!";
+  }
+
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+  document.getElementById("resStars").textContent = stars;
+  document.getElementById("resMsg").textContent = msg;
+  document.getElementById("resSub").textContent = `Con trả lời đúng ${state.correctCount} / ${total} câu.`;
+
+  document.getElementById("btnRetryWrong").classList.toggle("hidden", state.history.wrongIds.length === 0);
+
+  const reviewWrap = document.getElementById("reviewWrap");
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  if (state.wrongInSession.length > 0) {
+    reviewWrap.classList.remove("hidden");
+    state.wrongInSession.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="rv-q">${i + 1}. ${item.q}</div>
+        <div class="rv-wrong">❌ Con chọn: ${item.chosen}</div>
+        <div class="rv-right">✅ Đáp án đúng: ${item.correct}</div>
+        <div class="rv-exp">💡 ${item.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    reviewWrap.classList.add("hidden");
+  }
+
+  showScreen("screenResult");
+}
+
+// INIT
+loadHistory();
+renderHome();
+</script>
+</body>
+</html>
