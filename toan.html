@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ôn Tập Toán Lớp 3 — Cinnamoroll • Bé Mộc Tiên</title>
+<style>
+  :root {
+    --bg: #eef8ff;
+    --card: #ffffff;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --accent: #f59e0b;
+    --pink: #f472b6;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #1e3a5f;
+    --muted: #64748b;
+    --border: #bae6fd;
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #dff4ff 0%, #f5fbff 48%, #fff7ed 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 840px;
+    padding: 18px 16px 42px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 6px 14px rgba(56, 189, 248, 0.3);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.2;
+    color: #0c4a6e;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 8px 13px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(14, 116, 144, 0.09);
+    border: 2px solid #e0f2fe;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* HOME SCREEN */
+  .hero-banner {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-banner h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+
+  .hero-banner p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.94;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0369a1;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(14, 165, 233, 0.15);
+  }
+
+  .mode-btn:active {
+    transform: scale(0.98);
+  }
+
+  .mode-btn.primary-mode {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-color: #7dd3fc;
+  }
+
+  .mode-btn.wrong-mode {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-color: #fdba74;
+  }
+
+  .mode-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .primary-mode .mode-badge {
+    background: #0284c7;
+    color: #fff;
+  }
+
+  .wrong-mode .mode-badge {
+    background: #ea580c;
+    color: #fff;
+  }
+
+  .mode-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0c4a6e;
+  }
+
+  .mode-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    border: 2px solid var(--border);
+    background: #f8fdff;
+    border-radius: 15px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+
+  .lesson-btn:hover {
+    border-color: var(--primary-dark);
+    background: #e0f2fe;
+  }
+
+  .lesson-btn:active {
+    transform: scale(0.98);
+  }
+
+  .lesson-emoji {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(14, 165, 233, 0.12);
+  }
+
+  .lesson-info strong {
+    display: block;
+    font-size: 15px;
+    color: #0c4a6e;
+  }
+
+  .lesson-info span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .quiz-score-pill {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #e0f2fe;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #10b981);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .lesson-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 5px 12px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #0c4a6e;
+    margin: 0 0 20px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 60px;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.14s;
+    line-height: 1.38;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary-dark);
+    background: #f0f9ff;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #e0f2fe;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.ok {
+    background: #ecfdf5;
+    border: 2px solid #86efac;
+    color: #14532d;
+  }
+
+  .feedback-box.no {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--primary-dark);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: #0369a1;
+  }
+
+  .btn-secondary {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  /* RESULT SCREEN */
+  .result-hero {
+    text-align: center;
+    padding: 14px 10px 22px;
+  }
+
+  .result-emoji {
+    font-size: 64px;
+    margin-bottom: 8px;
+  }
+
+  .result-score {
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin: 4px 0;
+  }
+
+  .result-stars {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin: 6px 0 10px;
+  }
+
+  .result-msg {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0c4a6e;
+    margin: 0 0 6px;
+  }
+
+  .result-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .review-item {
+    border: 2px solid #fecaca;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .review-item .rv-q {
+    font-weight: 800;
+    color: #0c4a6e;
+    margin-bottom: 6px;
+  }
+
+  .review-item .rv-wrong {
+    color: var(--danger);
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-right {
+    color: var(--success);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .review-item .rv-exp {
+    color: #475569;
+    font-size: 14px;
+  }
+
+  /* POSTER GALLERY */
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+  }
+
+  .poster-card {
+    background: #f0f9ff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .poster-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .poster-card .poster-cap {
+    padding: 10px 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0369a1;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 999;
+    cursor: zoom-out;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 15px; }
+    .question-text { font-size: 19px; }
+    .option-btn { font-size: 16px; padding: 12px 14px; min-height: 54px; }
+    .hero-banner h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">☁️</div>
+      <div>
+        <h1>Toán Lớp 3 — HK I</h1>
+        <p>Bé Mộc Tiên • Bộ thẻ Cinnamoroll</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="index.html" title="Chuyển sang môn Công nghệ">💡 Công nghệ</a>
+      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊 Âm</button>
+      <button class="icon-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <main id="screenHome" class="card">
+    <div class="hero-banner">
+      <div>
+        <h2>Chào Mộc Tiên! Cùng chinh phục Toán 3 nhé ☁️✨</h2>
+        <p>Mỗi lần bấm làm đề, câu hỏi và đáp án tự xáo trộn mới hoàn toàn!</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" id="statTests">📝 Đã làm: 0 đề</div>
+        <div class="stat-pill" id="statBest">🏆 Cao nhất: --</div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Chọn chế độ luyện tập</div>
+    <div class="mode-grid">
+      <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
+        <span class="mode-badge">PHỔ BIẾN NHẤT</span>
+        <span class="mode-title">🎯 Đề Thi Thử (15 câu)</span>
+        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 6 chuyên đề, chấm điểm thang 10.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('exam25')">
+        <span class="mode-badge">TỔNG ÔN</span>
+        <span class="mode-title">⚡ Đề Nâng Cao (25 câu)</span>
+        <span class="mode-desc">Luyện nhiều dạng tính toán và lời văn để nhớ thật chắc.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('all')">
+        <span class="mode-badge" id="badgeTotalCount">60 CÂU</span>
+        <span class="mode-title">📚 Chinh Phục Toàn Bộ</span>
+        <span class="mode-desc">Làm hết toàn bộ ngân hàng câu hỏi (xáo trộn thứ tự).</span>
+      </button>
+
+      <button class="mode-btn wrong-mode" id="btnWrongMode" onclick="startQuiz('wrong')">
+        <span class="mode-badge" id="badgeWrongCount">0 câu</span>
+        <span class="mode-title">🔁 Ôn Lại Câu Hay Nhầm</span>
+        <span class="mode-desc">Tự động gom các câu con từng làm sai để luyện lại.</span>
+      </button>
+    </div>
+
+    <div class="section-title">📖 Hoặc ôn riêng từng chuyên đề</div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="section-title">🖼️ Xem lại 6 thẻ công thức Cinnamoroll</div>
+    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">☁️ Mở 6 thẻ hình Cinnamoroll ôn nhanh trước khi thi</button>
+  </main>
+
+  <!-- SUMMARY / POSTERS SCREEN -->
+  <section id="screenSummary" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill">☁️ 6 Thẻ Công Thức Toán Lớp 3 (Bấm vào ảnh để phóng to)</span>
+      <button class="btn btn-primary" style="padding:10px 16px; font-size:15px;" onclick="startQuiz('exam15')">🎯 Làm đề thi ngay</button>
+    </div>
+    <div class="poster-grid">
+      <div class="poster-card">
+        <img src="toan-images/1-Thu-tu-tinh-bieu-thuc.jpg" alt="Thứ tự tính biểu thức" onclick="openLightbox(this.src)">
+        <div class="poster-cap">1. Thứ tự tính biểu thức</div>
+      </div>
+      <div class="poster-card">
+        <img src="toan-images/2-Tim-so-bi-an.jpg" alt="Tìm số bí ẩn" onclick="openLightbox(this.src)">
+        <div class="poster-cap">2. Tìm số bí ẩn (?)</div>
+      </div>
+      <div class="poster-card">
+        <img src="toan-images/3-Phep-chia-co-du.jpg" alt="Phép chia có dư" onclick="openLightbox(this.src)">
+        <div class="poster-cap">3. Phép chia có dư</div>
+      </div>
+      <div class="poster-card">
+        <img src="toan-images/4-Tu-khoa-toan-loi-van.jpg" alt="Từ khóa toán lời văn" onclick="openLightbox(this.src)">
+        <div class="poster-cap">4. Từ khóa toán lời văn</div>
+      </div>
+      <div class="poster-card">
+        <img src="toan-images/5-Doi-don-vi-do.jpg" alt="Đổi đơn vị đo" onclick="openLightbox(this.src)">
+        <div class="poster-cap">5. Đổi đơn vị đo</div>
+      </div>
+      <div class="poster-card">
+        <img src="toan-images/6-Hinh-hoc-chu-vi.jpg" alt="Hình học và chu vi" onclick="openLightbox(this.src)">
+        <div class="poster-cap">6. Hình học & Chu vi</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill" id="quizCounter">Câu 1 / 15</span>
+      <span class="quiz-score-pill" id="quizStreak">⭐ Đúng: 0</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="lesson-tag" id="questionLesson">Chuyên đề 1</div>
+    <h2 class="question-text" id="questionText">...</h2>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackExp"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-secondary" onclick="confirmQuit()">Thoát</button>
+      <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <div class="result-score" id="resScore">10 / 10 điểm</div>
+      <div class="result-stars" id="resStars">⭐⭐⭐⭐⭐</div>
+      <p class="result-msg" id="resMsg">Xuất sắc quá Mộc Tiên ơi!</p>
+      <p class="result-sub" id="resSub">Con trả lời đúng 15 / 15 câu.</p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartSameMode()">🔄 Làm đề mới (xáo trộn lại)</button>
+      <button class="btn btn-success hidden" id="btnRetryWrong" onclick="startQuiz('wrong')">🔁 Ôn ngay câu làm sai</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Về trang chủ</button>
+    </div>
+
+    <div id="reviewWrap" class="hidden">
+      <div class="section-title">📌 Xem lại các câu con làm chưa đúng để nhớ kỹ hơn:</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Phóng to thẻ ôn tập">
+</div>
+
+<script>
+const LESSONS = [
+  { id: 1, title: "1. Thứ tự tính biểu thức", emoji: "🧮" },
+  { id: 2, title: "2. Tìm số bí ẩn (?)", emoji: "🔍" },
+  { id: 3, title: "3. Phép chia có dư", emoji: "🍬" },
+  { id: 4, title: "4. Từ khóa toán lời văn", emoji: "✏️" },
+  { id: 5, title: "5. Đổi đơn vị đo", emoji: "📏" },
+  { id: 6, title: "6. Hình học & Chu vi", emoji: "📐" }
+];
+
+// Ngân hàng 60 câu hỏi bám sát 100% 6 thẻ Cinnamoroll Toán lớp 3 HK I
+const QUESTION_BANK = [
+  // ===== CHUYÊN ĐỀ 1: THỨ TỰ TÍNH BIỂU THỨC (10 câu) =====
+  {
+    id: "t1_1", lesson: 1,
+    q: "Khi tính giá trị biểu thức có dấu ngoặc ( ), ta thực hiện phép tính nào trước?",
+    options: [
+      "Tính trong ngoặc trước",
+      "Tính từ phải sang trái",
+      "Tính phép cộng ngoài ngoặc trước",
+      "Tính số nào lớn hơn trước"
+    ],
+    answer: 0,
+    exp: "Quy tắc 1: Có dấu ngoặc thì luôn tính TRONG NGOẶC TRƯỚC."
+  },
+  {
+    id: "t1_2", lesson: 1,
+    q: "Biểu thức KHÔNG có dấu ngoặc, gồm cả cộng, trừ, nhân, chia thì ta tính theo thứ tự nào?",
+    options: [
+      "Nhân, chia trước rồi mới đến cộng, trừ",
+      "Cộng, trừ trước rồi mới đến nhân, chia",
+      "Luôn tính từ phải sang trái",
+      "Tính phép nào trước cũng được"
+    ],
+    answer: 0,
+    exp: "Quy tắc 2: Không có ngoặc thì NHÂN CHIA TRƯỚC, cộng trừ sau."
+  },
+  {
+    id: "t1_3", lesson: 1,
+    q: "Biểu thức chỉ có phép cộng và phép trừ (hoặc chỉ có nhân và chia) thì ta tính như thế nào?",
+    options: [
+      "Tính từ trái sang phải",
+      "Tính từ phải sang trái",
+      "Tính phép cộng trước, phép trừ sau",
+      "Tính phép chia trước, phép nhân sau"
+    ],
+    answer: 0,
+    exp: "Quy tắc 3: Chỉ có cộng, trừ (hoặc chỉ có nhân, chia) thì tính từ TRÁI SANG PHẢI."
+  },
+  {
+    id: "t1_4", lesson: 1,
+    q: "Tính giá trị biểu thức: (3 + 2) × 4 = ?",
+    options: ["20", "11", "14", "24"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 3 + 2 = 5. Sau đó lấy 5 × 4 = 20."
+  },
+  {
+    id: "t1_5", lesson: 1,
+    q: "Tính giá trị biểu thức: 10 + 5 × 2 = ?",
+    options: ["20", "30", "17", "25"],
+    answer: 0,
+    exp: "Nhân chia trước: 5 × 2 = 10. Sau đó lấy 10 + 10 = 20."
+  },
+  {
+    id: "t1_6", lesson: 1,
+    q: "Tính giá trị biểu thức: 10 - 4 + 2 = ?",
+    options: ["8", "4", "6", "12"],
+    answer: 0,
+    exp: "Chỉ có trừ và cộng nên tính từ trái sang phải: 10 - 4 = 6, rồi 6 + 2 = 8."
+  },
+  {
+    id: "t1_7", lesson: 1,
+    q: "Tính giá trị biểu thức: 24 : (2 + 4) = ?",
+    options: ["4", "16", "6", "10"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 2 + 4 = 6. Sau đó lấy 24 : 6 = 4."
+  },
+  {
+    id: "t1_8", lesson: 1,
+    q: "Tính giá trị biểu thức: 30 - 18 : 3 = ?",
+    options: ["24", "4", "15", "27"],
+    answer: 0,
+    exp: "Nhân chia trước: 18 : 3 = 6. Sau đó lấy 30 - 6 = 24."
+  },
+  {
+    id: "t1_9", lesson: 1,
+    q: "Tính giá trị biểu thức: 15 + 25 - 10 = ?",
+    options: ["30", "40", "20", "50"],
+    answer: 0,
+    exp: "Tính từ trái sang phải: 15 + 25 = 40, rồi 40 - 10 = 30."
+  },
+  {
+    id: "t1_10", lesson: 1,
+    q: "Tính giá trị biểu thức: (18 - 9) × 5 = ?",
+    options: ["45", "27", "54", "35"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 18 - 9 = 9. Sau đó lấy 9 × 5 = 45."
+  },
+
+  // ===== CHUYÊN ĐỀ 2: TÌM SỐ BÍ ẨN (?) (10 câu) =====
+  {
+    id: "t2_1", lesson: 2,
+    q: "Theo mẹo tìm số bí ẩn, muốn tìm SỐ TO NHẤT ta dùng phép tính gì?",
+    options: [
+      "Cộng (+) hoặc Nhân (×)",
+      "Trừ (-) hoặc Chia (:)",
+      "Chỉ dùng phép Trừ (-)",
+      "Chỉ dùng phép Chia (:)"
+    ],
+    answer: 0,
+    exp: "Mẹo Cinnamoroll: Tìm SỐ TO NHẤT → CỘNG (+) hoặc NHÂN (×)."
+  },
+  {
+    id: "t2_2", lesson: 2,
+    q: "Theo mẹo tìm số bí ẩn, muốn tìm SỐ BÉ ta dùng phép tính gì?",
+    options: [
+      "Trừ (-) hoặc Chia (:)",
+      "Cộng (+) hoặc Nhân (×)",
+      "Chỉ dùng phép Cộng (+)",
+      "Chỉ dùng phép Nhân (×)"
+    ],
+    answer: 0,
+    exp: "Mẹo Cinnamoroll: Tìm SỐ BÉ → TRỪ (-) hoặc CHIA (:)."
+  },
+  {
+    id: "t2_3", lesson: 2,
+    q: "Tìm số bí ẩn: ? - 3 = 5",
+    options: ["8", "2", "15", "7"],
+    answer: 0,
+    exp: "Tìm số to nhất (số bị trừ) nên ta cộng: 5 + 3 = 8."
+  },
+  {
+    id: "t2_4", lesson: 2,
+    q: "Tìm số bí ẩn: ? : 3 = 4",
+    options: ["12", "7", "1", "16"],
+    answer: 0,
+    exp: "Tìm số to nhất (số bị chia) nên ta nhân: 4 × 3 = 12."
+  },
+  {
+    id: "t2_5", lesson: 2,
+    q: "Tìm số bí ẩn: ? + 4 = 9",
+    options: ["5", "13", "6", "4"],
+    answer: 0,
+    exp: "Tìm số bé (số hạng) nên ta trừ: 9 - 4 = 5."
+  },
+  {
+    id: "t2_6", lesson: 2,
+    q: "Tìm số bí ẩn: 3 × ? = 12",
+    options: ["4", "36", "9", "15"],
+    answer: 0,
+    exp: "Tìm số bé (thừa số) nên ta chia: 12 : 3 = 4."
+  },
+  {
+    id: "t2_7", lesson: 2,
+    q: "Tìm số bí ẩn: ? - 15 = 25",
+    options: ["40", "10", "30", "35"],
+    answer: 0,
+    exp: "Tìm số to nhất nên ta cộng: 25 + 15 = 40."
+  },
+  {
+    id: "t2_8", lesson: 2,
+    q: "Tìm số bí ẩn: ? : 6 = 7",
+    options: ["42", "13", "36", "48"],
+    answer: 0,
+    exp: "Tìm số to nhất nên ta nhân: 7 × 6 = 42."
+  },
+  {
+    id: "t2_9", lesson: 2,
+    q: "Tìm số bí ẩn: ? + 18 = 50",
+    options: ["32", "68", "42", "28"],
+    answer: 0,
+    exp: "Tìm số bé nên ta trừ: 50 - 18 = 32."
+  },
+  {
+    id: "t2_10", lesson: 2,
+    q: "Tìm số bí ẩn: 8 × ? = 56",
+    options: ["7", "6", "8", "9"],
+    answer: 0,
+    exp: "Tìm số bé nên ta chia: 56 : 8 = 7."
+  },
+
+  // ===== CHUYÊN ĐỀ 3: PHÉP CHIA CÓ DƯ (10 câu) =====
+  {
+    id: "t3_1", lesson: 3,
+    q: "Trong phép chia có dư, số dư luôn như thế nào so với số chia?",
+    options: [
+      "Số dư luôn bé hơn số chia",
+      "Số dư luôn lớn hơn số chia",
+      "Số dư luôn bằng số chia",
+      "Số dư có thể lớn hơn hoặc bằng số chia"
+    ],
+    answer: 0,
+    exp: "Quy tắc vàng: SỐ DƯ LUÔN BÉ HƠN SỐ CHIA."
+  },
+  {
+    id: "t3_2", lesson: 3,
+    q: "Trong phép chia cho 4, số dư LỚN NHẤT có thể là mấy?",
+    options: ["3", "4", "2", "5"],
+    answer: 0,
+    exp: "Vì số dư luôn bé hơn số chia nên chia cho 4 → số dư lớn nhất là 3."
+  },
+  {
+    id: "t3_3", lesson: 3,
+    q: "Trong phép chia cho 7, số dư LỚN NHẤT có thể là mấy?",
+    options: ["6", "7", "5", "8"],
+    answer: 0,
+    exp: "Số dư luôn bé hơn số chia nên chia cho 7 → số dư lớn nhất là 6."
+  },
+  {
+    id: "t3_4", lesson: 3,
+    q: "Kết quả của phép chia 14 : 4 là:",
+    options: ["3 (dư 2)", "3 (dư 1)", "4 (dư 2)", "2 (dư 6)"],
+    answer: 0,
+    exp: "14 : 4 = 3 (dư 2) vì 4 × 3 = 12 và 14 - 12 = 2."
+  },
+  {
+    id: "t3_5", lesson: 3,
+    q: "Kết quả của phép chia 19 : 5 là:",
+    options: ["3 (dư 4)", "4 (dư 1)", "3 (dư 2)", "3 (dư 5)"],
+    answer: 0,
+    exp: "19 : 5 = 3 (dư 4) vì 5 × 3 = 15 và 19 - 15 = 4 (4 < 5)."
+  },
+  {
+    id: "t3_6", lesson: 3,
+    q: "Kết quả của phép chia 25 : 4 là:",
+    options: ["6 (dư 1)", "5 (dư 5)", "6 (dư 2)", "7 (dư 1)"],
+    answer: 0,
+    exp: "25 : 4 = 6 (dư 1) vì 4 × 6 = 24 và 25 - 24 = 1."
+  },
+  {
+    id: "t3_7", lesson: 3,
+    q: "Kết quả của phép chia 32 : 6 là:",
+    options: ["5 (dư 2)", "5 (dư 3)", "6 (dư 2)", "4 (dư 8)"],
+    answer: 0,
+    exp: "32 : 6 = 5 (dư 2) vì 6 × 5 = 30 và 32 - 30 = 2."
+  },
+  {
+    id: "t3_8", lesson: 3,
+    q: "Kết quả của phép chia 45 : 7 là:",
+    options: ["6 (dư 3)", "6 (dư 2)", "7 (dư 4)", "5 (dư 10)"],
+    answer: 0,
+    exp: "45 : 7 = 6 (dư 3) vì 7 × 6 = 42 và 45 - 42 = 3."
+  },
+  {
+    id: "t3_9", lesson: 3,
+    q: "Phép chia nào dưới đây là phép chia HẾT (không có dư)?",
+    options: ["24 : 6", "25 : 6", "26 : 6", "27 : 6"],
+    answer: 0,
+    exp: "24 : 6 = 4 (dư 0) là phép chia hết."
+  },
+  {
+    id: "t3_10", lesson: 3,
+    q: "Có 17 cái kẹo chia đều vào 3 đĩa. Mỗi đĩa có mấy cái kẹo và còn dư mấy cái?",
+    options: [
+      "Mỗi đĩa 5 cái kẹo, dư 2 cái",
+      "Mỗi đĩa 6 cái kẹo, dư 1 cái",
+      "Mỗi đĩa 4 cái kẹo, dư 5 cái",
+      "Mỗi đĩa 5 cái kẹo, dư 3 cái"
+    ],
+    answer: 0,
+    exp: "Ta có 17 : 3 = 5 (dư 2), nên mỗi đĩa có 5 cái kẹo và còn dư 2 cái."
+  },
+
+  // ===== CHUYÊN ĐỀ 4: TỪ KHÓA TOÁN LỜI VĂN (10 câu) =====
+  {
+    id: "t4_1", lesson: 4,
+    q: "Trong toán lời văn, khi gặp các từ khóa: THÊM, NHIỀU HƠN, TẤT CẢ, ta thường dùng phép tính gì?",
+    options: ["Phép cộng (+)", "Phép trừ (-)", "Phép nhân (×)", "Phép chia (:)"],
+    answer: 0,
+    exp: "THÊM • NHIỀU HƠN • TẤT CẢ → Dùng phép CỘNG (+)."
+  },
+  {
+    id: "t4_2", lesson: 4,
+    q: "Trong toán lời văn, khi gặp các từ khóa: BỚT, ÍT HƠN, CÒN LẠI, ta thường dùng phép tính gì?",
+    options: ["Phép trừ (-)", "Phép cộng (+)", "Phép nhân (×)", "Phép chia (:)"],
+    answer: 0,
+    exp: "BỚT • ÍT HƠN • CÒN LẠI → Dùng phép TRỪ (-)."
+  },
+  {
+    id: "t4_3", lesson: 4,
+    q: "Trong toán lời văn, khi gặp từ khóa 'GẤP LÊN ... LẦN', ta dùng phép tính gì?",
+    options: ["Phép nhân (×)", "Phép chia (:)", "Phép cộng (+)", "Phép trừ (-)"],
+    answer: 0,
+    exp: "GẤP LÊN ... LẦN → Dùng phép NHÂN (×), ví dụ: 3 × 4 = 12."
+  },
+  {
+    id: "t4_4", lesson: 4,
+    q: "Trong toán lời văn, khi gặp từ khóa 'GIẢM ĐI ... LẦN' hoặc 'CHIA ĐỀU', ta dùng phép tính gì?",
+    options: ["Phép chia (:)", "Phép nhân (×)", "Phép cộng (+)", "Phép trừ (-)"],
+    answer: 0,
+    exp: "GIẢM ĐI ... LẦN • CHIA ĐỀU → Dùng phép CHIA (:), ví dụ: 12 : 3 = 4."
+  },
+  {
+    id: "t4_5", lesson: 4,
+    q: "Muốn tìm 'Số lớn gấp mấy lần số bé?', ta làm thế nào?",
+    options: [
+      "Lấy Số lớn : Số bé",
+      "Lấy Số lớn - Số bé",
+      "Lấy Số lớn × Số bé",
+      "Lấy Số lớn + Số bé"
+    ],
+    answer: 0,
+    exp: "Số lớn gấp mấy lần số bé? → LẤY SỐ LỚN : SỐ BÉ."
+  },
+  {
+    id: "t4_6", lesson: 4,
+    q: "Lan có 3 bông hoa, số hoa của Mai gấp lên 4 lần số hoa của Lan. Hỏi Mai có mấy bông hoa?",
+    options: ["12 bông hoa", "7 bông hoa", "1 bông hoa", "16 bông hoa"],
+    answer: 0,
+    exp: "Từ khóa 'gấp lên 4 lần' → phép nhân: 3 × 4 = 12 (bông hoa)."
+  },
+  {
+    id: "t4_7", lesson: 4,
+    q: "Mẹ có 12 quả cam, mẹ chia đều vào 3 giỏ. Hỏi mỗi giỏ có mấy quả cam?",
+    options: ["4 quả cam", "9 quả cam", "15 quả cam", "36 quả cam"],
+    answer: 0,
+    exp: "Từ khóa 'chia đều' → phép chia: 12 : 3 = 4 (quả cam)."
+  },
+  {
+    id: "t4_8", lesson: 4,
+    q: "Số 24 gấp mấy lần số 6?",
+    options: ["4 lần", "18 lần", "30 lần", "3 lần"],
+    answer: 0,
+    exp: "Lấy Số lớn : Số bé = 24 : 6 = 4 (lần)."
+  },
+  {
+    id: "t4_9", lesson: 4,
+    q: "Hùng có 15 viên bi, Hùng cho bạn bớt đi 6 viên bi. Hỏi Hùng còn lại mấy viên bi?",
+    options: ["9 viên bi", "21 viên bi", "8 viên bi", "10 viên bi"],
+    answer: 0,
+    exp: "Từ khóa 'bớt đi', 'còn lại' → phép trừ: 15 - 6 = 9 (viên bi)."
+  },
+  {
+    id: "t4_10", lesson: 4,
+    q: "Một sợi dây dài 18 cm, người ta cắt giảm đi 3 lần. Hỏi sợi dây mới dài mấy cm?",
+    options: ["6 cm", "15 cm", "21 cm", "54 cm"],
+    answer: 0,
+    exp: "Từ khóa 'giảm đi 3 lần' → phép chia: 18 : 3 = 6 (cm)."
+  },
+
+  // ===== CHUYÊN ĐỀ 5: ĐỔI ĐƠN VỊ ĐO (10 câu) =====
+  {
+    id: "t5_1", lesson: 5,
+    q: "Trong 'Nhà 1000', nhóm công thức nào sau đây ĐÚNG?",
+    options: [
+      "1 km = 1000 m; 1 kg = 1000 g; 1 l = 1000 ml",
+      "1 km = 100 m; 1 kg = 100 g; 1 l = 100 ml",
+      "1 km = 10 m; 1 kg = 10 g; 1 l = 10 ml",
+      "1 km = 1000 cm; 1 kg = 100 g; 1 l = 10 ml"
+    ],
+    answer: 0,
+    exp: "Nhà 1000: 1 km = 1000 m; 1 kg = 1000 g; 1 l = 1000 ml."
+  },
+  {
+    id: "t5_2", lesson: 5,
+    q: "Theo 'Cầu thang độ dài', 1 m bằng bao nhiêu dm, cm, mm?",
+    options: [
+      "1 m = 10 dm = 100 cm = 1000 mm",
+      "1 m = 100 dm = 10 cm = 1000 mm",
+      "1 m = 10 dm = 1000 cm = 100 mm",
+      "1 m = 1000 dm = 100 cm = 10 mm"
+    ],
+    answer: 0,
+    exp: "Cầu thang độ dài (m → dm → cm → mm): 1 m = 10 dm = 100 cm = 1000 mm."
+  },
+  {
+    id: "t5_3", lesson: 5,
+    q: "Trên cầu thang độ dài (m → dm → cm → mm), mỗi lần bước xuống 1 bậc ta làm gì?",
+    options: [
+      "Thêm 1 số 0 (+1 số 0)",
+      "Bớt đi 1 số 0",
+      "Thêm 3 số 0",
+      "Giữ nguyên không đổi"
+    ],
+    answer: 0,
+    exp: "Mỗi bước nhảy xuống 1 bậc trên cầu thang độ dài là thêm 1 số 0 (nhân với 10)."
+  },
+  {
+    id: "t5_4", lesson: 5,
+    q: "Đổi đơn vị: 3 km = ... m",
+    options: ["3000 m", "300 m", "30 m", "30000 m"],
+    answer: 0,
+    exp: "Vì 1 km = 1000 m nên 3 km = 3000 m."
+  },
+  {
+    id: "t5_5", lesson: 5,
+    q: "Đổi đơn vị: 2 kg = ... g",
+    options: ["2000 g", "200 g", "20 g", "1200 g"],
+    answer: 0,
+    exp: "Vì 1 kg = 1000 g nên 2 kg = 2000 g."
+  },
+  {
+    id: "t5_6", lesson: 5,
+    q: "Đổi đơn vị: 5 l = ... ml",
+    options: ["5000 ml", "500 ml", "50 ml", "1500 ml"],
+    answer: 0,
+    exp: "Vì 1 l = 1000 ml nên 5 l = 5000 ml."
+  },
+  {
+    id: "t5_7", lesson: 5,
+    q: "Đổi đơn vị: 4 m = ... cm",
+    options: ["400 cm", "40 cm", "4000 cm", "4 cm"],
+    answer: 0,
+    exp: "Từ m xuống cm là xuống 2 bậc (m → dm → cm) nên thêm 2 số 0: 4 m = 400 cm."
+  },
+  {
+    id: "t5_8", lesson: 5,
+    q: "Đổi đơn vị: 7 dm = ... mm",
+    options: ["700 mm", "70 mm", "7000 mm", "7 mm"],
+    answer: 0,
+    exp: "Từ dm xuống mm là xuống 2 bậc (dm → cm → mm) nên thêm 2 số 0: 7 dm = 700 mm."
+  },
+  {
+    id: "t5_9", lesson: 5,
+    q: "Đổi đơn vị: 6 cm = ... mm",
+    options: ["60 mm", "600 mm", "6000 mm", "16 mm"],
+    answer: 0,
+    exp: "Từ cm xuống mm là xuống 1 bậc nên thêm 1 số 0: 6 cm = 60 mm."
+  },
+  {
+    id: "t5_10", lesson: 5,
+    q: "Đổi đơn vị: 1 m 5 dm = ... dm",
+    options: ["15 dm", "105 dm", "6 dm", "51 dm"],
+    answer: 0,
+    exp: "Ta có 1 m = 10 dm, cộng thêm 5 dm nữa được 10 + 5 = 15 dm."
+  },
+
+  // ===== CHUYÊN ĐỀ 6: HÌNH HỌC & CHU VI (10 câu) =====
+  {
+    id: "t6_1", lesson: 6,
+    q: "Công thức tính CHU VI HÌNH VUÔNG là gì?",
+    options: [
+      "Cạnh × 4",
+      "Cạnh × 2",
+      "Cạnh + 4",
+      "Cạnh × Cạnh"
+    ],
+    answer: 0,
+    exp: "Chu vi hình vuông = CẠNH × 4."
+  },
+  {
+    id: "t6_2", lesson: 6,
+    q: "Công thức tính CHU VI HÌNH CHỮ NHẬT là gì? (cùng đơn vị đo)",
+    options: [
+      "(Dài + Rộng) × 2",
+      "Dài + Rộng × 2",
+      "Dài × Rộng",
+      "(Dài + Rộng) × 4"
+    ],
+    answer: 0,
+    exp: "Chu vi hình chữ nhật = (DÀI + RỘNG) × 2 (nhớ có dấu ngoặc nhé!)."
+  },
+  {
+    id: "t6_3", lesson: 6,
+    q: "Khối lập phương và khối hộp chữ nhật đều có bao nhiêu mặt, đỉnh, cạnh?",
+    options: [
+      "6 mặt – 8 đỉnh – 12 cạnh",
+      "4 mặt – 6 đỉnh – 8 cạnh",
+      "6 mặt – 12 đỉnh – 8 cạnh",
+      "8 mặt – 6 đỉnh – 12 cạnh"
+    ],
+    answer: 0,
+    exp: "Ghi nhớ: Khối lập phương & khối hộp chữ nhật có 6 MẶT – 8 ĐỈNH – 12 CẠNH."
+  },
+  {
+    id: "t6_4", lesson: 6,
+    q: "Tính chu vi hình vuông có cạnh dài 5 cm.",
+    options: ["20 cm", "10 cm", "25 cm", "9 cm"],
+    answer: 0,
+    exp: "Chu vi hình vuông = Cạnh × 4 = 5 × 4 = 20 cm."
+  },
+  {
+    id: "t6_5", lesson: 6,
+    q: "Tính chu vi hình vuông có cạnh dài 8 cm.",
+    options: ["32 cm", "16 cm", "12 cm", "64 cm"],
+    answer: 0,
+    exp: "Chu vi hình vuông = 8 × 4 = 32 cm."
+  },
+  {
+    id: "t6_6", lesson: 6,
+    q: "Tính chu vi hình chữ nhật có chiều dài 6 cm và chiều rộng 4 cm.",
+    options: ["20 cm", "10 cm", "24 cm", "14 cm"],
+    answer: 0,
+    exp: "Chu vi hình chữ nhật = (6 + 4) × 2 = 10 × 2 = 20 cm."
+  },
+  {
+    id: "t6_7", lesson: 6,
+    q: "Tính chu vi hình chữ nhật có chiều dài 9 cm và chiều rộng 5 cm.",
+    options: ["28 cm", "14 cm", "45 cm", "19 cm"],
+    answer: 0,
+    exp: "Chu vi hình chữ nhật = (9 + 5) × 2 = 14 × 2 = 28 cm."
+  },
+  {
+    id: "t6_8", lesson: 6,
+    q: "Một viên xúc xắc dạng khối lập phương có bao nhiêu đỉnh và bao nhiêu cạnh?",
+    options: [
+      "8 đỉnh và 12 cạnh",
+      "6 đỉnh và 8 cạnh",
+      "12 đỉnh và 6 cạnh",
+      "8 đỉnh và 6 cạnh"
+    ],
+    answer: 0,
+    exp: "Khối lập phương có 6 mặt, 8 đỉnh và 12 cạnh."
+  },
+  {
+    id: "t6_9", lesson: 6,
+    q: "Một hộp quà dạng khối hộp chữ nhật có bao nhiêu mặt?",
+    options: ["6 mặt", "4 mặt", "8 mặt", "12 mặt"],
+    answer: 0,
+    exp: "Khối hộp chữ nhật có 6 mặt (8 đỉnh, 12 cạnh)."
+  },
+  {
+    id: "t6_10", lesson: 6,
+    q: "Một sân chơi hình chữ nhật có chiều dài 12 m, chiều rộng 8 m. Chu vi sân chơi là bao nhiêu?",
+    options: ["40 m", "20 m", "96 m", "28 m"],
+    answer: 0,
+    exp: "Chu vi sân chơi = (12 + 8) × 2 = 20 × 2 = 40 m."
+  }
+];
+
+// ===== STATE =====
+const STORAGE_KEY = "toan3_cinnamoroll_moctien_v1";
+let state = {
+  soundOn: true,
+  mode: "exam15",
+  lessonFilter: null,
+  questions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  answered: false,
+  wrongInSession: [],
+  history: { testsDone: 0, bestScore: null, wrongIds: [] }
+};
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.history = {
+        testsDone: parsed.testsDone || 0,
+        bestScore: parsed.bestScore ?? null,
+        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+      };
+    }
+  } catch (e) {}
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+  } catch (e) {}
+}
+
+// ===== AUDIO =====
+let audioCtx = null;
+function playTone(isCorrect) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isCorrect) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(210, now + 0.22);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("btnSound").textContent = state.soundOn ? "🔊 Âm" : "🔇 Tắt âm";
+}
+
+// ===== LIGHTBOX =====
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.remove("hidden");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.add("hidden");
+}
+
+// ===== SHUFFLE =====
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestion(rawQ) {
+  const indexed = rawQ.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === rawQ.answer
+  }));
+  return {
+    id: rawQ.id,
+    lesson: rawQ.lesson,
+    q: rawQ.q,
+    options: shuffle(indexed),
+    exp: rawQ.exp
+  };
+}
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  ["screenHome", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  renderHome();
+  showScreen("screenHome");
+}
+
+function openSummary() {
+  showScreen("screenSummary");
+}
+
+function confirmQuit() {
+  if (confirm("Con muốn quay lại trang chủ không?")) {
+    goHome();
+  }
+}
+
+// ===== RENDER HOME =====
+function renderHome() {
+  document.getElementById("statTests").textContent = `📝 Đã làm: ${state.history.testsDone} đề`;
+  document.getElementById("statBest").textContent =
+    state.history.bestScore !== null ? `🏆 Cao nhất: ${state.history.bestScore}/10` : "🏆 Cao nhất: --";
+  document.getElementById("badgeTotalCount").textContent = `${QUESTION_BANK.length} CÂU`;
+
+  const wrongCount = state.history.wrongIds.length;
+  document.getElementById("badgeWrongCount").textContent = `${wrongCount} câu`;
+  document.getElementById("btnWrongMode").style.opacity = wrongCount > 0 ? "1" : "0.6";
+
+  const grid = document.getElementById("lessonGrid");
+  grid.innerHTML = "";
+  LESSONS.forEach(ls => {
+    const count = QUESTION_BANK.filter(q => q.lesson === ls.id).length;
+    const btn = document.createElement("button");
+    btn.className = "lesson-btn";
+    btn.onclick = () => startQuiz("lesson", ls.id);
+    btn.innerHTML = `
+      <div class="lesson-emoji">${ls.emoji}</div>
+      <div class="lesson-info">
+        <strong>${ls.title}</strong>
+        <span>${count} câu hỏi xáo trộn</span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+// ===== START QUIZ =====
+function startQuiz(mode, lessonId = null) {
+  state.mode = mode;
+  state.lessonFilter = lessonId;
+
+  let pool = [];
+  if (mode === "exam15") {
+    const picked = [];
+    const usedIds = new Set();
+    LESSONS.forEach(ls => {
+      const inLesson = shuffle(QUESTION_BANK.filter(q => q.lesson === ls.id));
+      inLesson.slice(0, 2).forEach(q => {
+        picked.push(q);
+        usedIds.add(q.id);
+      });
+    });
+    const remaining = shuffle(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+    while (picked.length < 15 && remaining.length > 0) {
+      picked.push(remaining.pop());
+    }
+    pool = shuffle(picked);
+  } else if (mode === "exam25") {
+    pool = shuffle(QUESTION_BANK).slice(0, 25);
+  } else if (mode === "all") {
+    pool = shuffle(QUESTION_BANK);
+  } else if (mode === "lesson") {
+    pool = shuffle(QUESTION_BANK.filter(q => q.lesson === lessonId));
+  } else if (mode === "wrong") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.wrongIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Tuyệt vời! Hiện không có câu nào làm sai. Con hãy chọn Đề Thi Thử để luyện tiếp nhé!");
+      return;
+    }
+  }
+
+  state.questions = pool.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.answered = false;
+
+  showScreen("screenQuiz");
+  renderQuestion();
+}
+
+function restartSameMode() {
+  startQuiz(state.mode, state.lessonFilter);
+}
+
+// ===== RENDER QUESTION =====
+const LETTERS = ["A", "B", "C", "D"];
+const GOOD_PRAISES = [
+  "Giỏi quá Mộc Tiên ơi! 🎉",
+  "Tính chuẩn siêu tốc luôn! ⭐",
+  "Đúng rồi, Cinnamoroll khen con nè! ☁️👏",
+  "Tuyệt vời ông mặt trời! 🌟",
+  "Chuẩn không cần chỉnh! 💯"
+];
+
+function renderQuestion() {
+  const qObj = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  state.answered = false;
+
+  document.getElementById("quizCounter").textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width = `${(state.currentIndex / total) * 100}%`;
+
+  const lsInfo = LESSONS.find(l => l.id === qObj.lesson);
+  document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+  document.getElementById("questionText").textContent = qObj.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.onclick = () => selectOption(idx);
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    list.appendChild(btn);
+  });
+
+  document.getElementById("feedbackBox").className = "feedback-box hidden";
+  const btnNext = document.getElementById("btnNext");
+  btnNext.classList.add("hidden");
+  btnNext.textContent = state.currentIndex === total - 1 ? "Xem kết quả 🏆" : "Câu tiếp theo ➜";
+}
+
+function selectOption(chosenIdx) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const qObj = state.questions[state.currentIndex];
+  const buttons = document.querySelectorAll("#optionsList .option-btn");
+  const chosenOpt = qObj.options[chosenIdx];
+  const correctOpt = qObj.options.find(o => o.isCorrect);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (qObj.options[idx].isCorrect) {
+      btn.classList.add("correct");
+    } else if (idx === chosenIdx) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const fbBox = document.getElementById("feedbackBox");
+  const fbTitle = document.getElementById("feedbackTitle");
+  const fbExp = document.getElementById("feedbackExp");
+
+  if (chosenOpt.isCorrect) {
+    state.correctCount++;
+    playTone(true);
+    fbBox.className = "feedback-box ok";
+    fbTitle.textContent = GOOD_PRAISES[Math.floor(Math.random() * GOOD_PRAISES.length)];
+    fbExp.textContent = "💡 Giải thích: " + qObj.exp;
+    state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+  } else {
+    playTone(false);
+    fbBox.className = "feedback-box no";
+    fbTitle.textContent = "Chưa đúng rồi, con xem cách tính ở dưới nhé! 💪";
+    fbExp.textContent = "💡 Giải thích: " + qObj.exp;
+    state.wrongInSession.push({
+      q: qObj.q,
+      chosen: chosenOpt.text,
+      correct: correctOpt.text,
+      exp: qObj.exp
+    });
+    if (!state.history.wrongIds.includes(qObj.id)) {
+      state.history.wrongIds.push(qObj.id);
+    }
+  }
+
+  saveHistory();
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+  document.getElementById("btnNext").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (state.currentIndex + 1 < state.questions.length) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+// ===== RESULT =====
+function finishQuiz() {
+  const total = state.questions.length;
+  const score10 = Math.round((state.correctCount / total) * 100) / 10;
+
+  state.history.testsDone++;
+  if (state.history.bestScore === null || score10 > state.history.bestScore) {
+    state.history.bestScore = score10;
+  }
+  saveHistory();
+
+  let emoji = "🏆", stars = "⭐⭐⭐⭐⭐", msg = "Xuất sắc 10/10! Mộc Tiên siêu giỏi Toán!";
+  if (score10 < 10 && score10 >= 8.5) {
+    emoji = "🌟"; stars = "⭐⭐⭐⭐"; msg = "Giỏi lắm Mộc Tiên ơi! Gần đạt 10 điểm rồi!";
+  } else if (score10 >= 6.5 && score10 < 8.5) {
+    emoji = "👍"; stars = "⭐⭐⭐"; msg = "Khá tốt! Con xem lại vài câu nhầm là đạt 10 ngay!";
+  } else if (score10 < 6.5) {
+    emoji = "💪"; stars = "⭐⭐"; msg = "Cố lên nhé Mộc Tiên! Mở thẻ Cinnamoroll xem lại rồi làm tiếp nhé!";
+  }
+
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+  document.getElementById("resStars").textContent = stars;
+  document.getElementById("resMsg").textContent = msg;
+  document.getElementById("resSub").textContent = `Con trả lời đúng ${state.correctCount} / ${total} câu.`;
+
+  document.getElementById("btnRetryWrong").classList.toggle("hidden", state.history.wrongIds.length === 0);
+
+  const reviewWrap = document.getElementById("reviewWrap");
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  if (state.wrongInSession.length > 0) {
+    reviewWrap.classList.remove("hidden");
+    state.wrongInSession.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="rv-q">${i + 1}. ${item.q}</div>
+        <div class="rv-wrong">❌ Con chọn: ${item.chosen}</div>
+        <div class="rv-right">✅ Đáp án đúng: ${item.correct}</div>
+        <div class="rv-exp">💡 ${item.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    reviewWrap.classList.add("hidden");
+  }
+
+  showScreen("screenResult");
+}
+
+// INIT
+loadHistory();
+renderHome();
+</script>
+</body>
+</html>
