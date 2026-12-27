@@ -622,6 +622,41 @@
     color: #0369a1;
   }
 
+  .tip-card {
+    background: linear-gradient(155deg, #f0f9ff 0%, #fff7ed 100%);
+    border: 2.5px solid #7dd3fc;
+    border-radius: 18px;
+    padding: 16px 18px;
+    text-align: left;
+  }
+
+  .tip-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #0369a1;
+  }
+
+  .tip-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14.2px;
+    line-height: 1.6;
+    color: #1e3a5f;
+  }
+
+  .tip-card li { margin-bottom: 6px; }
+
+  .tip-badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
   .lightbox {
     position: fixed;
     inset: 0;
@@ -690,19 +725,19 @@
       <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
         <span class="mode-badge">PHỔ BIẾN NHẤT</span>
         <span class="mode-title">🎯 Đề Thi Thử (15 câu)</span>
-        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 6 chuyên đề, chấm điểm thang 10.</span>
+        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 7 chuyên đề, chấm điểm thang 10.</span>
       </button>
 
       <button class="mode-btn" onclick="startQuiz('exam25')">
         <span class="mode-badge">TỔNG ÔN</span>
         <span class="mode-title">⚡ Đề Nâng Cao (25 câu)</span>
-        <span class="mode-desc">Luyện nhiều dạng tính toán và lời văn để nhớ thật chắc.</span>
+        <span class="mode-desc">Luyện nhiều dạng biểu thức và toán 2 lời giải để nhớ thật chắc.</span>
       </button>
 
       <button class="mode-btn" onclick="startQuiz('all')">
-        <span class="mode-badge" id="badgeTotalCount">60 CÂU</span>
+        <span class="mode-badge" id="badgeTotalCount">95 CÂU</span>
         <span class="mode-title">📚 Chinh Phục Toàn Bộ</span>
-        <span class="mode-desc">Làm hết toàn bộ ngân hàng câu hỏi (xáo trộn thứ tự).</span>
+        <span class="mode-desc">Làm hết toàn bộ ngân hàng 95 câu hỏi (xáo trộn thứ tự).</span>
       </button>
 
       <button class="mode-btn wrong-mode" id="btnWrongMode" onclick="startQuiz('wrong')">
@@ -715,8 +750,8 @@
     <div class="section-title">📖 Hoặc ôn riêng từng chuyên đề</div>
     <div class="lesson-grid" id="lessonGrid"></div>
 
-    <div class="section-title">🖼️ Xem lại 6 thẻ công thức Cinnamoroll</div>
-    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">☁️ Mở 6 thẻ hình Cinnamoroll ôn nhanh trước khi thi</button>
+    <div class="section-title">🖼️ Xem lại thẻ công thức Cinnamoroll & Mẹo giải nhanh</div>
+    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">☁️ Mở 6 thẻ Cinnamoroll + 2 thẻ Biểu thức & Toán 2 lời giải</button>
   </main>
 
   <!-- SUMMARY / POSTERS SCREEN -->
@@ -749,6 +784,25 @@
       <div class="poster-card">
         <img src="toan-images/6-Hinh-hoc-chu-vi.jpg" alt="Hình học và chu vi" onclick="openLightbox(this.src)">
         <div class="poster-cap">6. Hình học & Chu vi</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-badge">THẺ MỚI • BIỂU THỨC</span>
+        <h3>7. Mẹo Tính Biểu Thức Không Bao Giờ Sai 🧮</h3>
+        <ul>
+          <li><b>Bước 1:</b> Nhìn xem có <b>dấu ngoặc ( )</b> không? Có thì tính <b>trong ngoặc trước</b>!</li>
+          <li><b>Bước 2:</b> Không có ngoặc thì <b>Nhân (×), Chia (:) trước</b> — <b>Cộng (+), Trừ (-) sau</b>!</li>
+          <li><b>Bước 3:</b> Chỉ có cộng–trừ (hoặc chỉ có nhân–chia) thì tính lần lượt từ <b>trái sang phải</b>.</li>
+          <li><b>Ví dụ nhớ nhanh:</b> <code>18 + 6 × 2 = 18 + 12 = 30</code> (khác với <code>(18 + 6) × 2 = 24 × 2 = 48</code>).</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <span class="tip-badge">THẺ MỚI • TOÁN 2 LỜI GIẢI</span>
+        <h3>8. Bí Kíp Giải Toán 2 Lời Giải (2 Bước Tính) ✍️</h3>
+        <ul>
+          <li><b>Bước 1 (Tìm số chưa biết):</b> Đọc kỹ xem còn đại lượng nào <i>chưa cho trực tiếp</i> (VD: số sách ngăn dưới, số bi của Bình, tổng số bạn, tổng số bánh, chiều rộng...) → viết <b>Lời giải 1 + Phép tính 1</b>.</li>
+          <li><b>Bước 2 (Trả lời câu hỏi chính):</b> Lấy kết quả vừa tìm được ở Bước 1 để tính điều đề bài hỏi (cả hai, còn lại, chia đều, chu vi...) → viết <b>Lời giải 2 + Phép tính 2</b>.</li>
+          <li><b>Bước 3:</b> Ghi rõ <b>đơn vị trong ngoặc</b> và dòng <b>Đáp số: ...</b> nhé Mộc Tiên!</li>
+        </ul>
       </div>
     </div>
     <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
@@ -810,12 +864,13 @@
 
 <script>
 const LESSONS = [
-  { id: 1, title: "1. Thứ tự tính biểu thức", emoji: "🧮" },
+  { id: 1, title: "1. Tính giá trị biểu thức (Nâng cấp)", emoji: "🧮" },
   { id: 2, title: "2. Tìm số bí ẩn (?)", emoji: "🔍" },
   { id: 3, title: "3. Phép chia có dư", emoji: "🍬" },
   { id: 4, title: "4. Từ khóa toán lời văn", emoji: "✏️" },
   { id: 5, title: "5. Đổi đơn vị đo", emoji: "📏" },
-  { id: 6, title: "6. Hình học & Chu vi", emoji: "📐" }
+  { id: 6, title: "6. Hình học & Chu vi", emoji: "📐" },
+  { id: 7, title: "7. Toán 2 lời giải (Mới)", emoji: "✍️" }
 ];
 
 // Ngân hàng 60 câu hỏi bám sát 100% 6 thẻ Cinnamoroll Toán lớp 3 HK I
@@ -905,6 +960,111 @@ const QUESTION_BANK = [
     options: ["45", "27", "54", "35"],
     answer: 0,
     exp: "Tính trong ngoặc trước: 18 - 9 = 9. Sau đó lấy 9 × 5 = 45."
+  },
+  {
+    id: "t1_11", lesson: 1,
+    q: "Tính giá trị biểu thức: 125 + 35 × 2 = ?",
+    options: ["195", "320", "160", "185"],
+    answer: 0,
+    exp: "Nhân chia trước: 35 × 2 = 70. Sau đó cộng: 125 + 70 = 195."
+  },
+  {
+    id: "t1_12", lesson: 1,
+    q: "Tính giá trị biểu thức: 400 - 48 : 6 = ?",
+    options: ["392", "352", "394", "382"],
+    answer: 0,
+    exp: "Nhân chia trước: 48 : 6 = 8. Sau đó trừ: 400 - 8 = 392."
+  },
+  {
+    id: "t1_13", lesson: 1,
+    q: "Tính giá trị biểu thức: (120 + 80) : 5 = ?",
+    options: ["40", "136", "50", "30"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 120 + 80 = 200. Sau đó chia: 200 : 5 = 40."
+  },
+  {
+    id: "t1_14", lesson: 1,
+    q: "Tính giá trị biểu thức: 420 : (3 + 4) = ?",
+    options: ["60", "144", "70", "50"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 3 + 4 = 7. Sau đó chia: 420 : 7 = 60."
+  },
+  {
+    id: "t1_15", lesson: 1,
+    q: "Tính giá trị biểu thức: (95 - 50) × 2 = ?",
+    options: ["90", "85", "100", "80"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 95 - 50 = 45. Sau đó nhân: 45 × 2 = 90."
+  },
+  {
+    id: "t1_16", lesson: 1,
+    q: "Tính giá trị biểu thức: 245 - 120 + 35 = ?",
+    options: ["160", "90", "150", "170"],
+    answer: 0,
+    exp: "Chỉ có trừ và cộng nên tính từ trái sang phải: 245 - 120 = 125; rồi 125 + 35 = 160."
+  },
+  {
+    id: "t1_17", lesson: 1,
+    q: "Tính giá trị biểu thức: 72 : 8 × 9 = ?",
+    options: ["81", "1", "72", "64"],
+    answer: 0,
+    exp: "Chỉ có chia và nhân nên tính từ trái sang phải: 72 : 8 = 9; rồi 9 × 9 = 81."
+  },
+  {
+    id: "t1_18", lesson: 1,
+    q: "Tính giá trị biểu thức: 90 - 15 × 4 = ?",
+    options: ["30", "300", "40", "20"],
+    answer: 0,
+    exp: "Nhân chia trước: 15 × 4 = 60. Sau đó trừ: 90 - 60 = 30."
+  },
+  {
+    id: "t1_19", lesson: 1,
+    q: "Tính giá trị biểu thức: 84 : 4 + 29 = ?",
+    options: ["50", "40", "60", "49"],
+    answer: 0,
+    exp: "Nhân chia trước: 84 : 4 = 21. Sau đó cộng: 21 + 29 = 50."
+  },
+  {
+    id: "t1_20", lesson: 1,
+    q: "Tính giá trị biểu thức: 6 × (45 - 38) = ?",
+    options: ["42", "232", "36", "48"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 45 - 38 = 7. Sau đó nhân: 6 × 7 = 42."
+  },
+  {
+    id: "t1_21", lesson: 1,
+    q: "Tính giá trị biểu thức: 300 - (125 + 75) = ?",
+    options: ["100", "250", "150", "200"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 125 + 75 = 200. Sau đó trừ: 300 - 200 = 100."
+  },
+  {
+    id: "t1_22", lesson: 1,
+    q: "Tính giá trị biểu thức: (36 + 24) : 6 = ?",
+    options: ["10", "40", "12", "8"],
+    answer: 0,
+    exp: "Tính trong ngoặc trước: 36 + 24 = 60. Sau đó chia: 60 : 6 = 10."
+  },
+  {
+    id: "t1_23", lesson: 1,
+    q: "Tính giá trị biểu thức: 64 : 8 + 92 = ?",
+    options: ["100", "90", "110", "98"],
+    answer: 0,
+    exp: "Nhân chia trước: 64 : 8 = 8. Sau đó cộng: 8 + 92 = 100."
+  },
+  {
+    id: "t1_24", lesson: 1,
+    q: "Trong biểu thức 80 - 24 : 4 + 10, phép tính nào cần làm ĐẦU TIÊN?",
+    options: ["24 : 4", "80 - 24", "4 + 10", "80 + 10"],
+    answer: 0,
+    exp: "Biểu thức không có dấu ngoặc nên ta làm phép nhân, chia trước: tính 24 : 4 đầu tiên."
+  },
+  {
+    id: "t1_25", lesson: 1,
+    q: "So sánh giá trị hai biểu thức: 18 + 6 × 2 ... (18 + 6) × 2. Dấu thích hợp điền vào chỗ chấm là:",
+    options: ["<", ">", "=", "Không so sánh được"],
+    answer: 0,
+    exp: "Ta có: 18 + 6 × 2 = 18 + 12 = 30; còn (18 + 6) × 2 = 24 × 2 = 48. Vì 30 < 48 nên điền dấu <."
   },
 
   // ===== CHUYÊN ĐỀ 2: TÌM SỐ BÍ ẨN (?) (10 câu) =====
@@ -1325,6 +1485,158 @@ const QUESTION_BANK = [
     options: ["40 m", "20 m", "96 m", "28 m"],
     answer: 0,
     exp: "Chu vi sân chơi = (12 + 8) × 2 = 20 × 2 = 40 m."
+  },
+
+  // ===== CHUYÊN ĐỀ 7: TOÁN 2 LỜI GIẢI / 2 BƯỚC TÍNH (20 câu) =====
+  {
+    id: "t7_1", lesson: 7,
+    q: "Ngăn trên có 24 quyển sách, ngăn dưới có nhiều hơn ngăn trên 8 quyển sách. Hỏi cả hai ngăn có bao nhiêu quyển sách?",
+    options: ["56 quyển sách", "32 quyển sách", "40 quyển sách", "48 quyển sách"],
+    answer: 0,
+    exp: "Lời giải 1: Số quyển sách ở ngăn dưới là: 24 + 8 = 32 (quyển). Lời giải 2: Cả hai ngăn có số quyển sách là: 24 + 32 = 56 (quyển). Đáp số: 56 quyển sách."
+  },
+  {
+    id: "t7_2", lesson: 7,
+    q: "Thùng thứ nhất đựng 35 lít dầu, thùng thứ hai đựng ít hơn thùng thứ nhất 7 lít dầu. Hỏi cả hai thùng đựng bao nhiêu lít dầu?",
+    options: ["63 lít dầu", "28 lít dầu", "42 lít dầu", "77 lít dầu"],
+    answer: 0,
+    exp: "Lời giải 1: Thùng thứ hai đựng số lít dầu là: 35 - 7 = 28 (lít). Lời giải 2: Cả hai thùng đựng số lít dầu là: 35 + 28 = 63 (lít). Đáp số: 63 lít dầu."
+  },
+  {
+    id: "t7_3", lesson: 7,
+    q: "An có 9 viên bi, Bình có số bi gấp 3 lần số bi của An. Hỏi cả hai bạn có tất cả bao nhiêu viên bi?",
+    options: ["36 viên bi", "27 viên bi", "18 viên bi", "21 viên bi"],
+    answer: 0,
+    exp: "Lời giải 1: Số viên bi của Bình là: 9 × 3 = 27 (viên bi). Lời giải 2: Cả hai bạn có tất cả số viên bi là: 9 + 27 = 36 (viên bi). Đáp số: 36 viên bi."
+  },
+  {
+    id: "t7_4", lesson: 7,
+    q: "Mẹ hái được 40 quả cam, bà hái được số cam giảm đi 4 lần so với mẹ. Hỏi cả hai người hái được bao nhiêu quả cam?",
+    options: ["50 quả cam", "10 quả cam", "30 quả cam", "44 quả cam"],
+    answer: 0,
+    exp: "Lời giải 1: Số quả cam bà hái được là: 40 : 4 = 10 (quả). Lời giải 2: Cả hai người hái được số quả cam là: 40 + 10 = 50 (quả). Đáp số: 50 quả cam."
+  },
+  {
+    id: "t7_5", lesson: 7,
+    q: "Lớp 3A có 18 bạn nam và 14 bạn nữ chia đều thành 4 tổ. Hỏi mỗi tổ có mấy bạn?",
+    options: ["8 bạn", "32 bạn", "7 bạn", "9 bạn"],
+    answer: 0,
+    exp: "Lời giải 1: Tổng số học sinh lớp 3A là: 18 + 14 = 32 (bạn). Lời giải 2: Mỗi tổ có số bạn là: 32 : 4 = 8 (bạn). Đáp số: 8 bạn."
+  },
+  {
+    id: "t7_6", lesson: 7,
+    q: "Có 5 hộp bánh, mỗi hộp có 12 cái bánh. Mộc Tiên đã ăn hết 8 cái bánh. Hỏi còn lại bao nhiêu cái bánh?",
+    options: ["52 cái bánh", "60 cái bánh", "68 cái bánh", "48 cái bánh"],
+    answer: 0,
+    exp: "Lời giải 1: Tổng số cái bánh lúc đầu là: 12 × 5 = 60 (cái). Lời giải 2: Số cái bánh còn lại là: 60 - 8 = 52 (cái). Đáp số: 52 cái bánh."
+  },
+  {
+    id: "t7_7", lesson: 7,
+    q: "Một cửa hàng có 4 thùng sữa, mỗi thùng có 24 hộp. Cửa hàng nhập thêm 14 hộp nữa. Hỏi cửa hàng có tất cả bao nhiêu hộp sữa?",
+    options: ["110 hộp sữa", "96 hộp sữa", "82 hộp sữa", "100 hộp sữa"],
+    answer: 0,
+    exp: "Lời giải 1: Số hộp sữa trong 4 thùng là: 24 × 4 = 96 (hộp). Lời giải 2: Cửa hàng có tất cả số hộp sữa là: 96 + 14 = 110 (hộp). Đáp số: 110 hộp sữa."
+  },
+  {
+    id: "t7_8", lesson: 7,
+    q: "Lan gấp được 15 ngôi sao, Hoa gấp được gấp 2 lần số ngôi sao của Lan. Hỏi Hoa gấp được nhiều hơn Lan bao nhiêu ngôi sao?",
+    options: ["15 ngôi sao", "30 ngôi sao", "45 ngôi sao", "20 ngôi sao"],
+    answer: 0,
+    exp: "Lời giải 1: Số ngôi sao Hoa gấp được là: 15 × 2 = 30 (ngôi sao). Lời giải 2: Hoa gấp nhiều hơn Lan số ngôi sao là: 30 - 15 = 15 (ngôi sao). Đáp số: 15 ngôi sao."
+  },
+  {
+    id: "t7_9", lesson: 7,
+    q: "Một tấm vải dài 65 m. Người ta cắt ra 5 mảnh, mỗi mảnh dài 8 m. Hỏi tấm vải còn lại dài bao nhiêu mét?",
+    options: ["25 m", "40 m", "35 m", "52 m"],
+    answer: 0,
+    exp: "Lời giải 1: Độ dài 5 mảnh vải đã cắt là: 8 × 5 = 40 (m). Lời giải 2: Tấm vải còn lại dài là: 65 - 40 = 25 (m). Đáp số: 25 m."
+  },
+  {
+    id: "t7_10", lesson: 7,
+    q: "Trong vườn có 42 cây cam, số cây chanh giảm đi 6 lần so với số cây cam. Hỏi số cây cam nhiều hơn số cây chanh bao nhiêu cây?",
+    options: ["35 cây", "7 cây", "49 cây", "36 cây"],
+    answer: 0,
+    exp: "Lời giải 1: Số cây chanh trong vườn là: 42 : 6 = 7 (cây). Lời giải 2: Số cây cam nhiều hơn số cây chanh là: 42 - 7 = 35 (cây). Đáp số: 35 cây."
+  },
+  {
+    id: "t7_11", lesson: 7,
+    q: "Mẹ mua 3 túi kẹo, mỗi túi có 16 cái kẹo. Mẹ chia đều toàn bộ số kẹo đó cho 6 bạn nhỏ. Hỏi mỗi bạn được mấy cái kẹo?",
+    options: ["8 cái kẹo", "48 cái kẹo", "6 cái kẹo", "9 cái kẹo"],
+    answer: 0,
+    exp: "Lời giải 1: Tổng số cái kẹo mẹ mua là: 16 × 3 = 48 (cái). Lời giải 2: Mỗi bạn được số cái kẹo là: 48 : 6 = 8 (cái). Đáp số: 8 cái kẹo."
+  },
+  {
+    id: "t7_12", lesson: 7,
+    q: "Một mảnh vườn hình chữ nhật có chiều dài 15 m, chiều rộng ngắn hơn chiều dài 5 m. Tính chu vi mảnh vườn đó.",
+    options: ["50 m", "25 m", "40 m", "60 m"],
+    answer: 0,
+    exp: "Lời giải 1: Chiều rộng mảnh vườn là: 15 - 5 = 10 (m). Lời giải 2: Chu vi mảnh vườn là: (15 + 10) × 2 = 50 (m). Đáp số: 50 m."
+  },
+  {
+    id: "t7_13", lesson: 7,
+    q: "Buổi sáng cửa hàng bán được 28 kg gạo, buổi chiều bán được nhiều hơn buổi sáng 12 kg gạo. Hỏi cả ngày cửa hàng bán được bao nhiêu ki-lô-gam gạo?",
+    options: ["68 kg", "40 kg", "56 kg", "70 kg"],
+    answer: 0,
+    exp: "Lời giải 1: Buổi chiều bán được số gạo là: 28 + 12 = 40 (kg). Lời giải 2: Cả ngày cửa hàng bán được là: 28 + 40 = 68 (kg). Đáp số: 68 kg."
+  },
+  {
+    id: "t7_14", lesson: 7,
+    q: "Một bao gạo nặng 50 kg, người ta lấy ra bán 14 kg. Số gạo còn lại đóng đều vào 4 túi. Hỏi mỗi túi nặng bao nhiêu ki-lô-gam?",
+    options: ["9 kg", "36 kg", "8 kg", "10 kg"],
+    answer: 0,
+    exp: "Lời giải 1: Số ki-lô-gam gạo còn lại là: 50 - 14 = 36 (kg). Lời giải 2: Mỗi túi nặng số ki-lô-gam là: 36 : 4 = 9 (kg). Đáp số: 9 kg."
+  },
+  {
+    id: "t7_15", lesson: 7,
+    q: "Xe thứ nhất chở 7 bao ngô, xe thứ hai chở gấp 4 lần xe thứ nhất. Hỏi cả hai xe chở bao nhiêu bao ngô?",
+    options: ["35 bao ngô", "28 bao ngô", "21 bao ngô", "32 bao ngô"],
+    answer: 0,
+    exp: "Lời giải 1: Xe thứ hai chở số bao ngô là: 7 × 4 = 28 (bao). Lời giải 2: Cả hai xe chở số bao ngô là: 7 + 28 = 35 (bao). Đáp số: 35 bao ngô."
+  },
+  {
+    id: "t7_16", lesson: 7,
+    q: "Mộc Tiên có 100 nghìn đồng. Con mua 3 quyển vở, mỗi quyển giá 12 nghìn đồng. Hỏi Mộc Tiên còn lại bao nhiêu nghìn đồng?",
+    options: ["64 nghìn đồng", "36 nghìn đồng", "74 nghìn đồng", "85 nghìn đồng"],
+    answer: 0,
+    exp: "Lời giải 1: Số tiền mua 3 quyển vở là: 12 × 3 = 36 (nghìn đồng). Lời giải 2: Mộc Tiên còn lại số tiền là: 100 - 36 = 64 (nghìn đồng). Đáp số: 64 nghìn đồng."
+  },
+  {
+    id: "t7_17", lesson: 7,
+    q: "Con gà cân nặng 3 kg, con vịt nặng hơn con gà 1 kg. Hỏi cả gà và vịt cân nặng bao nhiêu ki-lô-gam?",
+    options: ["7 kg", "4 kg", "6 kg", "5 kg"],
+    answer: 0,
+    exp: "Lời giải 1: Con vịt cân nặng là: 3 + 1 = 4 (kg). Lời giải 2: Cả gà và vịt cân nặng là: 3 + 4 = 7 (kg). Đáp số: 7 kg."
+  },
+  {
+    id: "t7_18", lesson: 7,
+    q: "Để giải bài toán: 'Anh có 16 viên bi, em có ít hơn anh 5 viên bi. Hỏi cả hai anh em có bao nhiêu viên bi?', LỜI GIẢI 1 ta cần tìm gì trước?",
+    options: [
+      "Tìm số viên bi của em (16 - 5 = 11 viên bi)",
+      "Tìm tổng số bi ngay lập tức (16 + 5 = 21 viên bi)",
+      "Tìm hiệu số bi (16 - 5) rồi dừng lại luôn",
+      "Nhân 16 với 5"
+    ],
+    answer: 0,
+    exp: "Muốn tính tổng của cả hai anh em, Bước 1 phải tìm số viên bi của em trước (16 - 5 = 11), rồi Bước 2 mới cộng lại (16 + 11 = 27 viên bi)."
+  },
+  {
+    id: "t7_19", lesson: 7,
+    q: "Để giải bài toán: 'Có 4 đĩa cam, mỗi đĩa 9 quả. Đã ăn hết 10 quả. Hỏi còn lại mấy quả cam?', LỜI GIẢI 1 ta cần tìm gì trước?",
+    options: [
+      "Tìm tổng số quả cam có lúc đầu (9 × 4 = 36 quả cam)",
+      "Lấy 10 - 9 = 1 quả cam",
+      "Lấy 10 - 4 = 6 quả cam",
+      "Lấy 9 + 4 = 13 quả cam"
+    ],
+    answer: 0,
+    exp: "Bước 1 phải tìm tổng số quả cam lúc đầu (9 × 4 = 36 quả), rồi Bước 2 mới trừ số đã ăn (36 - 10 = 26 quả)."
+  },
+  {
+    id: "t7_20", lesson: 7,
+    q: "Một hình chữ nhật có chiều rộng 6 cm, chiều dài gấp 2 lần chiều rộng. Tính chu vi hình chữ nhật đó.",
+    options: ["36 cm", "18 cm", "24 cm", "12 cm"],
+    answer: 0,
+    exp: "Lời giải 1: Chiều dài hình chữ nhật là: 6 × 2 = 12 (cm). Lời giải 2: Chu vi hình chữ nhật là: (12 + 6) × 2 = 36 (cm). Đáp số: 36 cm."
   }
 ];
 
