@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ôn Tập Tin Học Lớp 3 — Kết Nối Tri Thức • Bé Mộc Tiên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ecfeff;
+    --card: #ffffff;
+    --primary: #06b6d4;
+    --primary-dark: #0e7490;
+    --accent: #8b5cf6;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #134e4a;
+    --muted: #527977;
+    --border: #a5f3fc;
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(160deg, #cffafe 0%, #f0fdfa 48%, #ede9fe 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 840px;
+    padding: 18px 16px 42px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 6px 14px rgba(6, 182, 212, 0.3);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.2;
+    color: #164e63;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 8px 11px;
+    font-size: 13.8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: transform 0.12s, border-color 0.15s;
+    font-family: inherit;
+  }
+
+  .icon-btn:active { transform: scale(0.96); }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(14, 116, 144, 0.09);
+    border: 2px solid #cffafe;
+  }
+
+  .hidden { display: none !important; }
+
+  /* HERO */
+  .hero-banner {
+    background: linear-gradient(135deg, #0891b2 0%, #6366f1 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-banner h2 { margin: 0 0 6px; font-size: 21px; }
+  .hero-banner p { margin: 0; font-size: 14.5px; opacity: 0.95; }
+
+  .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0e7490;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(8, 145, 178, 0.15);
+  }
+
+  .mode-btn.primary-mode {
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border-color: #67e8f9;
+  }
+
+  .mode-btn.wrong-mode {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-color: #fdba74;
+  }
+
+  .mode-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #cffafe;
+    color: #0e7490;
+  }
+
+  .primary-mode .mode-badge { background: #0891b2; color: #fff; }
+  .wrong-mode .mode-badge { background: #ea580c; color: #fff; }
+
+  .mode-title { font-size: 17px; font-weight: 800; color: #164e63; }
+  .mode-desc { font-size: 13.5px; color: var(--muted); line-height: 1.38; }
+
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    border: 2px solid var(--border);
+    background: #f0fdfa;
+    border-radius: 15px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .lesson-btn:hover { border-color: var(--primary-dark); background: #cffafe; }
+  .lesson-emoji {
+    font-size: 26px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(8, 145, 178, 0.14);
+  }
+  .lesson-info strong { display: block; font-size: 15px; color: #164e63; }
+  .lesson-info span { font-size: 12.5px; color: var(--muted); }
+
+  /* STUDY CARDS */
+  .study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+  }
+
+  .study-card {
+    border-radius: 18px;
+    border: 2.5px solid #a5f3fc;
+    background: linear-gradient(155deg, #ffffff 0%, #f0fdfa 100%);
+    padding: 16px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(8, 145, 178, 0.08);
+  }
+
+  .study-card.c-purple { border-color: #ddd6fe; background: linear-gradient(155deg, #ffffff 0%, #f5f3ff 100%); }
+  .study-card.c-amber  { border-color: #fde68a; background: linear-gradient(155deg, #ffffff 0%, #fffbeb 100%); }
+  .study-card.c-green  { border-color: #bbf7d0; background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%); }
+  .study-card.c-pink   { border-color: #fbcfe8; background: linear-gradient(155deg, #ffffff 0%, #fdf2f8 100%); }
+
+  .sc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sc-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: #cffafe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .study-card.c-purple .sc-ico { background: #ede9fe; }
+  .study-card.c-amber .sc-ico  { background: #fef3c7; }
+  .study-card.c-green .sc-ico  { background: #dcfce7; }
+  .study-card.c-pink .sc-ico   { background: #fce7f3; }
+
+  .sc-title { margin: 0; font-size: 16px; font-weight: 800; color: #164e63; }
+  .sc-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .study-card ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.58;
+    color: #1e293b;
+  }
+  .study-card li { margin-bottom: 5px; }
+
+  .kbd-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .kbd-pill {
+    background: #0e7490;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-pill {
+    background: #cffafe;
+    color: #0e7490;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .quiz-score-pill {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 99px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #cffafe;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #06b6d4, #6366f1);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .lesson-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 5px 12px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #164e63;
+    margin: 0 0 20px;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    width: 100%;
+    min-height: 60px;
+    border: 2.5px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.14s;
+    line-height: 1.38;
+    font-family: inherit;
+  }
+
+  .option-btn:hover:not(:disabled) { border-color: var(--primary-dark); background: #ecfeff; }
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #cffafe;
+    color: #0e7490;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+  .option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+  .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+  .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 15.8px;
+    line-height: 1.5;
+  }
+  .feedback-box.ok { background: #ecfdf5; border: 2px solid #86efac; color: #14532d; }
+  .feedback-box.no { background: #fef2f2; border: 2px solid #fca5a5; color: #7f1d1d; }
+  .feedback-title { font-weight: 800; font-size: 17px; margin-bottom: 4px; }
+
+  .quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-size: 16.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary-dark); color: #fff; box-shadow: 0 6px 16px rgba(14, 116, 144, 0.25); }
+  .btn-secondary { background: #cffafe; color: #0e7490; }
+  .btn-success { background: var(--success); color: #fff; }
+
+  /* RESULT */
+  .result-hero { text-align: center; padding: 14px 10px 22px; }
+  .result-emoji { font-size: 64px; margin-bottom: 8px; }
+  .result-score { font-size: 46px; font-weight: 900; color: var(--primary-dark); margin: 4px 0; }
+  .result-stars { font-size: 32px; letter-spacing: 4px; margin: 6px 0 10px; }
+  .result-msg { font-size: 18px; font-weight: 800; color: #164e63; margin: 0 0 6px; }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 0; }
+  .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 18px 0 22px; }
+
+  .review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .review-item {
+    border: 2px solid #fecaca;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .review-item .rv-q { font-weight: 800; color: #164e63; margin-bottom: 6px; }
+  .review-item .rv-wrong { color: var(--danger); margin-bottom: 4px; }
+  .review-item .rv-right { color: var(--success); font-weight: 800; margin-bottom: 4px; }
+  .review-item .rv-exp { color: #475569; font-size: 14px; }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 14px; }
+    .question-text { font-size: 18.5px; }
+    .option-btn { font-size: 15.8px; padding: 12px 13px; min-height: 54px; }
+    .hero-banner h2 { font-size: 18.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">💻</div>
+      <div>
+        <h1>Tin Học Lớp 3 — HK I</h1>
+        <p>Bé Mộc Tiên • Kết nối tri thức với cuộc sống</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="toan.html" title="Chuyển sang môn Toán">☁️ Toán</a>
+      <a class="icon-btn" href="tiengviet.html" title="Chuyển sang môn Tiếng Việt">🌸 Tiếng Việt</a>
+      <a class="icon-btn" href="index.html" title="Chuyển sang môn Công nghệ">💡 Công nghệ</a>
+      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊 Âm</button>
+      <button class="icon-btn" onclick="goHome()">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <main id="screenHome" class="card">
+    <div class="hero-banner">
+      <div>
+        <h2>Chào Mộc Tiên! Khám phá Tin Học 3 siêu vui nhé 💻✨</h2>
+        <p>6 thẻ kiến thức dễ nhớ + 60 câu trắc nghiệm xáo trộn bám sát SGK Kết nối tri thức!</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill" id="statTests">📝 Đã làm: 0 đề</div>
+        <div class="stat-pill" id="statBest">🏆 Cao nhất: --</div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Chọn chế độ luyện tập</div>
+    <div class="mode-grid">
+      <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
+        <span class="mode-badge">PHỔ BIẾN NHẤT</span>
+        <span class="mode-title">🎯 Đề Thi Thử (15 câu)</span>
+        <span class="mode-desc">Xáo trộn ngẫu nhiên từ đủ 6 chủ đề HK I, chấm điểm thang 10.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('exam25')">
+        <span class="mode-badge">TỔNG ÔN</span>
+        <span class="mode-title">⚡ Đề Nâng Cao (25 câu)</span>
+        <span class="mode-desc">Luyện nhiều câu bàn phím, chuột, thư mục và an toàn mạng.</span>
+      </button>
+
+      <button class="mode-btn" onclick="startQuiz('all')">
+        <span class="mode-badge" id="badgeTotalCount">60 CÂU</span>
+        <span class="mode-title">📚 Chinh Phục Toàn Bộ</span>
+        <span class="mode-desc">Làm hết toàn bộ ngân hàng 60 câu hỏi (xáo trộn thứ tự).</span>
+      </button>
+
+      <button class="mode-btn wrong-mode" id="btnWrongMode" onclick="startQuiz('wrong')">
+        <span class="mode-badge" id="badgeWrongCount">0 câu</span>
+        <span class="mode-title">🔁 Ôn Lại Câu Hay Nhầm</span>
+        <span class="mode-desc">Tự động gom các câu con từng làm sai để luyện lại đến thuộc.</span>
+      </button>
+    </div>
+
+    <div class="section-title">📖 Hoặc ôn riêng từng chủ đề</div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="section-title">🃏 Xem lại 6 thẻ kiến thức Tin Học 3</div>
+    <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">💻 Mở 6 thẻ tóm tắt Tin Học 3 ôn nhanh trước khi làm bài</button>
+  </main>
+
+  <!-- SUMMARY CARDS SCREEN -->
+  <section id="screenSummary" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill">💻 6 Thẻ Kiến Thức Cốt Lõi — Tin Học 3 HK I</span>
+      <button class="btn btn-primary" style="padding:10px 16px; font-size:15px;" onclick="startQuiz('exam15')">🎯 Làm đề thi ngay</button>
+    </div>
+
+    <div class="study-grid">
+      <div class="study-card">
+        <div class="sc-head">
+          <div class="sc-ico">🧠</div>
+          <div>
+            <h3 class="sc-title">1. Thông tin & Xử lí thông tin</h3>
+            <div class="sc-sub">Bài 1 & Bài 2</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>3 dạng thông tin thường gặp:</b> Chữ/số (văn bản), Hình ảnh, Âm thanh.</li>
+          <li><b>Thông tin → Quyết định:</b> VD: Nghe dự báo trời mưa (<i>thông tin</i>) → mang áo mưa (<i>quyết định</i>).</li>
+          <li><b>Xử lí thông tin:</b> <b>Bộ não</b> con người thu nhận thông tin qua giác quan rồi suy nghĩ để hành động; máy móc cũng có bộ phận xử lí thông tin (VD: đèn giao thông, máy giặt, tivi...).</li>
+        </ul>
+      </div>
+
+      <div class="study-card c-purple">
+        <div class="sc-head">
+          <div class="sc-ico">🖥️</div>
+          <div>
+            <h3 class="sc-title">2. Bộ phận máy tính & Tư thế ngồi</h3>
+            <div class="sc-sub">Bài 3 & Bài 4</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>4 bộ phận chính máy tính để bàn:</b> <b>Màn hình</b> (hiển thị), <b>Thân máy</b> (xử lí thông tin — chứa bộ xử lí), <b>Bàn phím</b> (gõ chữ/số), <b>Chuột</b> (điều khiển nhanh).</li>
+          <li><b>Tư thế ngồi đúng:</b> Lưng thẳng, vai thả lỏng; mắt ngang tầm màn hình, cách màn hình <b>50 – 80 cm</b>; tay đặt ngang bàn phím.</li>
+          <li><b>An toàn điện:</b> Không tự ý cắm/rút dây điện, không dùng tay ướt chạm vào máy tính.</li>
+        </ul>
+      </div>
+
+      <div class="study-card c-amber">
+        <div class="sc-head">
+          <div class="sc-ico">⌨️</div>
+          <div>
+            <h3 class="sc-title">3. Chuột & Bàn phím máy tính</h3>
+            <div class="sc-sub">Bài 4 & Bài 5</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>5 thao tác chuột:</b> Di chuyển • <b>Nháy chuột</b> (1 lần nút trái = chọn) • <b>Nháy đúp</b> (2 lần nhanh nút trái = mở) • <b>Nháy nút phải</b> (mở bảng chọn) • <b>Kéo thả chuột</b> (di chuyển biểu tượng).</li>
+          <li><b>Khu vực chính bàn phím có 5 hàng phím:</b> Hàng số → Hàng trên → <b>Hàng cơ sở</b> → Hàng dưới → Hàng chứa phím cách (Spacebar).</li>
+          <li><b>2 phím có gai (có gù):</b> <b>F</b> và <b>J</b> nằm ở <b>hàng phím cơ sở</b> (đặt 2 ngón trỏ lên F và J).</li>
+        </ul>
+        <div class="kbd-row">
+          <span class="kbd-pill">Ngón trỏ trái: F</span>
+          <span class="kbd-pill">Ngón trỏ phải: J</span>
+          <span class="kbd-pill">2 ngón cái: Space</span>
+        </div>
+      </div>
+
+      <div class="study-card c-green">
+        <div class="sc-head">
+          <div class="sc-ico">🌐</div>
+          <div>
+            <h3 class="sc-title">4. Khám phá Internet</h3>
+            <div class="sc-sub">Bài 6</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>Lợi ích của Internet:</b> Học tập, đọc tin tức, xem phim hoạt hình, nghe nhạc, tìm hiểu thế giới tự nhiên, liên lạc với người thân.</li>
+          <li><b>Nhận biết thông tin không phù hợp:</b> Hình ảnh đáng sợ, bạo lực, nội dung người lớn hoặc tin chưa kiểm chứng.</li>
+          <li><b>Cách xử lí khi gặp trang xấu:</b> Đóng ngay trang web đó lại và <b>báo ngay cho bố mẹ hoặc thầy cô</b>.</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <div class="sc-head">
+          <div class="sc-ico">📁</div>
+          <div>
+            <h3 class="sc-title">5. Sơ đồ hình cây, Tệp & Thư mục</h3>
+            <div class="sc-sub">Bài 7, Bài 8 & Bài 9</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>Sắp xếp hợp lí:</b> Giúp quản lí gọn gàng và <b>tìm kiếm nhanh chóng hơn</b>.</li>
+          <li><b>Sơ đồ hình cây:</b> Phân loại từ lớn đến nhỏ: <b>Thư mục gốc → Thư mục con → Tệp</b>.</li>
+          <li><b>Thư mục (Folder màu vàng):</b> Dùng để chứa các tệp và thư mục con khác. <b>Tệp (File):</b> Là tài liệu, bài vẽ, ảnh, video...</li>
+          <li><b>Thao tác hay dùng:</b> Mở (nháy đúp chuột), Tạo mới (New Folder), Đổi tên (Rename), Xóa (Delete).</li>
+        </ul>
+      </div>
+
+      <div class="study-card c-pink">
+        <div class="sc-head">
+          <div class="sc-ico">🛡️</div>
+          <div>
+            <h3 class="sc-title">6. Bảo vệ thông tin cá nhân</h3>
+            <div class="sc-sub">Bài 10</div>
+          </div>
+        </div>
+        <ul>
+          <li><b>Thông tin cá nhân cần giữ bí mật:</b> Họ tên đầy đủ, ngày sinh, địa chỉ nhà, số điện thoại, tên trường lớp, ảnh riêng tư, <b>mật khẩu</b>.</li>
+          <li><b>Quy tắc an toàn:</b> KHÔNG chia sẻ thông tin cá nhân cho người lạ; KHÔNG bấm vào đường link lạ; luôn <b>hỏi ý kiến bố mẹ/thầy cô</b> trước khi cung cấp thông tin trên mạng.</li>
+          <li><b>Tôn trọng người khác:</b> Không tự ý xem, sửa hoặc xóa tệp/thư mục của bạn khác.</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill" id="quizCounter">Câu 1 / 15</span>
+      <span class="quiz-score-pill" id="quizStreak">⭐ Đúng: 0</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="lesson-tag" id="questionLesson">Chủ đề 1</div>
+    <h2 class="question-text" id="questionText">...</h2>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="feedbackBox" class="feedback-box hidden">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div id="feedbackExp"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-secondary" onclick="confirmQuit()">Thoát</button>
+      <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screenResult" class="card hidden">
+    <div class="result-hero">
+      <div class="result-emoji" id="resEmoji">🏆</div>
+      <div class="result-score" id="resScore">10 / 10 điểm</div>
+      <div class="result-stars" id="resStars">⭐⭐⭐⭐⭐</div>
+      <p class="result-msg" id="resMsg">Xuất sắc quá Mộc Tiên ơi!</p>
+      <p class="result-sub" id="resSub">Con trả lời đúng 15 / 15 câu.</p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartSameMode()">🔄 Làm đề mới (xáo trộn lại)</button>
+      <button class="btn btn-success hidden" id="btnRetryWrong" onclick="startQuiz('wrong')">🔁 Ôn ngay câu làm sai</button>
+      <button class="btn btn-secondary" onclick="goHome()">🏠 Về trang chủ</button>
+    </div>
+
+    <div id="reviewWrap" class="hidden">
+      <div class="section-title">📌 Xem lại các câu con làm chưa đúng để nhớ kỹ hơn:</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const LESSONS = [
+  { id: 1, title: "1. Thông tin & Xử lí thông tin", emoji: "🧠" },
+  { id: 2, title: "2. Máy tính & Tư thế ngồi đúng", emoji: "🖥️" },
+  { id: 3, title: "3. Sử dụng Chuột & Bàn phím", emoji: "⌨️" },
+  { id: 4, title: "4. Khám phá Internet", emoji: "🌐" },
+  { id: 5, title: "5. Sơ đồ cây, Tệp & Thư mục", emoji: "📁" },
+  { id: 6, title: "6. An toàn & Bảo vệ thông tin", emoji: "🛡️" }
+];
+
+// Ngân hàng 60 câu hỏi bám sát 100% SGK Tin học 3 — Kết nối tri thức (HK I)
+const QUESTION_BANK = [
+  // ===== CHỦ ĐỀ 1: THÔNG TIN & XỬ LÍ THÔNG TIN (10 câu) =====
+  {
+    id: "th1_1", lesson: 1,
+    q: "Có mấy dạng thông tin thường gặp trong cuộc sống?",
+    options: [
+      "3 dạng: Văn bản (chữ, số), Hình ảnh và Âm thanh",
+      "2 dạng: Chỉ có Hình ảnh và Âm thanh",
+      "1 dạng duy nhất là Chữ viết",
+      "4 dạng: Nước, Gió, Lửa và Đất"
+    ],
+    answer: 0,
+    exp: "3 dạng thông tin thường gặp nhất là: Văn bản (chữ, số), Hình ảnh và Âm thanh."
+  },
+  {
+    id: "th1_2", lesson: 1,
+    q: "Tiếng trống trường vang lên báo giờ vào lớp là thông tin dạng gì?",
+    options: ["Dạng âm thanh", "Dạng hình ảnh", "Dạng văn bản", "Dạng chữ số"],
+    answer: 0,
+    exp: "Tiếng trống trường được nghe bằng tai nên là thông tin dạng âm thanh."
+  },
+  {
+    id: "th1_3", lesson: 1,
+    q: "Biển báo đèn giao thông màu đỏ bật sáng là thông tin dạng gì?",
+    options: ["Dạng hình ảnh", "Dạng âm thanh", "Dạng văn bản", "Dạng mùi vị"],
+    answer: 0,
+    exp: "Đèn giao thông màu đỏ nhìn bằng mắt là thông tin dạng hình ảnh."
+  },
+  {
+    id: "th1_4", lesson: 1,
+    q: "Nghe bản tin dự báo thời tiết báo hôm nay trời mưa, Mộc Tiên mang theo áo mưa đi học. Trong tình huống này, ĐÂU LÀ THÔNG TIN?",
+    options: [
+      "Hôm nay trời sẽ mưa",
+      "Mộc Tiên mang theo áo mưa",
+      "Mộc Tiên đi học",
+      "Chiếc áo mưa màu hồng"
+    ],
+    answer: 0,
+    exp: "'Hôm nay trời sẽ mưa' là thông tin thu nhận được; còn 'mang theo áo mưa' là quyết định."
+  },
+  {
+    id: "th1_5", lesson: 1,
+    q: "Trong tình huống: 'Thấy đèn giao thông chuyển sang màu đỏ, bác tài xế dừng xe lại', ĐÂU LÀ QUYẾT ĐỊNH?",
+    options: [
+      "Bác tài xế dừng xe lại",
+      "Đèn giao thông màu đỏ",
+      "Con đường đang rất đông",
+      "Chiếc xe có 4 bánh"
+    ],
+    answer: 0,
+    exp: "Đèn đỏ là thông tin → bác tài xế xử lí thông tin và đưa ra quyết định là 'dừng xe lại'."
+  },
+  {
+    id: "th1_6", lesson: 1,
+    q: "Bộ phận nào của con người làm nhiệm vụ xử lí thông tin để đưa ra quyết định?",
+    options: ["Bộ não", "Đôi bàn tay", "Đôi chân", "Cái miệng"],
+    answer: 0,
+    exp: "Các giác quan (mắt, tai...) thu nhận thông tin, còn BỘ NÃO là nơi xử lí thông tin và ra quyết định."
+  },
+  {
+    id: "th1_7", lesson: 1,
+    q: "Trang truyện tranh có chữ và hình vẽ minh họa chứa những dạng thông tin nào?",
+    options: [
+      "Dạng văn bản và dạng hình ảnh",
+      "Chỉ có dạng âm thanh",
+      "Chỉ có dạng văn bản",
+      "Dạng âm thanh và mùi hương"
+    ],
+    answer: 0,
+    exp: "Truyện tranh vừa có chữ (văn bản) vừa có tranh vẽ (hình ảnh)."
+  },
+  {
+    id: "th1_8", lesson: 1,
+    q: "Khi xem phim hoạt hình trên tivi, em thu nhận được những dạng thông tin nào?",
+    options: [
+      "Cả hình ảnh và âm thanh (có thể có cả chữ phụ đề)",
+      "Chỉ có mỗi chữ viết",
+      "Chỉ có mỗi âm thanh",
+      "Không có dạng thông tin nào"
+    ],
+    answer: 0,
+    exp: "Phim hoạt hình kết hợp cả hình ảnh chuyển động và âm thanh sống động."
+  },
+  {
+    id: "th1_9", lesson: 1,
+    q: "Thiết bị nào sau đây là máy móc có khả năng tiếp nhận và xử lí thông tin?",
+    options: [
+      "Điều khiển tivi, máy giặt tự động, máy tính",
+      "Cái chổi quét nhà và cái xô nhựa",
+      "Cục tẩy và cây thước kẻ gỗ",
+      "Quyển vở ô li và hộp bút vải"
+    ],
+    answer: 0,
+    exp: "Máy tính, tivi, máy giặt tự động đều có bộ phận tiếp nhận lệnh và xử lí thông tin."
+  },
+  {
+    id: "th1_10", lesson: 1,
+    q: "Khi bấm nút tăng âm lượng (+) trên điều khiển tivi, kết quả xử lí thông tin của tivi là gì?",
+    options: [
+      "Tiếng tivi phát ra to hơn",
+      "Tivi tự động tắt nguồn",
+      "Màn hình tivi chuyển sang màu đen",
+      "Tivi tự đổi sang kênh khác"
+    ],
+    answer: 0,
+    exp: "Tivi nhận tín hiệu từ nút (+) → xử lí → tăng âm lượng to hơn."
+  },
+
+  // ===== CHỦ ĐỀ 2: MÁY TÍNH & TƯ THẾ NGỒI ĐÚNG (10 câu) =====
+  {
+    id: "th2_1", lesson: 2,
+    q: "Một máy tính để bàn thông thường gồm 4 bộ phận cơ bản nào?",
+    options: [
+      "Màn hình, thân máy, bàn phím và chuột",
+      "Màn hình, máy in, loa và tai nghe",
+      "Thân máy, tivi, quạt điện và bàn phím",
+      "Chuột, micro, máy chiếu và đèn bàn"
+    ],
+    answer: 0,
+    exp: "4 bộ phận cơ bản của máy tính để bàn: Màn hình, Thân máy, Bàn phím và Chuột."
+  },
+  {
+    id: "th2_2", lesson: 2,
+    q: "Bộ phận nào của máy tính được ví như 'bộ não', làm nhiệm vụ xử lí thông tin?",
+    options: ["Thân máy (chứa bộ xử lí)", "Màn hình", "Chuột máy tính", "Bàn phím"],
+    answer: 0,
+    exp: "Thân máy chứa bộ xử lí — nơi xử lí toàn bộ thông tin của máy tính."
+  },
+  {
+    id: "th2_3", lesson: 2,
+    q: "Bộ phận nào giúp hiển thị hình ảnh, chữ viết, kết quả làm việc của máy tính?",
+    options: ["Màn hình", "Bàn phím", "Chuột máy tính", "Thân máy"],
+    answer: 0,
+    exp: "Màn hình là nơi hiển thị kết quả làm việc của máy tính để mắt ta nhìn thấy."
+  },
+  {
+    id: "th2_4", lesson: 2,
+    q: "Bộ phận nào giúp em gõ chữ cái, chữ số và kí hiệu vào máy tính?",
+    options: ["Bàn phím", "Màn hình", "Loa", "Thân máy"],
+    answer: 0,
+    exp: "Bàn phím dùng để nhập chữ, số và các lệnh vào máy tính."
+  },
+  {
+    id: "th2_5", lesson: 2,
+    q: "Trên máy tính bảng và điện thoại thông minh, em dùng gì thay cho chuột và bàn phím rời?",
+    options: [
+      "Màn hình cảm ứng (chạm ngón tay trực tiếp)",
+      "Bắt buộc phải cắm thêm chuột có dây",
+      "Chỉ điều khiển bằng giọng nói",
+      "Không thể gõ chữ được"
+    ],
+    answer: 0,
+    exp: "Máy tính bảng và điện thoại thông minh sử dụng màn hình cảm ứng (có bàn phím ảo)."
+  },
+  {
+    id: "th2_6", lesson: 2,
+    q: "Khi ngồi làm việc với máy tính, khoảng cách hợp lí từ mắt đến màn hình là bao nhiêu?",
+    options: ["Từ 50 cm đến 80 cm", "Dưới 10 cm (càng sát càng tốt)", "Cách xa 3 mét", "Từ 15 cm đến 20 cm"],
+    answer: 0,
+    exp: "Khoảng cách chuẩn bảo vệ mắt là từ 50 cm đến 80 cm, lưng thẳng và mắt ngang tầm màn hình."
+  },
+  {
+    id: "th2_7", lesson: 2,
+    q: "Tư thế ngồi nào sau đây là ĐÚNG khi sử dụng máy tính?",
+    options: [
+      "Lưng thẳng, vai thả lỏng, tay đặt ngang tầm bàn phím, chân chạm đất thoải mái",
+      "Nằm bò lên bàn, cúi sát mặt vào màn hình",
+      "Ngồi vẹo lưng, gác chân lên ghế",
+      "Vừa ngồi ăn uống vừa gõ bàn phím"
+    ],
+    answer: 0,
+    exp: "Ngồi thẳng lưng, vai thả lỏng giúp tránh cong vẹo cột sống và cận thị."
+  },
+  {
+    id: "th2_8", lesson: 2,
+    q: "Để tắt máy tính để bàn ĐÚNG CÁCH (không làm hỏng máy), em làm thế nào?",
+    options: [
+      "Nháy nút Start → chọn Power → chọn Shut down",
+      "Rút thẳng phích cắm điện ra khỏi ổ cắm",
+      "Tắt công tắc màn hình là xong",
+      "Ấn giữ nút nguồn trên ổ cắm điện"
+    ],
+    answer: 0,
+    exp: "Tắt máy đúng quy trình: Start → Power → Shut down để bảo vệ dữ liệu và linh kiện máy."
+  },
+  {
+    id: "th2_9", lesson: 2,
+    q: "Để đảm bảo an toàn về điện khi sử dụng máy tính, việc nào KHÔNG NÊN làm?",
+    options: [
+      "Dùng tay ướt chạm vào máy tính hoặc tự ý cắm rút dây điện",
+      "Nhờ bố mẹ hoặc thầy cô kiểm tra dây điện khi máy không lên nguồn",
+      "Đặt máy tính ở nơi khô ráo, thoáng mát",
+      "Tắt máy gọn gàng sau khi học xong"
+    ],
+    answer: 0,
+    exp: "Nước dẫn điện rất nguy hiểm! Tuyệt đối không dùng tay ướt chạm vào máy tính hay ổ điện."
+  },
+  {
+    id: "th2_10", lesson: 2,
+    q: "Nếu ngồi xem màn hình máy tính liên tục quá lâu không nghỉ, điều gì dễ xảy ra?",
+    options: [
+      "Mỏi mắt, dễ bị cận thị và đau mỏi cổ vai gáy",
+      "Mắt sẽ sáng tinh tường hơn",
+      "Học thuộc bài nhanh gấp 10 lần",
+      "Không ảnh hưởng gì đến sức khỏe"
+    ],
+    answer: 0,
+    exp: "Cần nghỉ giải lao, nhìn ra xa sau mỗi 20–30 phút để bảo vệ đôi mắt."
+  },
+
+  // ===== CHỦ ĐỀ 3: SỬ DỤNG CHUỘT & BÀN PHÍM (10 câu) =====
+  {
+    id: "th3_1", lesson: 3,
+    q: "Khi cầm chuột đúng cách bằng tay phải, ngón trỏ đặt lên nút nào của chuột?",
+    options: ["Nút trái chuột", "Nút phải chuột", "Cạnh bên chuột", "Dưới đáy chuột"],
+    answer: 0,
+    exp: "Cầm chuột tay phải: Ngón trỏ đặt lên nút trái, ngón giữa đặt lên nút phải."
+  },
+  {
+    id: "th3_2", lesson: 3,
+    q: "Thao tác 'Nháy đúp chuột' được thực hiện như thế nào?",
+    options: [
+      "Nháy nhanh nút trái chuột 2 lần liên tiếp",
+      "Nháy nút phải chuột 1 lần",
+      "Nhấn giữ nút trái rồi di chuyển chuột",
+      "Nhấn cùng lúc cả nút trái và nút phải"
+    ],
+    answer: 0,
+    exp: "Nháy đúp chuột = nháy nhanh 2 lần liên tiếp nút trái chuột (thường dùng để mở phần mềm/thư mục)."
+  },
+  {
+    id: "th3_3", lesson: 3,
+    q: "Để di chuyển một biểu tượng từ vị trí này sang vị trí khác trên màn hình, em dùng thao tác chuột nào?",
+    options: ["Kéo thả chuột", "Nháy nút phải chuột", "Nháy đúp chuột", "Xoay con lăn chuột"],
+    answer: 0,
+    exp: "Kéo thả chuột (nhấn giữ nút trái, di chuyển đến chỗ mới rồi thả tay) dùng để di chuyển đối tượng."
+  },
+  {
+    id: "th3_4", lesson: 3,
+    q: "Khu vực chính của bàn phím máy tính có mấy hàng phím?",
+    options: ["5 hàng phím", "3 hàng phím", "4 hàng phím", "6 hàng phím"],
+    answer: 0,
+    exp: "Khu vực chính bàn phím có 5 hàng: Hàng số, Hàng trên, Hàng cơ sở, Hàng dưới, Hàng chứa phím cách."
+  },
+  {
+    id: "th3_5", lesson: 3,
+    q: "Hai phím có gai (có gù nổi) trên bàn phím là hai phím nào?",
+    options: ["Phím F và phím J", "Phím A và phím S", "Phím G và phím H", "Phím D và phím K"],
+    answer: 0,
+    exp: "Phím F và phím J có gù nổi để giúp hai ngón trỏ tìm đúng vị trí xuất phát mà không cần nhìn bàn phím."
+  },
+  {
+    id: "th3_6", lesson: 3,
+    q: "Hai phím có gai F và J nằm ở hàng phím nào?",
+    options: ["Hàng phím cơ sở", "Hàng phím trên", "Hàng phím dưới", "Hàng phím số"],
+    answer: 0,
+    exp: "Hàng phím cơ sở (A S D F G H J K L) chứa hai phím có gai F và J."
+  },
+  {
+    id: "th3_7", lesson: 3,
+    q: "Khi đặt tay đúng tư thế gõ 10 ngón trên hàng phím cơ sở, 4 ngón tay trái (trừ ngón cái) đặt lên các phím nào?",
+    options: ["A, S, D, F", "Q, W, E, R", "Z, X, C, V", "J, K, L, ;"],
+    answer: 0,
+    exp: "Tay trái đặt lên A – S – D – F (ngón trỏ ở phím F); tay phải đặt lên J – K – L – ; (ngón trỏ ở phím J)."
+  },
+  {
+    id: "th3_8", lesson: 3,
+    q: "Ngón tay nào dùng để gõ phím cách (Spacebar — phím dài nhất dưới cùng)?",
+    options: ["Hai ngón cái", "Ngón út trái", "Ngón trỏ phải", "Ngón áp út"],
+    answer: 0,
+    exp: "Hai ngón cái luôn phụ trách gõ phím cách (Spacebar)."
+  },
+  {
+    id: "th3_9", lesson: 3,
+    q: "Hàng phím chứa các phím Q, W, E, R, T, Y, U, I, O, P là hàng phím nào?",
+    options: ["Hàng phím trên", "Hàng phím cơ sở", "Hàng phím dưới", "Hàng phím số"],
+    answer: 0,
+    exp: "Q W E R T Y U I O P nằm ngay phía trên hàng cơ sở → gọi là Hàng phím trên."
+  },
+  {
+    id: "th3_10", lesson: 3,
+    q: "Phím dài nhất nằm ở hàng phím dưới cùng trên bàn phím gọi là gì?",
+    options: ["Phím cách (Spacebar)", "Phím Enter", "Phím Shift", "Phím Backspace"],
+    answer: 0,
+    exp: "Phím cách (Spacebar) là phím dài nhất, dùng để tạo khoảng trắng giữa các từ."
+  },
+
+  // ===== CHỦ ĐỀ 4: KHÁM PHÁ INTERNET (10 câu) =====
+  {
+    id: "th4_1", lesson: 4,
+    q: "Em có thể sử dụng Internet vào việc nào sau đây để phục vụ học tập?",
+    options: [
+      "Xem bài giảng, học tiếng Anh, tìm hiểu khoa học và thế giới tự nhiên",
+      "Chơi game suốt đêm không cần ngủ",
+      "Tự ý mua đồ đắt tiền khi chưa xin phép bố mẹ",
+      "Trêu chọc các bạn trên mạng"
+    ],
+    answer: 0,
+    exp: "Internet là kho tri thức khổng lồ giúp em học tập, tra cứu và mở mang kiến thức."
+  },
+  {
+    id: "th4_2", lesson: 4,
+    q: "Để xem được các trang web trên Internet, em cần mở phần mềm nào trên máy tính?",
+    options: [
+      "Trình duyệt web (như Google Chrome, Microsoft Edge, Cốc Cốc...)",
+      "Phần mềm vẽ tranh Paint",
+      "Phần mềm máy tính bỏ túi Calculator",
+      "Thùng rác Recycle Bin"
+    ],
+    answer: 0,
+    exp: "Trình duyệt web (Chrome, Edge, Safari...) là phần mềm giúp truy cập và xem các trang web trên Internet."
+  },
+  {
+    id: "th4_3", lesson: 4,
+    q: "Khi đang xem video học tập trên mạng, bỗng hiện ra một hình ảnh đáng sợ hoặc nội dung không phù hợp với trẻ em, em nên làm gì?",
+    options: [
+      "Đóng ngay trang đó lại và báo cho bố mẹ hoặc thầy cô biết",
+      "Cố bấm tiếp vào xem có gì bên trong",
+      "Chia sẻ hình ảnh đó cho tất cả các bạn cùng lớp",
+      "Giấu kín không nói với ai"
+    ],
+    answer: 0,
+    exp: "Khi gặp nội dung xấu hoặc đáng sợ trên mạng, cần thoát/đóng ngay và báo cho người lớn."
+  },
+  {
+    id: "th4_4", lesson: 4,
+    q: "Nhận định nào sau đây là ĐÚNG về thông tin trên Internet?",
+    options: [
+      "Có rất nhiều thông tin bổ ích nhưng cũng có thông tin sai lệch hoặc không phù hợp với trẻ em",
+      "Mọi thông tin trên Internet đều đúng 100%",
+      "Internet chỉ toàn thông tin xấu, không nên dùng",
+      "Trẻ em có thể xem mọi trang web trên Internet"
+    ],
+    answer: 0,
+    exp: "Thông tin trên Internet rất phong phú nhưng không phải cái nào cũng đúng hoặc phù hợp với lứa tuổi."
+  },
+  {
+    id: "th4_5", lesson: 4,
+    q: "Trên trang web, khi đưa con trỏ chuột vào một dòng chữ hoặc hình ảnh mà con trỏ biến thành hình BÀN TAY, điều đó có nghĩa là gì?",
+    options: [
+      "Đó là liên kết (siêu liên kết), nháy chuột vào sẽ mở ra trang hoặc nội dung mới",
+      "Máy tính đang bị hỏng chuột",
+      "Không được phép bấm vào chỗ đó",
+      "Trang web đã bị khóa"
+    ],
+    answer: 0,
+    exp: "Con trỏ hình bàn tay báo hiệu đó là liên kết (link) dẫn sang trang thông tin khác."
+  },
+  {
+    id: "th4_6", lesson: 4,
+    q: "Muốn quay lại trang web vừa xem trước đó trên trình duyệt, em nháy vào nút nào?",
+    options: [
+      "Nút mũi tên quay sang trái (Back ←)",
+      "Nút dấu nhân (×) góc trên bên phải",
+      "Nút dấu cộng (+)",
+      "Nút thu nhỏ (-)"
+    ],
+    answer: 0,
+    exp: "Nút mũi tên sang trái (← Back) giúp quay lại trang web vừa xem ngay trước đó."
+  },
+  {
+    id: "th4_7", lesson: 4,
+    q: "Nút dấu nhân (×) ở góc trên cùng bên phải cửa sổ trình duyệt web dùng để làm gì?",
+    options: [
+      "Đóng cửa sổ trình duyệt web",
+      "Phóng to màn hình",
+      "Tải lại trang web",
+      "In trang web ra giấy"
+    ],
+    answer: 0,
+    exp: "Nút dấu nhân (×) dùng để đóng cửa sổ phần mềm hoặc trình duyệt."
+  },
+  {
+    id: "th4_8", lesson: 4,
+    q: "Trên trang web có thể chứa những dạng thông tin nào?",
+    options: [
+      "Cả chữ viết (văn bản), hình ảnh, âm thanh và video",
+      "Chỉ có duy nhất chữ viết đen trắng",
+      "Chỉ có duy nhất âm thanh",
+      "Chỉ có các con số"
+    ],
+    answer: 0,
+    exp: "Trang web đa phương tiện có đủ văn bản, hình ảnh, âm thanh và video."
+  },
+  {
+    id: "th4_9", lesson: 4,
+    q: "Muốn tìm hiểu thông tin về các loài động vật trên Internet an toàn, Mộc Tiên nên làm gì?",
+    options: [
+      "Truy cập các trang web học tập uy tín cùng bố mẹ hoặc theo hướng dẫn của thầy cô",
+      "Bấm bừa vào các quảng cáo nhấp nháy trên màn hình",
+      "Tải về máy mọi tệp tin lạ gặp trên mạng",
+      "Xem các trang web không rõ nguồn gốc"
+    ],
+    answer: 0,
+    exp: "Nên dùng các trang web giáo dục an toàn và có sự hướng dẫn của bố mẹ, thầy cô."
+  },
+  {
+    id: "th4_10", lesson: 4,
+    q: "Để máy tính có thể truy cập được Internet, điều kiện cần thiết là gì?",
+    options: [
+      "Máy tính phải được kết nối mạng (Wi-Fi hoặc dây mạng)",
+      "Chỉ cần cắm thêm loa máy tính",
+      "Chỉ cần mua chuột mới",
+      "Phải tắt màn hình đi"
+    ],
+    answer: 0,
+    exp: "Máy tính cần kết nối mạng (Wi-Fi hoặc dây mạng) mới vào được Internet."
+  },
+
+  // ===== CHỦ ĐỀ 5: SƠ ĐỒ HÌNH CÂY, TỆP & THƯ MỤC (10 câu) =====
+  {
+    id: "th5_1", lesson: 5,
+    q: "Vì sao chúng ta nên sắp xếp sách vở, đồ dùng hoặc tệp tin trên máy tính một cách gọn gàng, hợp lí?",
+    options: [
+      "Giúp quản lí dễ dàng và tìm kiếm nhanh chóng hơn",
+      "Để đồ vật không bao giờ bị cũ",
+      "Để máy tính không cần dùng điện",
+      "Để màn hình máy tính to hơn"
+    ],
+    answer: 0,
+    exp: "Sắp xếp khoa học giúp tìm kiếm thứ mình cần nhanh hơn rất nhiều."
+  },
+  {
+    id: "th5_2", lesson: 5,
+    q: "Thông tin trong máy tính thường được tổ chức lưu trữ theo mô hình nào?",
+    options: ["Sơ đồ hình cây", "Sơ đồ hình tròn", "Sơ đồ hình tam giác", "Sơ đồ xếp chồng ngẫu nhiên"],
+    answer: 0,
+    exp: "Máy tính tổ chức các thư mục và tệp theo Sơ đồ hình cây (từ thư mục gốc → thư mục con → tệp)."
+  },
+  {
+    id: "th5_3", lesson: 5,
+    q: "Trong máy tính, biểu tượng hình chiếc cặp màu vàng (Folder) đại diện cho cái gì?",
+    options: ["Thư mục", "Tệp văn bản", "Bài hát", "Bức ảnh"],
+    answer: 0,
+    exp: "Biểu tượng cặp màu vàng là Thư mục (Folder), dùng để chứa các tệp và thư mục con."
+  },
+  {
+    id: "th5_4", lesson: 5,
+    q: "Bên trong một thư mục có thể chứa những gì?",
+    options: [
+      "Có thể chứa các tệp và các thư mục con khác",
+      "Chỉ chứa được đúng 1 tệp duy nhất",
+      "Không chứa được gì cả",
+      "Chỉ chứa được hình ảnh, không chứa được văn bản"
+    ],
+    answer: 0,
+    exp: "Một thư mục giống như một ngăn tủ lớn, có thể chứa nhiều tệp và nhiều thư mục con bên trong."
+  },
+  {
+    id: "th5_5", lesson: 5,
+    q: "Phát biểu nào sau đây là ĐÚNG khi phân biệt Tệp và Thư mục?",
+    options: [
+      "Thư mục có thể chứa tệp, nhưng tệp KHÔNG thể chứa thư mục",
+      "Tệp có thể chứa nhiều thư mục con bên trong",
+      "Tệp và thư mục hoàn toàn giống nhau",
+      "Thư mục không thể đặt tên bằng chữ cái"
+    ],
+    answer: 0,
+    exp: "Thư mục là nơi chứa tệp và thư mục con; còn tệp (bài vẽ, bài văn, ảnh...) không chứa thư mục."
+  },
+  {
+    id: "th5_6", lesson: 5,
+    q: "Để MỞ một thư mục trên màn hình máy tính, em thực hiện thao tác nào nhanh nhất?",
+    options: [
+      "Nháy đúp chuột (2 lần nhanh nút trái) vào biểu tượng thư mục",
+      "Kéo thả thư mục vào thùng rác",
+      "Tắt máy tính rồi bật lại",
+      "Gõ phím Spacebar"
+    ],
+    answer: 0,
+    exp: "Nháy đúp chuột trái vào biểu tượng thư mục để mở ngay thư mục đó."
+  },
+  {
+    id: "th5_7", lesson: 5,
+    q: "Để TẠO MỘT THƯ MỤC MỚI trong Windows, em chọn lệnh nào?",
+    options: ["New folder (Thư mục mới)", "Delete (Xóa)", "Rename (Đổi tên)", "Shut down (Tắt máy)"],
+    answer: 0,
+    exp: "Lệnh New folder (nháy phải chuột → New → Folder hoặc bấm nút New folder) dùng để tạo thư mục mới."
+  },
+  {
+    id: "th5_8", lesson: 5,
+    q: "Để ĐỔI TÊN một thư mục đã có, em nháy nút phải chuột vào thư mục đó rồi chọn lệnh nào?",
+    options: ["Rename", "Delete", "Copy", "New folder"],
+    answer: 0,
+    exp: "Rename nghĩa là Đổi tên; Delete là Xóa; Copy là Sao chép."
+  },
+  {
+    id: "th5_9", lesson: 5,
+    q: "Cho sơ đồ cây: Thư mục 'Học tập' chứa 2 thư mục con là 'Toán' và 'Tiếng Việt'. Tệp 'BaiTap1.docx' nằm trong thư mục 'Toán'. Hỏi thư mục mẹ của thư mục 'Toán' là gì?",
+    options: ["Học tập", "Tiếng Việt", "BaiTap1.docx", "Không có thư mục mẹ"],
+    answer: 0,
+    exp: "Vì 'Toán' nằm bên trong 'Học tập' nên 'Học tập' là thư mục mẹ, còn 'Toán' là thư mục con."
+  },
+  {
+    id: "th5_10", lesson: 5,
+    q: "Em nên đặt tên cho thư mục như thế nào để dễ nhớ và dễ tìm lại sau này?",
+    options: [
+      "Đặt tên ngắn gọn, rõ ràng, gợi nhớ đúng nội dung bên trong (VD: Toan_Lop3)",
+      "Đặt tên thật dài và không liên quan (VD: abcxyz123456)",
+      "Đặt tất cả các thư mục đều là New folder",
+      "Không cần đặt tên"
+    ],
+    answer: 0,
+    exp: "Đặt tên ngắn gọn, đúng nội dung giúp em nhìn một cái là tìm ra ngay tài liệu cần học."
+  },
+
+  // ===== CHỦ ĐỀ 6: AN TOÀN & BẢO VỆ THÔNG TIN (10 câu) =====
+  {
+    id: "th6_1", lesson: 6,
+    q: "Những thông tin nào sau đây thuộc loại THÔNG TIN CÁ NHÂN cần được giữ bí mật trên mạng?",
+    options: [
+      "Họ tên đầy đủ, địa chỉ nhà, số điện thoại gia đình và mật khẩu tài khoản",
+      "Tên một loài hoa em thích",
+      "Bài hát thiếu nhi mà cả lớp cùng hát",
+      "Tên nhân vật hoạt hình Cinnamoroll"
+    ],
+    answer: 0,
+    exp: "Địa chỉ nhà, SĐT, họ tên, ngày sinh, mật khẩu là thông tin cá nhân quan trọng cần bảo vệ."
+  },
+  {
+    id: "th6_2", lesson: 6,
+    q: "Nếu một người lạ trên mạng nhắn tin hỏi địa chỉ nhà và giờ bố mẹ đi làm vắng, em phải làm gì?",
+    options: [
+      "Tuyệt đối KHÔNG trả lời và báo ngay cho bố mẹ biết",
+      "Trả lời thật chi tiết để tỏ ra lịch sự",
+      "Gửi ảnh chụp cửa nhà cho họ xem",
+      "Cho họ số điện thoại của mình"
+    ],
+    answer: 0,
+    exp: "Không bao giờ tiết lộ địa chỉ nhà hay lịch sinh hoạt của gia đình cho người lạ trên mạng."
+  },
+  {
+    id: "th6_3", lesson: 6,
+    q: "Khi đặt mật khẩu cho tài khoản học tập, điều nào sau đây em NÊN làm?",
+    options: [
+      "Giữ bí mật mật khẩu, chỉ chia sẻ với bố mẹ (không cho người lạ hay bạn bè biết)",
+      "Viết mật khẩu lên bảng lớp cho ai cũng đọc được",
+      "Đặt mật khẩu là 123456 rồi nhắn lên nhóm chat công khai",
+      "Cho người lạ mượn tài khoản dùng chung"
+    ],
+    answer: 0,
+    exp: "Mật khẩu giống như chìa khóa nhà — luôn giữ bí mật và chỉ bố mẹ mới nên biết."
+  },
+  {
+    id: "th6_4", lesson: 6,
+    q: "Ở phòng Tin học của trường, trên máy tính có thư mục bài làm của bạn lớp khác. Em nên ứng xử thế nào?",
+    options: [
+      "Tôn trọng, không tự ý mở xem, sửa đổi hay xóa thư mục của bạn",
+      "Xóa hết thư mục của bạn để máy rộng chỗ hơn",
+      "Đổi tên thư mục của bạn cho vui",
+      "Vào sửa bài làm của bạn cho sai đi"
+    ],
+    answer: 0,
+    exp: "Không tự ý xem, sửa hay xóa tài liệu của người khác là văn hóa ứng xử lịch sự khi dùng máy tính."
+  },
+  {
+    id: "th6_5", lesson: 6,
+    q: "Khi nhận được tin nhắn lạ trên mạng nói: 'Chúc mừng bạn trúng thưởng điện thoại xịn, bấm ngay vào link này!', em nên làm gì?",
+    options: [
+      "KHÔNG bấm vào link lạ và báo cho bố mẹ biết vì đó thường là bẫy lừa đảo",
+      "Bấm ngay vào link và điền địa chỉ nhà để nhận quà",
+      "Nhập mật khẩu tài khoản của bố mẹ vào đó",
+      "Gửi link đó cho tất cả bạn bè cùng bấm"
+    ],
+    answer: 0,
+    exp: "Tin nhắn trúng thưởng bất ngờ kèm đường link lạ là chiêu lừa đảo rất phổ biến — tuyệt đối không bấm!"
+  },
+  {
+    id: "th6_6", lesson: 6,
+    q: "Trước khi đăng ảnh chụp của bản thân hoặc gia đình lên mạng Internet, em cần làm gì?",
+    options: [
+      "Luôn hỏi ý kiến và xin phép bố mẹ trước",
+      "Cứ tự ý đăng công khai cho mọi người xem",
+      "Đăng kèm luôn địa chỉ nhà và trường đang học",
+      "Không cần hỏi ai cả"
+    ],
+    answer: 0,
+    exp: "Ảnh gia đình, trẻ em nên có sự đồng ý của bố mẹ trước khi chia sẻ để tránh kẻ xấu lợi dụng."
+  },
+  {
+    id: "th6_7", lesson: 6,
+    q: "Khi dùng xong tài khoản học online trên máy tính công cộng hoặc máy tính ở trường, em nhớ phải làm gì?",
+    options: [
+      "Đăng xuất (Log out / Sign out) khỏi tài khoản của mình",
+      "Cứ để nguyên tài khoản đăng nhập cho người sau dùng luôn",
+      "Rút dây mạng ra",
+      "Xóa hết phần mềm trên máy"
+    ],
+    answer: 0,
+    exp: "Đăng xuất khỏi tài khoản trên máy dùng chung giúp bảo vệ tài khoản và điểm số của em."
+  },
+  {
+    id: "th6_8", lesson: 6,
+    q: "Lỡ tay xóa nhầm một thư mục của chính mình trên máy tính Windows, em có thể tìm lại ở đâu?",
+    options: [
+      "Trong Thùng rác (Recycle Bin) trên màn hình nền",
+      "Trên bàn phím máy tính",
+      "Trong ổ cắm điện",
+      "Không bao giờ tìm lại được ở đâu cả"
+    ],
+    answer: 0,
+    exp: "Khi xóa bình thường (Delete), tệp/thư mục sẽ vào Recycle Bin và có thể khôi phục (Restore) lại được."
+  },
+  {
+    id: "th6_9", lesson: 6,
+    q: "Hành động nào sau đây thể hiện thái độ văn minh, lịch sự trên môi trường mạng?",
+    options: [
+      "Dùng lời lẽ lễ phép, thân thiện, tôn trọng thầy cô và bạn bè",
+      "Nói xấu hoặc chê bai bạn trên mạng",
+      "Gửi tin nhắn làm phiền người khác liên tục",
+      "Lấy bài làm của bạn rồi nhận là của mình"
+    ],
+    answer: 0,
+    exp: "Giao tiếp trên mạng cũng cần lịch sự, tử tế và tôn trọng mọi người giống như ngoài đời thực."
+  },
+  {
+    id: "th6_10", lesson: 6,
+    q: "Việc sử dụng máy tính đúng giờ giấc, không chơi game quá lâu giúp ích gì cho em?",
+    options: [
+      "Bảo vệ mắt, giữ sức khỏe tốt và có thời gian học bài, vui chơi cùng gia đình",
+      "Làm máy tính chạy chậm lại",
+      "Không có lợi ích gì",
+      "Làm em quên cách gõ bàn phím"
+    ],
+    answer: 0,
+    exp: "Sử dụng máy tính điều độ giúp em vừa học giỏi Tin học vừa giữ sức khỏe và đôi mắt sáng!"
+  }
+];
+
+// ===== STATE =====
+const STORAGE_KEY = "tinhoc3_kntt_moctien_v1";
+let state = {
+  soundOn: true,
+  mode: "exam15",
+  lessonFilter: null,
+  questions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  answered: false,
+  wrongInSession: [],
+  history: { testsDone: 0, bestScore: null, wrongIds: [] }
+};
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.history = {
+        testsDone: parsed.testsDone || 0,
+        bestScore: parsed.bestScore ?? null,
+        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+      };
+    }
+  } catch (e) {}
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+  } catch (e) {}
+}
+
+// ===== AUDIO =====
+let audioCtx = null;
+function playTone(isCorrect) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isCorrect) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(210, now + 0.22);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("btnSound").textContent = state.soundOn ? "🔊 Âm" : "🔇 Tắt âm";
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestion(rawQ) {
+  const indexed = rawQ.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === rawQ.answer
+  }));
+  return {
+    id: rawQ.id,
+    lesson: rawQ.lesson,
+    q: rawQ.q,
+    options: shuffle(indexed),
+    exp: rawQ.exp
+  };
+}
+
+function showScreen(id) {
+  ["screenHome", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  renderHome();
+  showScreen("screenHome");
+}
+
+function openSummary() {
+  showScreen("screenSummary");
+}
+
+function confirmQuit() {
+  if (confirm("Con muốn quay lại trang chủ không?")) goHome();
+}
+
+function renderHome() {
+  document.getElementById("statTests").textContent = `📝 Đã làm: ${state.history.testsDone} đề`;
+  document.getElementById("statBest").textContent =
+    state.history.bestScore !== null ? `🏆 Cao nhất: ${state.history.bestScore}/10` : "🏆 Cao nhất: --";
+  document.getElementById("badgeTotalCount").textContent = `${QUESTION_BANK.length} CÂU`;
+
+  const wrongCount = state.history.wrongIds.length;
+  document.getElementById("badgeWrongCount").textContent = `${wrongCount} câu`;
+  document.getElementById("btnWrongMode").style.opacity = wrongCount > 0 ? "1" : "0.6";
+
+  const grid = document.getElementById("lessonGrid");
+  grid.innerHTML = "";
+  LESSONS.forEach(ls => {
+    const count = QUESTION_BANK.filter(q => q.lesson === ls.id).length;
+    const btn = document.createElement("button");
+    btn.className = "lesson-btn";
+    btn.onclick = () => startQuiz("lesson", ls.id);
+    btn.innerHTML = `
+      <div class="lesson-emoji">${ls.emoji}</div>
+      <div class="lesson-info">
+        <strong>${ls.title}</strong>
+        <span>${count} câu hỏi xáo trộn</span>
+      </div>
+    `;
+    grid.appendChild(btn);
+  });
+}
+
+function startQuiz(mode, lessonId = null) {
+  state.mode = mode;
+  state.lessonFilter = lessonId;
+
+  let pool = [];
+  if (mode === "exam15") {
+    const picked = [];
+    const usedIds = new Set();
+    LESSONS.forEach(ls => {
+      const inLesson = shuffle(QUESTION_BANK.filter(q => q.lesson === ls.id));
+      inLesson.slice(0, 2).forEach(q => {
+        picked.push(q);
+        usedIds.add(q.id);
+      });
+    });
+    const remaining = shuffle(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+    while (picked.length < 15 && remaining.length > 0) {
+      picked.push(remaining.pop());
+    }
+    pool = shuffle(picked);
+  } else if (mode === "exam25") {
+    pool = shuffle(QUESTION_BANK).slice(0, 25);
+  } else if (mode === "all") {
+    pool = shuffle(QUESTION_BANK);
+  } else if (mode === "lesson") {
+    pool = shuffle(QUESTION_BANK.filter(q => q.lesson === lessonId));
+  } else if (mode === "wrong") {
+    pool = shuffle(QUESTION_BANK.filter(q => state.history.wrongIds.includes(q.id)));
+    if (pool.length === 0) {
+      alert("Tuyệt vời! Hiện không có câu nào làm sai. Con hãy chọn Đề Thi Thử để luyện tiếp nhé!");
+      return;
+    }
+  }
+
+  state.questions = pool.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.answered = false;
+
+  showScreen("screenQuiz");
+  renderQuestion();
+}
+
+function restartSameMode() {
+  startQuiz(state.mode, state.lessonFilter);
+}
+
+const LETTERS = ["A", "B", "C", "D"];
+const GOOD_PRAISES = [
+  "Giỏi quá Mộc Tiên ơi! 💻🎉",
+  "Chuyên gia Tin học nhí đây rồi! ⭐",
+  "Đúng rồi, siêu xịn luôn! 👏",
+  "Tuyệt vời ông mặt trời! 🌟",
+  "Chuẩn 100% luôn nè! 💯"
+];
+
+function renderQuestion() {
+  const qObj = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  state.answered = false;
+
+  document.getElementById("quizCounter").textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width = `${(state.currentIndex / total) * 100}%`;
+
+  const lsInfo = LESSONS.find(l => l.id === qObj.lesson);
+  document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+  document.getElementById("questionText").textContent = qObj.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.onclick = () => selectOption(idx);
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    list.appendChild(btn);
+  });
+
+  document.getElementById("feedbackBox").className = "feedback-box hidden";
+  const btnNext = document.getElementById("btnNext");
+  btnNext.classList.add("hidden");
+  btnNext.textContent = state.currentIndex === total - 1 ? "Xem kết quả 🏆" : "Câu tiếp theo ➜";
+}
+
+function selectOption(chosenIdx) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const qObj = state.questions[state.currentIndex];
+  const buttons = document.querySelectorAll("#optionsList .option-btn");
+  const chosenOpt = qObj.options[chosenIdx];
+  const correctOpt = qObj.options.find(o => o.isCorrect);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (qObj.options[idx].isCorrect) btn.classList.add("correct");
+    else if (idx === chosenIdx) btn.classList.add("wrong");
+  });
+
+  const fbBox = document.getElementById("feedbackBox");
+  const fbTitle = document.getElementById("feedbackTitle");
+  const fbExp = document.getElementById("feedbackExp");
+
+  if (chosenOpt.isCorrect) {
+    state.correctCount++;
+    playTone(true);
+    fbBox.className = "feedback-box ok";
+    fbTitle.textContent = GOOD_PRAISES[Math.floor(Math.random() * GOOD_PRAISES.length)];
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    state.history.wrongIds = state.history.wrongIds.filter(id => id !== qObj.id);
+  } else {
+    playTone(false);
+    fbBox.className = "feedback-box no";
+    fbTitle.textContent = "Chưa đúng rồi, con xem giải thích ở dưới nhé! 💪";
+    fbExp.textContent = "💡 Ghi nhớ: " + qObj.exp;
+    state.wrongInSession.push({
+      q: qObj.q,
+      chosen: chosenOpt.text,
+      correct: correctOpt.text,
+      exp: qObj.exp
+    });
+    if (!state.history.wrongIds.includes(qObj.id)) {
+      state.history.wrongIds.push(qObj.id);
+    }
+  }
+
+  saveHistory();
+  document.getElementById("quizStreak").textContent = `⭐ Đúng: ${state.correctCount}`;
+  document.getElementById("progressBar").style.width =
+    `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+  document.getElementById("btnNext").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (state.currentIndex + 1 < state.questions.length) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  const total = state.questions.length;
+  const score10 = Math.round((state.correctCount / total) * 100) / 10;
+
+  state.history.testsDone++;
+  if (state.history.bestScore === null || score10 > state.history.bestScore) {
+    state.history.bestScore = score10;
+  }
+  saveHistory();
+
+  let emoji = "🏆", stars = "⭐⭐⭐⭐⭐", msg = "Xuất sắc 10/10! Mộc Tiên là cao thủ Tin học lớp 3!";
+  if (score10 < 10 && score10 >= 8.5) {
+    emoji = "🌟"; stars = "⭐⭐⭐⭐"; msg = "Giỏi lắm Mộc Tiên ơi! Gần đạt 10 điểm rồi!";
+  } else if (score10 >= 6.5 && score10 < 8.5) {
+    emoji = "👍"; stars = "⭐⭐⭐"; msg = "Khá tốt! Con xem lại vài câu nhầm là đạt 10 ngay!";
+  } else if (score10 < 6.5) {
+    emoji = "💪"; stars = "⭐⭐"; msg = "Cố lên nhé Mộc Tiên! Mở 6 thẻ Tin Học xem lại rồi thi tiếp nha!";
+  }
+
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+  document.getElementById("resStars").textContent = stars;
+  document.getElementById("resMsg").textContent = msg;
+  document.getElementById("resSub").textContent = `Con trả lời đúng ${state.correctCount} / ${total} câu.`;
+
+  document.getElementById("btnRetryWrong").classList.toggle("hidden", state.history.wrongIds.length === 0);
+
+  const reviewWrap = document.getElementById("reviewWrap");
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  if (state.wrongInSession.length > 0) {
+    reviewWrap.classList.remove("hidden");
+    state.wrongInSession.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div class="rv-q">${i + 1}. ${item.q}</div>
+        <div class="rv-wrong">❌ Con chọn: ${item.chosen}</div>
+        <div class="rv-right">✅ Đáp án đúng: ${item.correct}</div>
+        <div class="rv-exp">💡 ${item.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  } else {
+    reviewWrap.classList.add("hidden");
+  }
+
+  showScreen("screenResult");
+}
+
+loadHistory();
+renderHome();
+</script>
+</body>
+</html>
