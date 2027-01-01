@@ -418,6 +418,93 @@
     flex-shrink: 0;
   }
 
+  .q-img-wrap {
+    margin: 0 0 18px;
+    text-align: center;
+    background: #f8fdff;
+    border: 2px solid #e0f2fe;
+    border-radius: 16px;
+    padding: 12px;
+  }
+
+  .q-img {
+    max-width: 100%;
+    max-height: 230px;
+    border-radius: 10px;
+    cursor: zoom-in;
+    object-fit: contain;
+  }
+
+  .opt-img {
+    max-height: 82px;
+    max-width: 160px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 3px;
+    object-fit: contain;
+  }
+
+  .exam-set-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+
+  .exam-set-btn {
+    border: 2px solid var(--border);
+    background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+    border-radius: 16px;
+    padding: 15px 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .exam-set-btn:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(14, 165, 233, 0.15);
+  }
+
+  .es-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .es-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0c4a6e;
+  }
+
+  .es-score {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .es-score.todo {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .es-sub {
+    font-size: 12.8px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
   .option-btn.correct {
     border-color: var(--success);
     background: var(--success-bg);
@@ -721,7 +808,14 @@
       </div>
     </div>
 
-    <div class="section-title">🚀 Chọn chế độ luyện tập</div>
+    <div class="section-title">🏆 Bộ 8 Đề Thi Học Kì I Của Sữa (Mới — Có hình & Chấm đúng/sai)</div>
+    <button class="mode-btn primary-mode" style="width:100%; margin-bottom:6px; border-width:2.5px; border-color:#0284c7;" onclick="openExamSets()">
+      <span class="mode-badge">BỘ ĐỀ MỚI CỦA SỮA • 8 ĐỀ + LUYỆN THÊM</span>
+      <span class="mode-title">📝 Mở Bộ 8 Đề Thi Toán Lớp 3 (131 câu có hình + chấm điểm ngay)</span>
+      <span class="mode-desc">Đủ cả Phần I Trắc nghiệm & Phần II Tự luận đã chuyển sang chọn đáp án A/B/C/D để Sữa biết ngay đúng hay sai!</span>
+    </button>
+
+    <div class="section-title">🚀 Chọn chế độ luyện tập theo chuyên đề</div>
     <div class="mode-grid">
       <button class="mode-btn primary-mode" onclick="startQuiz('exam15')">
         <span class="mode-badge">PHỔ BIẾN NHẤT</span>
@@ -754,6 +848,19 @@
     <div class="section-title">🖼️ Xem lại thẻ công thức Cinnamoroll & Mẹo giải nhanh</div>
     <button class="btn btn-secondary" style="width:100%" onclick="openSummary()">☁️ Mở 6 thẻ Cinnamoroll + 2 thẻ Biểu thức & Toán 2 lời giải</button>
   </main>
+
+  <!-- EXAM SETS SCREEN (BỘ 8 ĐỀ CỦA SỮA) -->
+  <section id="screenExamSets" class="card hidden">
+    <div class="quiz-header">
+      <span class="quiz-pill">🏆 Bộ 8 Đề Thi Học Kì I Toán Lớp 3 — Bé Sữa</span>
+      <button class="btn btn-secondary" style="padding:9px 14px; font-size:14px;" onclick="goHome()">← Trang chủ</button>
+    </div>
+    <p style="margin:0 0 12px; font-size:14.5px; color:var(--muted); line-height:1.5;">
+      Sữa chọn từng đề bên dưới để làm nhé! Mỗi đề gồm đủ <b>Phần I Trắc nghiệm</b> và <b>Phần II Tự luận</b> (đều có 4 đáp án để con chọn và biết ngay đúng hay sai + lời giải chi tiết).
+    </p>
+    <div class="exam-set-grid" id="examSetGrid"></div>
+    <button class="btn btn-secondary" style="width:100%" onclick="goHome()">← Quay lại trang chủ</button>
+  </section>
 
   <!-- SUMMARY / POSTERS SCREEN -->
   <section id="screenSummary" class="card hidden">
@@ -821,6 +928,9 @@
 
     <div class="lesson-tag" id="questionLesson">Chuyên đề 1</div>
     <h2 class="question-text" id="questionText">...</h2>
+    <div id="questionImgWrap" class="q-img-wrap hidden">
+      <img id="questionImg" class="q-img" src="" alt="Hình minh họa câu hỏi" onclick="openLightbox(this.src)">
+    </div>
 
     <div class="options-list" id="optionsList"></div>
 
@@ -863,6 +973,7 @@
   <img id="lightboxImg" src="" alt="Phóng to thẻ ôn tập">
 </div>
 
+<script src="toan-bo-de-data.js"></script>
 <script>
 const LESSONS = [
   { id: 1, title: "1. Tính giá trị biểu thức (Nâng cấp)", emoji: "🧮" },
@@ -1647,12 +1758,13 @@ let state = {
   soundOn: true,
   mode: "exam15",
   lessonFilter: null,
+  examSetId: null,
   questions: [],
   currentIndex: 0,
   correctCount: 0,
   answered: false,
   wrongInSession: [],
-  history: { testsDone: 0, bestScore: null, wrongIds: [] }
+  history: { testsDone: 0, bestScore: null, wrongIds: [], examScores: {} }
 };
 
 function loadHistory() {
@@ -1663,7 +1775,8 @@ function loadHistory() {
       state.history = {
         testsDone: parsed.testsDone || 0,
         bestScore: parsed.bestScore ?? null,
-        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+        wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
+        examScores: parsed.examScores && typeof parsed.examScores === "object" ? parsed.examScores : {}
       };
     }
   } catch (e) {}
@@ -1733,13 +1846,19 @@ function shuffle(arr) {
 }
 
 function prepareQuestion(rawQ) {
-  const indexed = rawQ.options.map((text, idx) => ({
-    text,
-    isCorrect: idx === rawQ.answer
-  }));
+  const indexed = rawQ.options.map((opt, idx) => {
+    const isObj = typeof opt === "object" && opt !== null;
+    return {
+      text: isObj ? (opt.text || "") : opt,
+      img: isObj ? (opt.img || null) : null,
+      isCorrect: idx === rawQ.answer
+    };
+  });
   return {
     id: rawQ.id,
-    lesson: rawQ.lesson,
+    lesson: rawQ.lesson || null,
+    part: rawQ.part || null,
+    img: rawQ.img || null,
     q: rawQ.q,
     options: shuffle(indexed),
     exp: rawQ.exp
@@ -1748,7 +1867,7 @@ function prepareQuestion(rawQ) {
 
 // ===== NAVIGATION =====
 function showScreen(id) {
-  ["screenHome", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
+  ["screenHome", "screenExamSets", "screenSummary", "screenQuiz", "screenResult"].forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1757,6 +1876,41 @@ function showScreen(id) {
 function goHome() {
   renderHome();
   showScreen("screenHome");
+}
+
+function openExamSets() {
+  const grid = document.getElementById("examSetGrid");
+  grid.innerHTML = "";
+  (typeof EXAM_SETS !== "undefined" ? EXAM_SETS : []).forEach(es => {
+    const best = state.history.examScores ? state.history.examScores[es.id] : undefined;
+    const btn = document.createElement("button");
+    btn.className = "exam-set-btn";
+    btn.onclick = () => startExamSet(es.id);
+    btn.innerHTML = `
+      <div class="es-top">
+        <span class="es-title">${es.emoji} ${es.title}</span>
+        <span class="es-score ${best === undefined ? "todo" : ""}">${best !== undefined ? "🏆 " + best + "/10" : es.questions.length + " câu"}</span>
+      </div>
+      <div class="es-sub">${es.subtitle}</div>
+    `;
+    grid.appendChild(btn);
+  });
+  showScreen("screenExamSets");
+}
+
+function startExamSet(examSetId) {
+  const es = EXAM_SETS.find(e => e.id === examSetId);
+  if (!es) return;
+  state.mode = "examset";
+  state.examSetId = examSetId;
+  state.lessonFilter = null;
+  state.questions = es.questions.map(prepareQuestion);
+  state.currentIndex = 0;
+  state.correctCount = 0;
+  state.wrongInSession = [];
+  state.answered = false;
+  showScreen("screenQuiz");
+  renderQuestion();
 }
 
 function openSummary() {
@@ -1844,7 +1998,11 @@ function startQuiz(mode, lessonId = null) {
 }
 
 function restartSameMode() {
-  startQuiz(state.mode, state.lessonFilter);
+  if (state.mode === "examset" && state.examSetId) {
+    startExamSet(state.examSetId);
+  } else {
+    startQuiz(state.mode, state.lessonFilter);
+  }
 }
 
 // ===== RENDER QUESTION =====
@@ -1867,8 +2025,23 @@ function renderQuestion() {
   document.getElementById("progressBar").style.width = `${(state.currentIndex / total) * 100}%`;
 
   const lsInfo = LESSONS.find(l => l.id === qObj.lesson);
-  document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+  if (lsInfo) {
+    document.getElementById("questionLesson").textContent = `${lsInfo.emoji} ${lsInfo.title}`;
+  } else {
+    const es = (typeof EXAM_SETS !== "undefined" ? EXAM_SETS : []).find(e => e.id === state.examSetId);
+    document.getElementById("questionLesson").textContent = `${es ? es.emoji + " " + es.title + " • " : ""}${qObj.part || "Đề thi Toán 3"}`;
+  }
   document.getElementById("questionText").textContent = qObj.q;
+
+  const imgWrap = document.getElementById("questionImgWrap");
+  const imgEl = document.getElementById("questionImg");
+  if (qObj.img) {
+    imgEl.src = qObj.img;
+    imgWrap.classList.remove("hidden");
+  } else {
+    imgEl.src = "";
+    imgWrap.classList.add("hidden");
+  }
 
   const list = document.getElementById("optionsList");
   list.innerHTML = "";
@@ -1877,10 +2050,17 @@ function renderQuestion() {
     const btn = document.createElement("button");
     btn.className = "option-btn";
     btn.onclick = () => selectOption(idx);
-    btn.innerHTML = `
-      <span class="opt-letter">${LETTERS[idx]}</span>
-      <span>${opt.text}</span>
-    `;
+    if (opt.img) {
+      btn.innerHTML = `
+        <span class="opt-letter">${LETTERS[idx]}</span>
+        <img class="opt-img" src="${opt.img}" alt="Đáp án ${LETTERS[idx]}">
+      `;
+    } else {
+      btn.innerHTML = `
+        <span class="opt-letter">${LETTERS[idx]}</span>
+        <span>${opt.text}</span>
+      `;
+    }
     list.appendChild(btn);
   });
 
@@ -1926,11 +2106,11 @@ function selectOption(chosenIdx) {
     fbExp.textContent = "💡 Giải thích: " + qObj.exp;
     state.wrongInSession.push({
       q: qObj.q,
-      chosen: chosenOpt.text,
-      correct: correctOpt.text,
+      chosen: chosenOpt.img ? "(Hình con chọn)" : chosenOpt.text,
+      correct: correctOpt.img ? "(Hình đúng — xem giải thích)" : correctOpt.text,
       exp: qObj.exp
     });
-    if (!state.history.wrongIds.includes(qObj.id)) {
+    if (state.mode !== "examset" && !state.history.wrongIds.includes(qObj.id)) {
       state.history.wrongIds.push(qObj.id);
     }
   }
@@ -1959,6 +2139,13 @@ function finishQuiz() {
   state.history.testsDone++;
   if (state.history.bestScore === null || score10 > state.history.bestScore) {
     state.history.bestScore = score10;
+  }
+  if (state.mode === "examset" && state.examSetId) {
+    if (!state.history.examScores) state.history.examScores = {};
+    const prev = state.history.examScores[state.examSetId];
+    if (prev === undefined || score10 > prev) {
+      state.history.examScores[state.examSetId] = score10;
+    }
   }
   saveHistory();
 
